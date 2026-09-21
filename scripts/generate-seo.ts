@@ -391,6 +391,186 @@ function verifiedVideoCards(videos: VideoWatchPageRecord[]): string {
   return videos.map((video) => `<a class="seo-video-card" href="${video.path}"><img src="${video.thumbnailUrl}" width="480" height="360" loading="lazy" alt=""><span><strong>${escapeHtml(video.catalogueTitle)}</strong><small>${escapeHtml(video.language)} · ${escapeHtml(video.presentation)}</small><small>Uploaded by ${escapeHtml(video.channel)}</small></span></a>`).join('');
 }
 
+interface LanguageSeoEntry {
+  /** Country or region searchers name alongside the language. */
+  region?: string;
+  /** Words real searchers use for this language's Christian music, taken from Search Console. */
+  terms?: Array<'praise' | 'gospel' | 'christian' | 'masihi' | 'messianic'>;
+  /** Church traditions worth naming where the catalogue genuinely carries them. */
+  traditions?: string;
+  /** Searchers ask for a "list of ..." rather than one song. */
+  listIntent?: boolean;
+  /** Hand-written copy. `{count}` is replaced with the live catalogue total. */
+  title?: string;
+  description?: string;
+  heading?: string;
+  schemaName?: string;
+  lead?: string;
+  /** Static HTML. The shared English-subtitle paragraph is appended automatically. */
+  intentSection?: string;
+}
+
+/**
+ * Per-language search intent, taken from the queries this site actually receives
+ * rather than from guesses. Searchers overwhelmingly ask for "<language> worship
+ * songs lyrics" and "praise and worship songs in <language>", and in several
+ * markets for a "list of" them, so the copy leads with those words and names the
+ * country because that is how people phrase it.
+ *
+ * Entries are declarative only: no value here may interpolate a runtime
+ * variable, because this table is built once at module load. Use `{count}` and
+ * let languageSeoCopy substitute the live total.
+ */
+const LANGUAGE_SEO: Record<string, LanguageSeoEntry> = {
+  Armenian: {
+    region: 'Armenia and the diaspora',
+    terms: ['christian'],
+    title: 'Armenian Worship Songs with Lyrics | Church Videos',
+    description: 'Browse {count} Armenian Christian songs, Apostolic Church hymns and worship videos with lyrics, Armenian words or subtitles.',
+    heading: 'Armenian Christian worship songs with lyrics',
+    schemaName: 'Armenian worship videos with words',
+    lead: 'Explore {count} playable Armenian Christian songs, Apostolic Church hymns and contemporary worship videos with on-screen words or subtitles.',
+    intentSection: '<section class="seo-section"><h2>Armenian Christian songs and Apostolic Church hymns</h2><p>This collection brings together contemporary Armenian praise, Christian lyric videos and Armenian Apostolic Church hymns. Examples include Der Voghormia and Nor Dzaghig alongside newer <em>hogevor erg</em> (spiritual song) recordings.</p><p>Many titles include both Armenian script and a Latin transliteration, making it easier to identify a familiar song before checking the exact words and arrangement with a fluent Armenian speaker.</p></section>',
+  },
+  'Tok Pisin': {
+    region: 'Papua New Guinea',
+    terms: ['gospel'],
+    title: 'Tok Pisin Worship & Gospel Songs with Lyrics',
+    description: 'Browse {count} Tok Pisin worship and gospel songs with lyrics, words or English translations for churches in Papua New Guinea. Preview each exact video.',
+    heading: 'Tok Pisin worship and gospel songs with lyrics',
+    schemaName: 'Tok Pisin worship and gospel songs with lyrics',
+    lead: 'Find {count} playable Tok Pisin Christian praise, worship and gospel videos with words on screen for churches in Papua New Guinea and beyond.',
+    intentSection: '<section class="seo-section"><h2>Tok Pisin gospel songs and lyrics for PNG churches</h2><p>Use this collection to find Tok Pisin worship songs with lyrics, PNG gospel lyric videos and Christian praise recordings with words on screen. The catalogue keeps the uploader\'s exact title and channel so you can identify and preview the right version before a service.</p></section>',
+  },
+  Fijian: {
+    region: 'Fiji',
+    terms: ['gospel'],
+    title: 'Fijian Gospel & Worship Songs with Lyrics',
+    description: 'Find {count} Fijian gospel, hymn and worship videos with words or subtitles. Compare versions and prepare a church service without an account.',
+    heading: 'Fijian gospel and worship songs with lyrics',
+    schemaName: 'Fijian gospel and worship songs with lyrics',
+    lead: 'Browse {count} videos catalogued in Fijian, with uploader titles and word-format labels to help you choose worship for your congregation.',
+    intentSection: '<section class="seo-section"><h2>Choosing a Fijian gospel lyric video</h2><p>For congregational singing, look for Fijian vocals with Fijian words. For a service shared with English speakers, compare the English-subtitle and bilingual options below. These are different needs: an English recording with translated words is not the same as a song sung in Fijian.</p><p>Preview the lettering, pace and arrangement on your church screen. A choir performance may suit listening or reflection, while a clear lyric recording may be easier for everyone to sing along with.</p></section>',
+  },
+  English: {
+    title: 'Worship Lyric Videos for Churches | English Songs',
+    description: 'Find {count} English worship lyric videos and hymns for churches without live musicians. Build a service playlist and set start and stop times.',
+    heading: 'English worship lyric videos for churches',
+    schemaName: 'English worship lyric videos for churches',
+    lead: 'Preparing worship without live musicians? Find English worship songs and hymns with words on screen, then arrange your videos into a service playlist. No account is needed.',
+    intentSection: '<section class="seo-section"><h2>Plan a service without hours of searching</h2><p>Start with a song your congregation knows. Preview the exact video for readable lyrics, a singable arrangement and a suitable introduction. Add it to a named service, set the start and stop points, and use the separate church-screen view while keeping the controls on your laptop.</p><p>Service plans are saved in this browser on this device. Before the service, test the internet connection, sound and display; YouTube playback and adverts remain outside this tool\'s control.</p><p><a href="/guides/">Read the church planning guides →</a></p></section>',
+  },
+  Luganda: {
+    region: 'Uganda',
+    terms: ['praise', 'gospel'],
+    listIntent: true,
+    traditions: 'Church of Uganda hymns, Catholic and SDA songbook videos, contemporary praise and Luganda gospel songs',
+  },
+  Chichewa: { region: 'Malawi', terms: ['praise', 'gospel'], listIntent: true },
+  Igbo: { region: 'Nigeria', terms: ['praise', 'christian'] },
+  Yoruba: { region: 'Nigeria', terms: ['praise', 'christian'] },
+  Kinyarwanda: { region: 'Rwanda', terms: ['praise', 'gospel'] },
+  Ndebele: { region: 'Zimbabwe', terms: ['gospel'] },
+  Lingala: { region: 'DR Congo', terms: ['gospel'] },
+  Swahili: { region: 'East Africa', terms: ['praise', 'gospel'] },
+  Twi: { region: 'Ghana', terms: ['gospel'] },
+  'Tagalog / Filipino': { region: 'the Philippines', terms: ['praise'], listIntent: true },
+  Sinhala: { region: 'Sri Lanka', terms: ['christian'] },
+  Kannada: { region: 'India', terms: ['christian'] },
+  Telugu: { region: 'India', terms: ['christian'] },
+  Tamil: { region: 'India and Sri Lanka', terms: ['christian'] },
+  Punjabi: { region: 'Punjab', terms: ['masihi', 'christian'] },
+  Urdu: { region: 'Pakistan', terms: ['masihi', 'christian'] },
+  Khmer: { region: 'Cambodia', terms: ['christian'] },
+  Malay: { region: 'Malaysia', terms: ['christian'] },
+  Hebrew: { region: 'Israel', terms: ['messianic'] },
+  Spanish: { terms: ['praise', 'christian'], listIntent: true },
+  Portuguese: { region: 'Brazil and Portugal', terms: ['praise', 'gospel'] },
+  French: { terms: ['praise', 'gospel'] },
+  Albanian: { region: 'Albania and Kosovo', terms: ['christian'] },
+  'Persian / Farsi': { region: 'Iran and the diaspora', terms: ['christian'] },
+};
+
+const LANGUAGE_TERM_LABEL: Record<string, string> = {
+  praise: 'praise',
+  gospel: 'gospel',
+  christian: 'Christian',
+  masihi: 'masihi',
+  messianic: 'messianic',
+};
+
+interface ResolvedLanguageSeo {
+  title: string;
+  description: string;
+  heading: string;
+  schemaName: string;
+  lead: string;
+  intentSection: string;
+}
+
+/**
+ * Compose the wording for a language collection from its search-intent entry.
+ * Hand-written copy wins; anything absent is generated from the region, the
+ * terms searchers use and the live counts, so no two pages share a sentence
+ * that is not genuinely true of both.
+ */
+function languageSeoCopy(
+  language: string,
+  entry: LanguageSeoEntry | undefined,
+  count: number,
+  withEnglishSupport: number,
+  arrangements: Array<[string, number]>,
+  presentations: Array<[string, number]>,
+): ResolvedLanguageSeo | undefined {
+  if (!entry) return undefined;
+  const total = count.toLocaleString('en-GB');
+  const fill = (value: string) => value.split('{count}').join(total);
+  const terms = (entry.terms ?? []).map((term) => LANGUAGE_TERM_LABEL[term]);
+  const where = entry.region ? ` for churches in ${entry.region}` : '';
+  const headline = terms.includes('praise')
+    ? 'Worship & Praise'
+    : terms.includes('gospel')
+      ? 'Worship & Gospel'
+      : terms.includes('Christian') || terms.includes('masihi')
+        ? 'Christian Worship'
+        : terms.includes('messianic')
+          ? 'Messianic Worship'
+          : 'Worship';
+  const wideTitle = `${language} ${headline} Songs with Lyrics`;
+  const title = entry.title
+    ?? (wideTitle.length <= 65 ? wideTitle : `${language} Worship Songs with Lyrics`);
+  const termProse = terms.length ? `${formatConjunction([...terms, 'worship'])} songs` : 'worship songs';
+  const description = entry.description
+    ? truncateAtWord(fill(entry.description), 164)
+    : truncateAtWord(`Browse ${total} ${language} ${termProse} with lyrics or on-screen words${where}. Preview the exact video before your service.`, 164);
+  const heading = entry.heading ?? `${language} ${termProse} with lyrics`;
+  const lead = entry.lead
+    ? fill(entry.lead)
+    : `Explore ${total} playable ${language} ${termProse} with words on screen${where ? `${where} and for ${language}-speaking congregations worldwide` : ` for ${language}-speaking congregations worldwide`}.`;
+  const listLine = entry.listIntent
+    ? ' The complete list is below, so you can scan it rather than search one title at a time.'
+    : '';
+  const traditionLine = entry.traditions
+    ? `<p>This collection includes ${escapeHtml(entry.traditions)}. Use the uploader titles and presentation labels to narrow the list before previewing the exact words and arrangement.</p>`
+    : '';
+  const englishLine = withEnglishSupport
+    ? `<p>${withEnglishSupport.toLocaleString('en-GB')} ${withEnglishSupport === 1 ? 'entry carries' : 'entries carry'} English subtitles, translated words or a bilingual presentation, which helps when a service is shared with English speakers.</p>`
+    : '';
+  // Describe this language's own mix rather than repeating one sentence across
+  // every collection, which is what made these pages near-duplicates before.
+  const topArrangement = arrangements[0];
+  const topPresentation = presentations[0];
+  const mixLine = topArrangement
+    ? ` Most of what the catalogue holds here is ${escapeHtml(topArrangement[0].toLowerCase())} (${topArrangement[1].toLocaleString('en-GB')} of ${total})${topPresentation ? `, and the commonest word format is ${escapeHtml(topPresentation[0].toLowerCase())}` : ''}.`
+    : '';
+  const generatedIntent = `<section class="seo-section"><h2>${escapeHtml(`${terms.includes('praise') ? 'Praise and worship' : 'Worship'} songs in ${language} with lyrics`)}</h2><p>Use this collection to find ${escapeHtml(language)} ${escapeHtml(termProse)} with words on screen.${mixLine}${listLine}</p>${traditionLine}</section>`;
+  const baseIntent = entry.intentSection ?? generatedIntent;
+  const intentSection = englishLine
+    ? baseIntent.replace('</section>', `${englishLine}</section>`)
+    : baseIntent;
+  return { title, description, heading, schemaName: entry.schemaName ?? heading, lead, intentSection };
+}
+
 function languagePage(language: string, songs: WorshipSong[], related: string[], publishedFamilies: SongFamilyDefinition[]): SeoPage {
   const slug = slugify(language);
   const languageArticle = /^[aeiou]/i.test(language) ? 'an' : 'a';
@@ -418,52 +598,7 @@ function languagePage(language: string, songs: WorshipSong[], related: string[],
   const rankedHere = [...new Set(songs.filter((song) => song.ccliUkRank).map((song) => song.title))];
   const entries = (total: number) => `${total.toLocaleString('en-GB')} ${total === 1 ? 'entry' : 'entries'}`;
 
-  const languageSeoOverride = language === 'Armenian'
-    ? {
-      title: 'Armenian Worship Songs with Lyrics | Church Videos',
-      description: `Browse ${count.toLocaleString('en-GB')} Armenian Christian songs, Apostolic Church hymns and worship videos with lyrics, Armenian words or subtitles.`,
-      heading: 'Armenian Christian worship songs with lyrics',
-      schemaName: 'Armenian worship videos with words',
-      lead: `Explore ${count.toLocaleString('en-GB')} playable Armenian Christian songs, Apostolic Church hymns and contemporary worship videos with on-screen words or subtitles.`,
-      intentSection: `<section class="seo-section"><h2>Armenian Christian songs and Apostolic Church hymns</h2><p>This collection brings together contemporary Armenian praise, Christian lyric videos and Armenian Apostolic Church hymns. Examples include Der Voghormia and Nor Dzaghig alongside newer <em>hogevor erg</em> (spiritual song) recordings.</p><p>Many titles include both Armenian script and a Latin transliteration, making it easier to identify a familiar song before checking the exact words and arrangement with a fluent Armenian speaker.</p></section>`,
-    }
-    : language === 'Tok Pisin'
-      ? {
-        title: 'Tok Pisin Worship & Gospel Songs with Lyrics',
-        description: `Browse ${count.toLocaleString('en-GB')} Tok Pisin worship and gospel songs with lyrics, words or English translations for churches in Papua New Guinea. Preview each exact video.`,
-        heading: 'Tok Pisin worship and gospel songs with lyrics',
-        schemaName: 'Tok Pisin worship and gospel songs with lyrics',
-        lead: `Find ${count.toLocaleString('en-GB')} playable Tok Pisin Christian praise, worship and gospel videos with words on screen for churches in Papua New Guinea and beyond.`,
-        intentSection: `<section class="seo-section"><h2>Tok Pisin gospel songs and lyrics for PNG churches</h2><p>Use this collection to find Tok Pisin worship songs with lyrics, PNG gospel lyric videos and Christian praise recordings with words on screen. The catalogue keeps the uploader's exact title and channel so you can identify and preview the right version before a service.</p>${withEnglishSupport ? `<p>${entries(withEnglishSupport)} ${withEnglishSupport === 1 ? 'is' : 'are'} labelled with English subtitles, translation or bilingual presentation, which can help a multilingual congregation follow the song.</p>` : ''}</section>`,
-      }
-      : language === 'Luganda'
-        ? {
-          title: 'Luganda Worship & Praise Songs with Lyrics',
-          description: `Browse ${count.toLocaleString('en-GB')} Luganda worship, praise and gospel songs with lyrics or English translations for Ugandan churches and multilingual services. Preview each video.`,
-          heading: 'Luganda worship and praise songs with lyrics',
-          schemaName: 'Luganda worship and praise songs with lyrics',
-          lead: `Explore ${count.toLocaleString('en-GB')} playable Luganda worship, praise, gospel and hymn videos with on-screen words for churches in Uganda and Luganda-speaking congregations worldwide.`,
-          intentSection: `<section class="seo-section"><h2>Praise and worship songs in Luganda with lyrics</h2><p>This collection includes Church of Uganda hymns, Catholic and SDA songbook videos, contemporary praise and Luganda gospel songs. Use the uploader titles and presentation labels to narrow the list before previewing the exact words and arrangement.</p>${withEnglishSupport ? `<p>${entries(withEnglishSupport)} ${withEnglishSupport === 1 ? 'is' : 'are'} labelled with English subtitles, translated words or bilingual presentation for services where both Luganda and English are used.</p>` : ''}</section>`,
-        }
-        : language === 'Fijian'
-          ? {
-            title: 'Fijian Gospel & Worship Songs with Lyrics',
-            description: `Find ${count.toLocaleString('en-GB')} Fijian gospel, hymn and worship videos with words or subtitles. Compare versions and prepare a church service without an account.`,
-            heading: 'Fijian gospel and worship songs with lyrics',
-            schemaName: 'Fijian gospel and worship songs with lyrics',
-            lead: `Browse ${count.toLocaleString('en-GB')} videos catalogued in Fijian, with uploader titles and word-format labels to help you choose worship for your congregation.`,
-            intentSection: '<section class="seo-section"><h2>Choosing a Fijian gospel lyric video</h2><p>For congregational singing, look for Fijian vocals with Fijian words. For a service shared with English speakers, compare the English-subtitle and bilingual options below. These are different needs: an English recording with translated words is not the same as a song sung in Fijian.</p><p>Preview the lettering, pace and arrangement on your church screen. A choir performance may suit listening or reflection, while a clear lyric recording may be easier for everyone to sing along with.</p></section>',
-          }
-          : language === 'English'
-            ? {
-              title: 'Worship Lyric Videos for Churches | English Songs',
-              description: `Find ${count.toLocaleString('en-GB')} English worship lyric videos and hymns for churches without live musicians. Build a service playlist and set start and stop times.`,
-              heading: 'English worship lyric videos for churches',
-              schemaName: 'English worship lyric videos for churches',
-              lead: 'Preparing worship without live musicians? Find English worship songs and hymns with words on screen, then arrange your videos into a service playlist. No account is needed.',
-              intentSection: '<section class="seo-section"><h2>Plan a service without hours of searching</h2><p>Start with a song your congregation knows. Preview the exact video for readable lyrics, a singable arrangement and a suitable introduction. Add it to a named service, set the start and stop points, and use the separate church-screen view while keeping the controls on your laptop.</p><p>Service plans are saved in this browser on this device. Before the service, test the internet connection, sound and display; YouTube playback and adverts remain outside this tool\'s control.</p><p><a href="/guides/">Read the church planning guides →</a></p></section>',
-            }
-            : undefined;
+  const languageSeoOverride = languageSeoCopy(language, LANGUAGE_SEO[language], count, withEnglishSupport, arrangements, presentations);
 
   const description = truncateAtWord(
     languageSeoOverride

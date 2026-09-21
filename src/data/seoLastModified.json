@@ -124,8 +124,8 @@
     "lastModified": "2026-09-07"
   },
   "/languages/albanian/": {
-    "hash": "952127b810b4a8b79f974cbd69012a6812d2e5c7",
-    "lastModified": "2026-09-07"
+    "hash": "36ca72522a00ac2668485210fe07400546aa03e6",
+    "lastModified": "2026-09-21"
   },
   "/languages/amharic/": {
     "hash": "f5db036b933437e6e860052f69308d81ce3cf320",
@@ -136,8 +136,8 @@
     "lastModified": "2026-09-07"
   },
   "/languages/armenian/": {
-    "hash": "035fd2bcfc67a78178d1cfd0e3491f1a0ec86d9d",
-    "lastModified": "2026-09-07"
+    "hash": "3ba702275d55528cbf621ccb7cbe5abce284d72d",
+    "lastModified": "2026-09-21"
   },
   "/languages/assamese/": {
     "hash": "a830072adf72b8563bc99a94fef595107ae99248",
@@ -172,8 +172,8 @@
     "lastModified": "2026-09-07"
   },
   "/languages/chichewa/": {
-    "hash": "9bccabf3ea669f2d270a5eaa960fe91a2e53cf5f",
-    "lastModified": "2026-09-07"
+    "hash": "973b306657d1b04cab7b1fee1e44658e51875715",
+    "lastModified": "2026-09-21"
   },
   "/languages/croatian/": {
     "hash": "862ef4a51d873d72661254e6a1b5c5f0f275f564",
@@ -196,24 +196,24 @@
     "lastModified": "2026-09-07"
   },
   "/languages/english/": {
-    "hash": "11858bd5b0740931da0ff74ff3a7121b5f6853d2",
-    "lastModified": "2026-09-07"
+    "hash": "4a5f91802e826d8cdae1f6200ac7223dd88fc2d3",
+    "lastModified": "2026-09-21"
   },
   "/languages/ewe/": {
     "hash": "4d7be9ebc9cb5a7ed6186a84b6859b81d18ce9b6",
     "lastModified": "2026-09-07"
   },
   "/languages/fijian/": {
-    "hash": "0818317dee1dac5ae8cb9201efc3dd8761c6fbf7",
-    "lastModified": "2026-09-07"
+    "hash": "0420d51256f7cc306342c0aa319a926545f62a06",
+    "lastModified": "2026-09-21"
   },
   "/languages/finnish/": {
     "hash": "9becaec4ba41650c527b95e20012f6f26b6bb48a",
     "lastModified": "2026-09-07"
   },
   "/languages/french/": {
-    "hash": "2d10776c5a9175afd7306cee850df80c20913216",
-    "lastModified": "2026-09-07"
+    "hash": "88cb990323494d57e1e750dfc5561de78c48bbe6",
+    "lastModified": "2026-09-21"
   },
   "/languages/ga/": {
     "hash": "bdedf5a25e2fb50cdbf00b8f173eca4ceed9d750",
@@ -248,8 +248,8 @@
     "lastModified": "2026-09-07"
   },
   "/languages/hebrew/": {
-    "hash": "a2a7c882de61131c4ca9f8948fc6f38d194ca34a",
-    "lastModified": "2026-09-07"
+    "hash": "0a9a56123e394bae75617fce0f6c5ff9baa5805c",
+    "lastModified": "2026-09-21"
   },
   "/languages/hindi/": {
     "hash": "3c67b0954e1b4c405b12b093c17897cf5a70be67",
@@ -264,8 +264,8 @@
     "lastModified": "2026-09-07"
   },
   "/languages/igbo/": {
-    "hash": "9694593398ad5006f07db40f70ed6b07977a4431",
-    "lastModified": "2026-09-07"
+    "hash": "0c9558dcc57b3c678bbefc1cce57e77c85d0c5fd",
+    "lastModified": "2026-09-21"
   },
   "/languages/indonesian/": {
     "hash": "c57b523e0ae2190a3d96028ee166571e828a229e",
@@ -288,20 +288,20 @@
     "lastModified": "2026-09-07"
   },
   "/languages/kannada/": {
-    "hash": "37f4fa2265122c30cd63595641e63f293ff042f9",
-    "lastModified": "2026-09-07"
+    "hash": "dce89ac7a143e2cc2d06d08336268fe565fd561e",
+    "lastModified": "2026-09-21"
   },
   "/languages/khasi/": {
     "hash": "4136ed78be8f33ee35f416d3f9d9c5c26e4a631a",
     "lastModified": "2026-09-07"
   },
   "/languages/khmer/": {
-    "hash": "86d4ae8c53a2cfa0e273fc01ce9536a9501e9300",
-    "lastModified": "2026-09-07"
+    "hash": "ac564d812770edaea9940879db9b143acb94f105",
+    "lastModified": "2026-09-21"
   },
   "/languages/kinyarwanda/": {
-    "hash": "99ea8b074dfd70f9526370d98e9da89826a8b3ae",
-    "lastModified": "2026-09-07"
+    "hash": "2ba33cefa9001969391d5fd0f232a85377693064",
+    "lastModified": "2026-09-21"
   },
   "/languages/kirundi/": {
     "hash": "9b4ab619304f1f2808a05f06cd5d0a96cbaa66dc",
@@ -328,16 +328,16 @@
     "lastModified": "2026-09-07"
   },
   "/languages/lingala/": {
-    "hash": "165efc3ddc0cbf74307361bbbd56403414da9b1e",
-    "lastModified": "2026-09-07"
+    "hash": "137cd1c6fa280791a64404ba7b5a4bf04b7d464b",
+    "lastModified": "2026-09-21"
   },
   "/languages/luganda/": {
-    "hash": "3f85fc34776a336ab5b8d796b3afd2424464c183",
-    "lastModified": "2026-09-07"
+    "hash": "ae9d7c23e8ab4f2f4679fa27d3c6d1682bb47657",
+    "lastModified": "2026-09-21"
   },
   "/languages/malay/": {
-    "hash": "4cfa5a260ab0db76e6845058065e4d81bafa82b9",
-    "lastModified": "2026-09-07"
+    "hash": "4523024e5c929b626614faa2f4dc710b25f8cfef",
+    "lastModified": "2026-09-21"
   },
   "/languages/malayalam/": {
     "hash": "68c109bd453f9031dbf86beeb8600996d2704f3c",
@@ -364,8 +364,8 @@
     "lastModified": "2026-09-07"
   },
   "/languages/ndebele/": {
-    "hash": "d63a7daa5212c67b36c15ce78908f3a6a16125d9",
-    "lastModified": "2026-09-07"
+    "hash": "5d96d8272ecb49d06cc13159dfbdcdcb5510a9f3",
+    "lastModified": "2026-09-21"
   },
   "/languages/nepali/": {
     "hash": "26180e7990a0a6bd8eafd82294bd7d02c3ceb2e7",
@@ -384,20 +384,20 @@
     "lastModified": "2026-09-07"
   },
   "/languages/persian-farsi/": {
-    "hash": "4be3beaa7aa860dfaeec6f4f091fb7dd4f77f232",
-    "lastModified": "2026-09-07"
+    "hash": "5d99b6bc76c9fb44d6583438fc532ed2f77a4360",
+    "lastModified": "2026-09-21"
   },
   "/languages/polish/": {
     "hash": "34029f729e48e1ab8771e7bf0c3f8c0a8efb377a",
     "lastModified": "2026-09-07"
   },
   "/languages/portuguese/": {
-    "hash": "d441b43a7bed92d4e99685490b76bf3b98af9e73",
-    "lastModified": "2026-09-07"
+    "hash": "9e426dd5e592cd243fef1a9b0c1844ca7a4c50c5",
+    "lastModified": "2026-09-21"
   },
   "/languages/punjabi/": {
-    "hash": "85d12d0c492b914aae03d467b397098fa0412e63",
-    "lastModified": "2026-09-07"
+    "hash": "8c2f6ec06090351344b31b438744124ca317bd46",
+    "lastModified": "2026-09-21"
   },
   "/languages/quechua/": {
     "hash": "ca4be37786b5642b630da74da325df1196d58c5a",
@@ -432,8 +432,8 @@
     "lastModified": "2026-09-07"
   },
   "/languages/sinhala/": {
-    "hash": "d1faa2b516c3925c2489348542a141648d8d92c9",
-    "lastModified": "2026-09-07"
+    "hash": "8a4bb0a238e26bf0a3a76b4f9dd1e6d3a53769c3",
+    "lastModified": "2026-09-21"
   },
   "/languages/slovak/": {
     "hash": "f6848d64a68fe5f24f8351a1230dd4b3b6260880",
@@ -444,36 +444,36 @@
     "lastModified": "2026-09-07"
   },
   "/languages/spanish/": {
-    "hash": "9840f3461f63ac5cc3b0001ade96514dd89394eb",
-    "lastModified": "2026-09-07"
+    "hash": "9eac562500e0fe3be0cc64f05d0e94bae31716a6",
+    "lastModified": "2026-09-21"
   },
   "/languages/sundanese/": {
     "hash": "1698dbb61595348d3bf75ef4e3db83b1b98c2077",
     "lastModified": "2026-09-07"
   },
   "/languages/swahili/": {
-    "hash": "e58f0aa592a3716462fd6b47248b4399d551a2a4",
-    "lastModified": "2026-09-07"
+    "hash": "4b386b594d976cb2418301e62d312616f1de3202",
+    "lastModified": "2026-09-21"
   },
   "/languages/swedish/": {
     "hash": "abf14bb86a05639480b14bb63bb694e3da9ee83f",
     "lastModified": "2026-09-07"
   },
   "/languages/tagalog-filipino/": {
-    "hash": "47e2e8308b3707b0ff904ffbb21c551e791696a5",
-    "lastModified": "2026-09-07"
+    "hash": "3b82a432f010ea93d463241f138acd75f8b844c3",
+    "lastModified": "2026-09-21"
   },
   "/languages/tajik/": {
     "hash": "bfb9464a91ee10a9ea2900fe441872ceb5c2365e",
     "lastModified": "2026-09-07"
   },
   "/languages/tamil/": {
-    "hash": "92218a1da2b1896f3c6b773bca17138f83f0279d",
-    "lastModified": "2026-09-07"
+    "hash": "4e210b7f79c97abcf982b5b620fa9a4e6d1582f1",
+    "lastModified": "2026-09-21"
   },
   "/languages/telugu/": {
-    "hash": "90894e1ea67a166ae3dfb48f91e3a871f700f92d",
-    "lastModified": "2026-09-07"
+    "hash": "13b25e3393a1852fac6cb8abbda474cf22a7aa0d",
+    "lastModified": "2026-09-21"
   },
   "/languages/thai/": {
     "hash": "5da1e7cab9addd6c1ae3762b88a2aa21a90ed25d",
@@ -484,8 +484,8 @@
     "lastModified": "2026-09-07"
   },
   "/languages/tok-pisin/": {
-    "hash": "dab207ec9dde7194ce723e2cab2534c19bbed935",
-    "lastModified": "2026-09-07"
+    "hash": "efb3c7846c8ed56744dac2a340879a0ed0076a71",
+    "lastModified": "2026-09-21"
   },
   "/languages/tongan/": {
     "hash": "e2d4a11f6c01437c079541243badc948be2e3760",
@@ -496,8 +496,8 @@
     "lastModified": "2026-09-07"
   },
   "/languages/twi/": {
-    "hash": "0a8fe86fab8bcec69071d38d1313bad9c707794d",
-    "lastModified": "2026-09-07"
+    "hash": "0d075c9fa4cf11279826aec6dcdb070f7b2c3893",
+    "lastModified": "2026-09-21"
   },
   "/languages/ukrainian-and-russian-mixed/": {
     "hash": "ca81f1f5c73b3ee3bbbe576e2de92f6613750101",
@@ -508,8 +508,8 @@
     "lastModified": "2026-09-07"
   },
   "/languages/urdu/": {
-    "hash": "030b9aed37f18283de4ce4ab90b13943fb829d89",
-    "lastModified": "2026-09-07"
+    "hash": "1457132acfd8dd1d168e6b8a2d6c6386670fb1e0",
+    "lastModified": "2026-09-21"
   },
   "/languages/vietnamese/": {
     "hash": "b83e055d81315e10cf8372a4b8576128b485a0d0",
@@ -528,8 +528,8 @@
     "lastModified": "2026-09-07"
   },
   "/languages/yoruba/": {
-    "hash": "fd3f82d6d8bba99486c709ed1a65409ea0d8dc0a",
-    "lastModified": "2026-09-07"
+    "hash": "2650fc36affc8de868f2f55b8979856a6c700ce7",
+    "lastModified": "2026-09-21"
   },
   "/languages/zulu/": {
     "hash": "d5393e289d9fc49d6401396615338007bb07aef0",
