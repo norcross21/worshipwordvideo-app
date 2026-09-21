@@ -571,6 +571,47 @@ function languageSeoCopy(
   return { title, description, heading, schemaName: entry.schemaName ?? heading, lead, intentSection };
 }
 
+
+/**
+ * The catalogue stores a narrow region per video — "Uganda", "Rwanda",
+ * "Malawi / Southern Africa" — which is right for describing one upload but too
+ * granular to relate collections to each other. Folding those into broad areas
+ * lets a language page point at its actual neighbours instead of whichever
+ * collection happens to sit beside it in the size ordering.
+ */
+const REGION_AREAS: Array<[RegExp, string]> = [
+  [/uganda|kenya|tanzania|rwanda|burundi|east africa|ethiopia|eritrea|somali|swahili/i, 'East Africa'],
+  [/nigeria|ghana|senegal|west africa|liberia|sierra leone|gambia|benin|togo/i, 'West Africa'],
+  [/south africa|zimbabwe|botswana|malawi|zambia|southern africa|lesotho|namibia|mozambique/i, 'Southern Africa'],
+  [/congo|cameroon|central africa|angola|chad/i, 'Central Africa'],
+  [/india|sri lanka|pakistan|nepal|bangladesh|south asia|bhutan|punjab/i, 'South Asia'],
+  [/indonesia|philippines|malaysia|thailand|vietnam|cambodia|myanmar|burma|laos|singapore|timor/i, 'South-East Asia'],
+  [/china|taiwan|korea|japan|mongolia|hong kong|east asia/i, 'East Asia'],
+  [/iran|iraq|israel|turkey|arab|middle east|syria|egypt|lebanon|jordan|gulf|armenia|georgia|kurd/i, 'Middle East and Caucasus'],
+  [/fiji|samoa|tonga|papua|pacific|new zealand|maori|māori|solomon|vanuatu/i, 'Pacific'],
+  [/brazil|mexico|peru|colombia|argentina|chile|latin america|caribbean|haiti|cuba/i, 'Latin America and the Caribbean'],
+  [/portugal|spain|france|germany|italy|poland|europe|romania|russia|ukraine|czech|slovak|hungary|croatia|serbia|bulgaria|greece|albania|kosovo|finland|sweden|norway|denmark|iceland|latvia|lithuania|slovenia|wales|ireland|netherlands|belgium|austria|switzerland/i, 'Europe'],
+  [/united states|canada|north america|usa/i, 'North America'],
+];
+
+function areaForRegion(region: string): string | undefined {
+  return REGION_AREAS.find(([pattern]) => pattern.test(region))?.[1];
+}
+
+/**
+ * The broad area a language collection mostly belongs to, taken from the
+ * regions its own uploads carry. Generic labels such as "Worldwide" are ignored
+ * because they say nothing about where a congregation would look next.
+ */
+function dominantArea(songs: WorshipSong[]): string | undefined {
+  const counts = new Map<string, number>();
+  for (const song of songs) {
+    const area = song.region ? areaForRegion(song.region) : undefined;
+    if (area) counts.set(area, (counts.get(area) ?? 0) + 1);
+  }
+  return [...counts.entries()].sort((left, right) => right[1] - left[1])[0]?.[0];
+}
+
 function languagePage(language: string, songs: WorshipSong[], related: string[], publishedFamilies: SongFamilyDefinition[]): SeoPage {
   const slug = slugify(language);
   const languageArticle = /^[aeiou]/i.test(language) ? 'an' : 'a';
@@ -1567,8 +1608,21 @@ async function generate(): Promise<void> {
     .filter(([language, songs]) => language !== 'Language not stated' && songs.length >= MIN_LANGUAGE_PAGE_VIDEOS)
     .sort((left, right) => right[1].length - left[1].length || left[0].localeCompare(right[0]));
   const languageNames = languages.map(([language]) => language);
+  const languageAreas = new Map(languages.map(([language, songs]) => [language, dominantArea(songs)]));
   const languagePages = languages.map(([language, songs], index) => {
-    const related = Array.from({ length: Math.min(8, Math.max(0, languageNames.length - 1)) }, (_, offset) => languageNames[(index + offset + 1) % languageNames.length]);
+    // Point each collection at its regional neighbours first — someone reading
+    // the Luganda page is far likelier to want Swahili than whichever language
+    // happens to sit next to it by catalogue size — then top up by size so every
+    // page still carries a full set of links.
+    const area = languageAreas.get(language);
+    const neighbours = area
+      ? languageNames.filter((name) => name !== language && languageAreas.get(name) === area)
+      : [];
+    const filler = Array.from(
+      { length: Math.max(0, languageNames.length - 1) },
+      (_, offset) => languageNames[(index + offset + 1) % languageNames.length],
+    ).filter((name) => name !== language && !neighbours.includes(name));
+    const related = [...neighbours, ...filler].slice(0, 8);
     return languagePage(language, songs, related, publishedFamilies);
   });
   const publishedLanguageSlugs = new Set(languagePages.map((page) => page.path.split('/').filter(Boolean).at(-1)!));
