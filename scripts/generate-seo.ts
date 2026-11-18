@@ -400,6 +400,12 @@ interface LanguageSeoEntry {
   traditions?: string;
   /** Searchers ask for a "list of ..." rather than one song. */
   listIntent?: boolean;
+  /**
+   * What speakers call this music in their own language, as it appears in the
+   * catalogue's own upload titles (louvor, mezmur, geethika...). Shown beside the
+   * language name so the page matches the words people actually type.
+   */
+  nativeTerms?: string;
   /** Hand-written copy. `{count}` is replaced with the live catalogue total. */
   title?: string;
   description?: string;
@@ -446,7 +452,9 @@ const LANGUAGE_SEO: Record<string, LanguageSeoEntry> = {
     region: 'Fiji',
     terms: ['gospel'],
     title: 'Fijian Gospel & Worship Songs with Lyrics',
-    description: 'Find {count} Fijian gospel, hymn and worship videos with words or subtitles. Compare versions and prepare a church service without an account.',
+    // The two titles named here are the Fijian songs searchers ask for by name;
+    // both are in the catalogue. Revisit if either upload is ever removed.
+    description: 'Free Fijian gospel songs with lyrics: {count} videos, including Sau Levu Dina Na Loloma and Jisu Au Sa Lako Mai, with words or subtitles for church.',
     heading: 'Fijian gospel and worship songs with lyrics',
     schemaName: 'Fijian gospel and worship songs with lyrics',
     lead: 'Browse {count} videos catalogued in Fijian, with uploader titles and word-format labels to help you choose worship for your congregation.',
@@ -466,30 +474,75 @@ const LANGUAGE_SEO: Record<string, LanguageSeoEntry> = {
     listIntent: true,
     traditions: 'Church of Uganda hymns, Catholic and SDA songbook videos, contemporary praise and Luganda gospel songs',
   },
-  Chichewa: { region: 'Malawi', terms: ['praise', 'gospel'], listIntent: true },
+  Chichewa: {
+    region: 'Malawi',
+    terms: ['praise', 'gospel'],
+    listIntent: true,
+    nativeTerms: 'Chewa',
+    title: 'Chichewa Praise & Worship Songs | Malawi Gospel Lyrics List',
+  },
   Igbo: { region: 'Nigeria', terms: ['praise', 'christian'] },
   Yoruba: { region: 'Nigeria', terms: ['praise', 'christian'] },
-  Kinyarwanda: { region: 'Rwanda', terms: ['praise', 'gospel'] },
+  Kinyarwanda: {
+    region: 'Rwanda',
+    terms: ['praise', 'gospel'],
+    nativeTerms: 'indirimbo zo guhimbaza Imana',
+    title: 'Worship in Kinyarwanda: Praise & Gospel Songs with Lyrics',
+    description: 'Free Kinyarwanda worship songs with lyrics (indirimbo zo guhimbaza Imana): {count} praise and gospel videos for churches in Rwanda.',
+  },
   Ndebele: { region: 'Zimbabwe', terms: ['gospel'] },
   Lingala: { region: 'DR Congo', terms: ['gospel'] },
   Swahili: { region: 'East Africa', terms: ['praise', 'gospel'] },
   Twi: { region: 'Ghana', terms: ['gospel'] },
   'Tagalog / Filipino': { region: 'the Philippines', terms: ['praise'], listIntent: true },
-  Sinhala: { region: 'Sri Lanka', terms: ['christian'] },
+  Sinhala: { region: 'Sri Lanka', terms: ['christian'], nativeTerms: 'geethika' },
   Kannada: { region: 'India', terms: ['christian'] },
   Telugu: { region: 'India', terms: ['christian'] },
   Tamil: { region: 'India and Sri Lanka', terms: ['christian'] },
-  Punjabi: { region: 'Punjab', terms: ['masihi', 'christian'] },
+  Punjabi: {
+    region: 'Punjab',
+    terms: ['masihi', 'christian'],
+    listIntent: true,
+    nativeTerms: 'masih songs and masihi geet',
+    title: 'Punjabi Masih Song Lyrics | Masihi Geet & Christian Songs',
+    description: 'Free list of {count} Punjabi masih songs and masihi geet with lyrics: Christian worship videos for churches in Punjab. Preview each video before your service.',
+    heading: 'Punjabi masih songs with lyrics: masihi geet and Christian worship',
+  },
   Urdu: { region: 'Pakistan', terms: ['masihi', 'christian'] },
   Khmer: { region: 'Cambodia', terms: ['christian'] },
   Malay: { region: 'Malaysia', terms: ['christian'] },
   Hebrew: { region: 'Israel', terms: ['messianic'] },
   Spanish: { terms: ['praise', 'christian'], listIntent: true },
-  Portuguese: { region: 'Brazil and Portugal', terms: ['praise', 'gospel'] },
+  Portuguese: {
+    region: 'Brazil and Portugal',
+    terms: ['praise', 'gospel'],
+    nativeTerms: 'louvor, adoração and hinos',
+    title: 'Portuguese Worship Songs with Lyrics | Louvor e Adoração',
+    description: 'Free Portuguese worship songs with lyrics: louvor, adoração and hinos. {count} videos for churches in Brazil and Portugal, ready to preview.',
+  },
+  Amharic: {
+    region: 'Ethiopia',
+    terms: ['christian'],
+    nativeTerms: 'mezmur',
+    title: 'Amharic Mezmur Lyrics | Ethiopian Worship Songs',
+    heading: 'Amharic mezmur and Christian worship songs with lyrics',
+  },
+  'Burmese / Myanmar': {
+    region: 'Myanmar',
+    terms: ['christian'],
+    title: 'Myanmar Worship Song Lyrics | Burmese Christian Songs',
+  },
   French: { terms: ['praise', 'gospel'] },
   Albanian: { region: 'Albania and Kosovo', terms: ['christian'] },
   'Persian / Farsi': { region: 'Iran and the diaspora', terms: ['christian'] },
 };
+
+/**
+ * Language pages list every title up to this many, so a song searched for by
+ * its own name ("sau levu dina na loloma lyrics") has text on the page to
+ * match. Above it the list is the first entries alphabetically and links on.
+ */
+const LANGUAGE_FULL_LIST_LIMIT = 300;
 
 const LANGUAGE_TERM_LABEL: Record<string, string> = {
   praise: 'praise',
@@ -527,8 +580,9 @@ function languageSeoCopy(
   const fill = (value: string) => value.split('{count}').join(total);
   const terms = (entry.terms ?? []).map((term) => LANGUAGE_TERM_LABEL[term]);
   const where = entry.region ? ` for churches in ${entry.region}` : '';
+  // "Praise and worship" is the order searchers type it in.
   const headline = terms.includes('praise')
-    ? 'Worship & Praise'
+    ? 'Praise & Worship'
     : terms.includes('gospel')
       ? 'Worship & Gospel'
       : terms.includes('Christian') || terms.includes('masihi')
@@ -537,12 +591,23 @@ function languageSeoCopy(
           ? 'Messianic Worship'
           : 'Worship';
   const wideTitle = `${language} ${headline} Songs with Lyrics`;
+  // Searchers ask for a "list of" these songs. A number in the title tells them
+  // the page really is one, but only claim it when every title is on the page.
+  const listTitle = entry.listIntent
+    ? count <= LANGUAGE_FULL_LIST_LIMIT
+      ? `List of ${total} ${language} ${headline} Songs with Lyrics`
+      : `List of ${language} ${headline} Songs with Lyrics`
+    : undefined;
   const title = entry.title
-    ?? (wideTitle.length <= 65 ? wideTitle : `${language} Worship Songs with Lyrics`);
+    ?? [listTitle, wideTitle].find((candidate) => candidate && candidate.length <= 65)
+    ?? `${language} Worship Songs with Lyrics`;
   const termProse = terms.length ? `${formatConjunction([...terms, 'worship'])} songs` : 'worship songs';
+  const named = entry.nativeTerms ? `${language} (${entry.nativeTerms})` : language;
   const description = entry.description
     ? truncateAtWord(fill(entry.description), 164)
-    : truncateAtWord(`Browse ${total} ${language} ${termProse} with lyrics or on-screen words${where}. Preview the exact video before your service.`, 164);
+    : truncateAtWord(entry.listIntent
+      ? `Free list of ${total} ${named} ${termProse} with lyrics${where}. Preview each lyric video before your service.`
+      : `Free ${named} ${termProse} with lyrics: ${total} videos${where}. Preview each lyric video before your service.`, 164);
   const heading = entry.heading ?? `${language} ${termProse} with lyrics`;
   const lead = entry.lead
     ? fill(entry.lead)
@@ -563,7 +628,10 @@ function languageSeoCopy(
   const mixLine = topArrangement
     ? ` Most of what the catalogue holds here is ${escapeHtml(topArrangement[0].toLowerCase())} (${topArrangement[1].toLocaleString('en-GB')} of ${total})${topPresentation ? `, and the commonest word format is ${escapeHtml(topPresentation[0].toLowerCase())}` : ''}.`
     : '';
-  const generatedIntent = `<section class="seo-section"><h2>${escapeHtml(`${terms.includes('praise') ? 'Praise and worship' : 'Worship'} songs in ${language} with lyrics`)}</h2><p>Use this collection to find ${escapeHtml(language)} ${escapeHtml(termProse)} with words on screen.${mixLine}${listLine}</p>${traditionLine}</section>`;
+  const nativeLine = entry.nativeTerms
+    ? ` Many uploads here are titled in ${escapeHtml(language)} itself, as ${escapeHtml(entry.nativeTerms)}, so those words are worth searching too.`
+    : '';
+  const generatedIntent = `<section class="seo-section"><h2>${escapeHtml(`${terms.includes('praise') ? 'Praise and worship' : 'Worship'} songs in ${language} with lyrics`)}</h2><p>Use this collection to find ${escapeHtml(language)} ${escapeHtml(termProse)} with words on screen.${mixLine}${listLine}${nativeLine}</p>${traditionLine}</section>`;
   const baseIntent = entry.intentSection ?? generatedIntent;
   const intentSection = englishLine
     ? baseIntent.replace('</section>', `${englishLine}</section>`)
@@ -677,6 +745,29 @@ function languagePage(language: string, songs: WorshipSong[], related: string[],
     .sort((left, right) => left.catalogueTitle.localeCompare(right.catalogueTitle))
     .slice(0, 12);
   const languageIntentSection = languageSeoOverride?.intentSection ?? '';
+
+  // Every title in the collection, alphabetically, as plain text. Searchers often
+  // ask for a song by its own name, and a page can only rank for words it
+  // carries. Titles link only where a checked watch page exists, so the list
+  // does not add hundreds of links to finder URLs that robots.txt excludes.
+  const watchPagePaths = new Map(VIDEO_WATCH_PAGES.map((video) => [video.youtubeId, video.path]));
+  const listedSongs = [...songs]
+    .sort((left, right) => left.title.localeCompare(right.title, 'en', { sensitivity: 'base' }))
+    .slice(0, LANGUAGE_FULL_LIST_LIMIT);
+  const listIsComplete = listedSongs.length === count;
+  const listTerms = LANGUAGE_SEO[language]?.terms?.includes('praise') ? 'praise and worship songs' : 'worship songs';
+  const fullListSection = `<section class="seo-section" id="song-list"><h2>${listIsComplete
+    ? `Complete list of ${count.toLocaleString('en-GB')} ${escapeHtml(language)} ${listTerms} with lyrics`
+    : `List of ${escapeHtml(language)} ${listTerms} with lyrics: ${listedSongs.length.toLocaleString('en-GB')} of ${count.toLocaleString('en-GB')}`}</h2>
+    <p>${listIsComplete
+      ? `Every ${escapeHtml(language)} lyric video in the catalogue, in alphabetical order by its upload title, with the uploader alongside.`
+      : `The first ${listedSongs.length.toLocaleString('en-GB')} ${escapeHtml(language)} lyric videos in alphabetical order by upload title. <a class="seo-text-link" href="${finderUrl(appQuery)}">Search all ${count.toLocaleString('en-GB')} in the finder →</a>`}</p>
+    <ol class="seo-title-list">${listedSongs.map((song) => {
+      const path = watchPagePaths.get(song.youtubeId);
+      const title = escapeHtml(song.title);
+      return `<li>${path ? `<a href="${path}">${title}</a>` : title}<span> · ${escapeHtml(song.artist)}</span></li>`;
+    }).join('')}</ol>
+  </section>`;
   const body = `<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/languages/">Languages</a><span>›</span><span>${escapeHtml(language)}</span></nav>
   <article class="seo-hero">
     <p class="seo-eyebrow">Multilingual worship catalogue</p>
@@ -710,6 +801,7 @@ function languagePage(language: string, songs: WorshipSong[], related: string[],
     <ul class="seo-song-list">${songRows(examples, language)}</ul>
     <p><a class="seo-text-link" href="${finderUrl(appQuery)}">View the complete filtered catalogue →</a></p>
   </section>
+  ${fullListSection}
   <section class="seo-section seo-help">
     <h2>Before using ${languageArticle} ${escapeHtml(language)} video in church</h2>
     <p>Catalogue labels come from public uploader metadata, so they narrow the search rather than confirm the words. Ask a fluent ${escapeHtml(language)} speaker to watch the exact upload before a service.</p>
@@ -1647,7 +1739,7 @@ async function generate(): Promise<void> {
 
   const languageIndex: SeoPage = {
     path: '/languages/',
-    title: 'Worship Videos by Language | International Church Finder',
+    title: `Worship Songs with Lyrics in ${languagePages.length} Languages | Free Finder`,
     description: `Explore worship and hymn videos with words across ${languagePages.length} substantial language collections for international and multilingual churches.`,
     body: `<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><span>Languages</span></nav><article class="seo-hero"><p class="seo-eyebrow">International worship</p><h1>Worship videos by language</h1><p class="seo-lead">Browse ${languagePages.length} language collections with playable Christian worship and hymn videos. Each page explains the available vocal, lyrics and subtitle formats and links into the free filtered finder.</p><a class="seo-button" href="/#main-content">Search the complete catalogue</a></article><section class="seo-section"><div class="seo-card-grid">${languages.map(([language, songs]) => `<a class="seo-card" href="/languages/${slugify(language)}/"><strong>${escapeHtml(language)}</strong><span>${songs.length.toLocaleString('en-GB')} playable videos</span></a>`).join('')}</div></section>`,
     schema: [

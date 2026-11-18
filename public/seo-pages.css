@@ -63,3 +63,7 @@ h2 { color: #172b61; font-family: Georgia, "Times New Roman", serif; font-size: 
 .seo-footer { margin-top: 40px; padding: 32px 0 48px; border-top: 1px solid #d0d5dd; color: #667085; font-size: .9rem; }
 .seo-footer nav { display: flex; flex-wrap: wrap; gap: 18px; font-weight: 700; }
 @media (max-width: 720px) { .seo-header { align-items: flex-start; } .seo-header .seo-button { min-height: 40px; padding: 8px 12px; font-size: .86rem; } .seo-brand span { max-width: 120px; line-height: 1.15; } .seo-stats, .seo-card-grid, .seo-link-grid, .seo-song-list, .seo-video-facts, .seo-video-grid, .seo-check-grid { grid-template-columns: 1fr; } h1 { font-size: 2.3rem; } .seo-video-frame { margin-inline: -18px; width: calc(100% + 36px); border-radius: 0; } }
+.seo-title-list { columns: 2; column-gap: 36px; padding-left: 1.6em; margin: 16px 0 0; font-size: 0.95rem; line-height: 1.45; }
+.seo-title-list li { break-inside: avoid; margin: 0 0 8px; overflow-wrap: anywhere; }
+.seo-title-list span { color: #5b6b73; }
+@media (max-width: 680px) { .seo-title-list { columns: 1; } }
