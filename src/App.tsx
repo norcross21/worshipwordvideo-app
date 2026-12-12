@@ -304,6 +304,8 @@ function MainApp() {
             <a href="/top-songs/">Top 10 chart</a>
             <a href="/videos/">Featured videos</a>
             <a href="/hymnals/">Hymn books</a>
+            <a href="/occasions/">Church occasions</a>
+            <a href="/translations/">English subtitles</a>
             <a href="/languages/">Languages</a>
             <a href="/formats/">Lyrics &amp; subtitles</a>
             <a href="/songs/">Songs across languages</a>

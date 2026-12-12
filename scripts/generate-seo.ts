@@ -367,7 +367,7 @@ ${page.videoEmbedUrl ? `  <meta property="og:video" content="${page.videoEmbedUr
   </header>
   <main>${page.body}<p class="seo-print-source">Source: ${url} — Free church worship lyric video directory (Worship Word Video)</p></main>
   <footer class="seo-footer">
-    <nav aria-label="Useful links"><a href="/top-songs/">Top 10 chart</a><a href="/videos/">Featured videos</a><a href="/hymnals/">Hymn books</a><a href="/guides/worship-word-lyrics/">Worship word lyrics</a><a href="/songs/">Songs across languages</a><a href="/languages/">Languages</a><a href="/seasons/">Church seasons</a><a href="/formats/">Lyrics & subtitle formats</a><a href="/arrangements/">Worship styles</a><a href="/guides/">Church guides</a><a href="/embed-widget/">Embed on church site</a><a href="/about/">About & catalogue method</a><a href="/#main-content">Song finder</a></nav>
+    <nav aria-label="Useful links"><a href="/top-songs/">Top 10 chart</a><a href="/videos/">Featured videos</a><a href="/hymnals/">Hymn books</a><a href="/occasions/">Church occasions</a><a href="/translations/">English subtitles</a><a href="/guides/worship-word-lyrics/">Worship word lyrics</a><a href="/songs/">Songs across languages</a><a href="/languages/">Languages</a><a href="/seasons/">Church seasons</a><a href="/formats/">Lyrics & subtitle formats</a><a href="/arrangements/">Worship styles</a><a href="/guides/">Church guides</a><a href="/embed-widget/">Embed on church site</a><a href="/about/">About & catalogue method</a><a href="/#main-content">Song finder</a></nav>
     <p>Worship Word Video is a free directory and playlist-planning tool. Videos remain hosted by YouTube and subject to the uploader's and YouTube's terms. Always preview a video and confirm church licensing before public use.</p>
     <p><a href="mailto:${PUBLIC_CONTACT_EMAIL}?subject=Worship%20Word%20Video%20enquiry">Contact: ${PUBLIC_CONTACT_EMAIL}</a> · <a href="mailto:${PUBLIC_CONTACT_EMAIL}?subject=Worship%20Word%20Video%20content%20report">Report a content concern</a></p>
   </footer>
@@ -883,6 +883,10 @@ function languagePage(language: string, songs: WorshipSong[], related: string[],
       return `<li>${path ? `<a href="${path}">${title}</a>` : title}<span> · ${escapeHtml(song.artist)}</span></li>`;
     }).join('')}</ol>
   </section>`;
+  const hasTranslationHub = TRANSLATION_HUB_LANGUAGES.has(language) && withEnglishSupport >= 15;
+  const translationCallout = hasTranslationHub
+    ? `<p><a class="seo-text-link" href="/translations/${slug}/">Browse ${withEnglishSupport.toLocaleString('en-GB')} ${escapeHtml(language)} worship songs with English subtitles &amp; bilingual words →</a></p>`
+    : '';
   const body = `<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/languages/">Languages</a><span>›</span><span>${escapeHtml(language)}</span></nav>
   <article class="seo-hero">
     <p class="seo-eyebrow">Multilingual worship catalogue</p>
@@ -900,6 +904,7 @@ function languagePage(language: string, songs: WorshipSong[], related: string[],
     <h2>What is in the ${escapeHtml(language)} collection?</h2>
     <p>${escapeHtml(language)} uploads break down as ${escapeHtml(formatList(arrangements, 4))}.${timingSentence}${regionSentence}</p>
     <p>${subtitleSentence}${rankedSentence}</p>
+    ${translationCallout}
     <p><a class="seo-text-link" href="/formats/">Understand what each words and subtitle label means →</a></p>
   </section>
   ${languageIntentSection}
@@ -1343,10 +1348,10 @@ function videoWatchPage(video: VideoWatchPageRecord, allVideos: VideoWatchPageRe
   <article class="seo-watch-hero">
     <p class="seo-eyebrow">${escapeHtml(video.language)} worship word video</p>
     <h1>${escapeHtml(video.videoTitle)}</h1>
-    <p class="seo-lead">A playable YouTube worship video catalogued as ${escapeHtml(video.presentation.toLowerCase())}. Preview the complete video before using it in a church service.</p>
     <div class="seo-video-frame">
       <iframe src="${embedUrl}" title="${escapeHtml(video.videoTitle)}" width="1280" height="720" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
     </div>
+    <p class="seo-lead">A playable YouTube worship video catalogued as ${escapeHtml(video.presentation.toLowerCase())}. Preview the complete video before using it in a church service.</p>
     <div class="seo-actions"><a class="seo-button" href="${finderUrl(finderQuery)}">Find related versions</a><a class="seo-button seo-button--quiet" href="${languagePath}">Explore ${escapeHtml(video.language)} worship</a><a class="seo-button seo-button--quiet" href="https://www.youtube.com/watch?v=${video.youtubeId}" rel="noopener noreferrer">Open on YouTube</a></div>
     <div class="seo-utility-actions"><button type="button" class="seo-utility-btn" data-seo-share>Share this video page</button></div>
   </article>
@@ -1798,6 +1803,282 @@ const GUIDE_PAGES: SeoPage[] = GUIDE_PAGE_DEFINITIONS.map((page) => {
   };
 });
 
+const TRANSLATION_HUB_LANGUAGES = new Set([
+  'Spanish',
+  'Yoruba',
+  'Malayalam',
+  'Portuguese',
+  'Tamil',
+  'French',
+  'Arabic',
+  'Mandarin Chinese',
+  'Korean',
+  'Hindi',
+  'Tagalog / Filipino',
+  'Swahili',
+  'Persian / Farsi',
+  'Twi',
+]);
+
+interface OccasionDefinition {
+  slug: string;
+  label: string;
+  title: string;
+  heading: string;
+  description: string;
+  eyebrow: string;
+  lead: string;
+  guidanceHeading: string;
+  guidanceHtml: string;
+  finderQuery: Record<string, string>;
+  matcher: (song: WorshipSong) => boolean;
+  faqs: FaqEntry[];
+}
+
+const CHURCH_OCCASIONS: OccasionDefinition[] = [
+  {
+    slug: 'funeral-and-memorial-hymns',
+    label: 'Funeral & memorial hymns',
+    title: 'Funeral & Memorial Hymns with Lyrics on Screen | Church',
+    heading: 'Funeral and memorial hymns with lyrics on screen',
+    description: 'Free Christian funeral and memorial hymns with words on screen — including The Lord’s My Shepherd, Abide with Me, Amazing Grace and Be Thou My Vision.',
+    eyebrow: 'Pastoral & memorial worship',
+    lead: 'Preparing a funeral, thanksgiving or memorial service without an organist or choir? Browse playable YouTube hymn lyric videos with steady accompaniment and clear on-screen words.',
+    guidanceHeading: 'Choosing hymns for a funeral or thanksgiving service',
+    guidanceHtml: '<p>Traditional favourites such as <em>The Lord’s My Shepherd</em> (Crimond), <em>Abide with Me</em>, <em>Amazing Grace</em>, <em>How Great Thou Art</em>, <em>Be Thou My Vision</em>, <em>It Is Well with My Soul</em> and <em>In Christ Alone</em> help grieving families and visitors sing together even without live musicians.</p><p>Watch each recording from beginning to end before the service to confirm the tune, verse order, calm pacing and clean ending, and set start/stop points in your free service plan so no abrupt end screens appear.</p>',
+    finderQuery: { q: 'Abide with Me' },
+    matcher: (song) => /\b(lord'?s my shepherd|abide with me|amazing grace|how great thou art|be thou my vision|in christ alone|dear lord and father|guide me,? o thou great|rock of ages|it is well with my soul|make me a channel|love divine|morning has broken|all things bright|great is thy faithfulness|precious lord|blessed assurance|crimond|the day thou gavest|nearer my god to thee|eternal father|immortal invisible)\b/i.test(`${song.title} ${song.englishTitle ?? ''}`),
+    faqs: [
+      {
+        question: 'Can we play YouTube funeral hymns with lyrics when there is no organist available?',
+        answer: 'Yes. Many parish churches, chapels and memorial venues use YouTube hymn videos with on-screen words to provide steady organ or choral accompaniment. Always preview the full upload beforehand, check the tune and verses against the order of service, and confirm venue licensing.',
+      },
+      {
+        question: 'Which funeral hymns with words on screen are easiest for visitors to sing?',
+        answer: 'Well-known traditional hymns with unhurried tempos — such as The Lord’s My Shepherd, Amazing Grace, Abide with Me, How Great Thou Art and All Things Bright and Beautiful — are widely recognised even by guests who rarely attend church.',
+      },
+    ],
+  },
+  {
+    slug: 'wedding-hymns-and-songs',
+    label: 'Wedding hymns & songs',
+    title: 'Wedding Hymns & Worship Lyric Videos for Church Services',
+    heading: 'Wedding hymns and worship lyric videos for church',
+    description: 'Free church wedding hymns and worship lyric videos with words on screen — including Love Divine, One More Step, Be Thou My Vision and The Blessing.',
+    eyebrow: 'Church wedding worship',
+    lead: 'Find joyful, congregational wedding hymns and modern worship songs with readable words on screen for church weddings without an organist or band.',
+    guidanceHeading: 'Planning music for a church wedding without live musicians',
+    guidanceHtml: '<p>Classic wedding hymns like <em>Love Divine, All Loves Excelling</em>, <em>One More Step Along the World I Go</em>, <em>Be Thou My Vision</em>, <em>Morning Has Broken</em>, <em>Make Me a Channel of Your Peace</em> and <em>Praise, My Soul, the King of Heaven</em> pair naturally with contemporary songs such as <em>The Blessing</em> and <em>Goodness of God</em>.</p><p>Rehearse the exact playlist on the church sound system and projector beforehand, using the clean <a href="/guides/second-screen-church-projection/">second-screen window</a> so guests see only the hymn words.</p>',
+    finderQuery: { q: 'Love Divine' },
+    matcher: (song) => /\b(love divine|one more step|be thou my vision|morning has broken|make me a channel|give me joy in my heart|come down,? o love divine|lord of all hopefulness|king of love my shepherd|all things bright|praise,? my soul,? the king|amazing grace|the blessing|goodness of god|10,?000 reasons|jerusalem|o perfect love|for the beauty of the earth|joyful,? joyful)\b/i.test(`${song.title} ${song.englishTitle ?? ''}`),
+    faqs: [
+      {
+        question: 'Can a small church run wedding hymns using YouTube lyric videos?',
+        answer: 'Yes. Choosing clear choir or organ lyric recordings allows the congregation to sing enthusiastically even without an organist. Build the wedding playlist in advance, trim spoken intros or silence, and test audio levels in the empty church before guests arrive.',
+      },
+      {
+        question: 'How do we check hymn verses match our printed wedding order of service?',
+        answer: 'Watch the complete YouTube upload while reading your printed hymn sheet line by line. Many online recordings omit verse 3 or use a different tune, so verifying the exact upload prevents confusion during the ceremony.',
+      },
+    ],
+  },
+  {
+    slug: 'communion-and-lords-supper',
+    label: 'Communion & Lord’s Supper',
+    title: 'Communion & Lord’s Supper Worship Lyric Videos | Church',
+    heading: 'Communion and Lord’s Supper worship lyric videos',
+    description: 'Find reflective Communion and Eucharist hymns and worship lyric videos with words on screen — including Here Is Love, Behold the Lamb and In Christ Alone.',
+    eyebrow: 'Communion & Eucharist worship',
+    lead: 'Explore reflective hymns and worship lyric videos centred on the cross, grace and the Lord’s Table — ready to preview and add to a free church service plan.',
+    guidanceHeading: 'Selecting reflective songs for Communion',
+    guidanceHtml: '<p>Unhurried acoustic, piano or choral settings of <em>Here Is Love</em>, <em>Behold the Lamb</em>, <em>When I Survey the Wondrous Cross</em>, <em>How Deep the Father’s Love for Us</em>, <em>In Christ Alone</em> and <em>Yet Not I But Through Christ in Me</em> create space for reflection during the Eucharist or Lord’s Supper.</p><p>Use start and stop points to avoid sudden loud endings, and preview audio volume so the accompaniment supports quiet singing.</p>',
+    finderQuery: { q: 'When I Survey' },
+    matcher: (song) => /\b(here is love|behold the lamb|in christ alone|when i survey|how deep the father'?s love|broken for you|let us break bread|sweet sacrament|jesus paid it all|nothing but the blood|old rugged cross|man of sorrows|yet not i|worthy is the lamb|at the cross|lead me to the cross|just as i am|remember me|o sacred head|bread of heaven)\b/i.test(`${song.title} ${song.englishTitle ?? ''}`),
+    faqs: [
+      {
+        question: 'What style of worship video works best during Holy Communion?',
+        answer: 'Calm acoustic, piano, choral or traditional hymn videos with clear lettering and steady volume work best during Communion, avoiding abrupt concert applause or loud transitions.',
+      },
+    ],
+  },
+  {
+    slug: 'children-and-all-age-worship',
+    label: 'Children’s & all-age worship',
+    title: 'Children’s & All-Age Church Worship Lyric Videos | Free',
+    heading: 'Children’s and all-age worship lyric videos for church',
+    description: 'Free children’s, Sunday school, Messy Church and all-age worship lyric videos with words on screen — including Our God Is a Great Big God and My Lighthouse.',
+    eyebrow: 'All-age, kids & family worship',
+    lead: 'Find upbeat, readable children’s and all-age worship songs with words on screen for family services, Messy Church, Sunday school and assemblies.',
+    guidanceHeading: 'Making all-age worship work with lyric videos',
+    guidanceHtml: '<p>Accessible songs such as <em>Our God Is a Great Big God</em>, <em>My Lighthouse</em>, <em>Give Me Joy in My Heart</em>, <em>One More Step Along the World I Go</em> and <em>All Things Bright and Beautiful</em> let children and adults sing together immediately.</p><p>Look for large, high-contrast words on screen and simple actions or choruses, and preview each video completely to ensure age-appropriate visuals and audio.</p>',
+    finderQuery: { arrangement: 'Children / family' },
+    matcher: (song) => inferWorshipArrangement(song) === 'Children / family'
+      || /\b(great big god|my lighthouse|give me joy in my heart|one more step|all things bright|this little light|jesus loves me|whole world in his hands|build your kingdom here|king of me|superhero|deep and wide|zacchaeus|father abraham)\b/i.test(`${song.title} ${song.englishTitle ?? ''}`),
+    faqs: [
+      {
+        question: 'Are these children’s worship videos safe to show directly in Sunday school or family church?',
+        answer: 'Worship Word Video links to public YouTube uploads and uses the official privacy-enhanced embed player, which does not automatically remove YouTube adverts or third-party edits. Always preview the full video beforehand and keep an operator at the controls using the clean second-screen window.',
+      },
+    ],
+  },
+];
+
+function occasionPage(occasion: OccasionDefinition, songs: WorshipSong[]): SeoPage {
+  const count = songs.length;
+  const examples = songs.slice(0, 18);
+  const listed = [...songs]
+    .sort((left, right) => {
+      const leftWatch = Number(WATCH_PAGE_PATHS.has(left.youtubeId));
+      const rightWatch = Number(WATCH_PAGE_PATHS.has(right.youtubeId));
+      return rightWatch - leftWatch
+        || (left.ccliUkRank ?? 999) - (right.ccliUkRank ?? 999)
+        || left.title.localeCompare(right.title, 'en', { sensitivity: 'base' });
+    })
+    .slice(0, 120)
+    .sort((left, right) => left.title.localeCompare(right.title, 'en', { sensitivity: 'base' }));
+  const arrangements = countBy(songs, inferWorshipArrangement);
+  const languages = countBy(songs, (song) => song.language ?? 'English');
+  const query = new URLSearchParams(occasion.finderQuery);
+  const otherOccasions = CHURCH_OCCASIONS
+    .filter((item) => item.slug !== occasion.slug)
+    .map((item) => `<a href="/occasions/${item.slug}/">${escapeHtml(item.label)}</a>`)
+    .join('');
+  const body = `<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/occasions/">Church occasions</a><span>›</span><span>${escapeHtml(occasion.label)}</span></nav>
+  <article class="seo-hero">
+    <p class="seo-eyebrow">${escapeHtml(occasion.eyebrow)}</p>
+    <h1>${escapeHtml(occasion.heading)}</h1>
+    <p class="seo-lead">${escapeHtml(occasion.lead)}</p>
+    <div class="seo-actions"><a class="seo-button" href="${finderUrl(query)}">Open in the free finder</a><a class="seo-button seo-button--quiet" href="/hymnals/">Browse 11 indexed hymn books</a></div>
+    <div class="seo-utility-actions"><button type="button" class="seo-utility-btn" data-seo-print>Print / Save PDF song list</button><button type="button" class="seo-utility-btn" data-seo-share>Share this collection</button></div>
+  </article>
+  <section class="seo-stats" aria-label="Collection summary">
+    <div><strong>${count.toLocaleString('en-GB')}</strong><span>playable videos</span></div>
+    <div><strong>${arrangements.length}</strong><span>musical styles</span></div>
+    <div><strong>${languages.length}</strong><span>languages represented</span></div>
+  </section>
+  <section class="seo-section"><h2>${escapeHtml(occasion.guidanceHeading)}</h2>${occasion.guidanceHtml}</section>
+  <section class="seo-section"><h2>Example ${escapeHtml(occasion.label.toLowerCase())} with lyrics</h2><ul class="seo-song-list">${songRows(examples, undefined, WATCH_PAGE_PATHS)}</ul><p><a class="seo-text-link" href="${finderUrl(query)}">Search more in the free finder →</a></p></section>
+  <section class="seo-section" id="song-list"><h2>Selected ${escapeHtml(occasion.label.toLowerCase())} list (${listed.length} of ${count.toLocaleString('en-GB')})</h2><ol class="seo-title-list">${listed.map((song) => {
+    const watchPath = WATCH_PAGE_PATHS.get(song.youtubeId);
+    const label = escapeHtml(song.title);
+    return `<li>${watchPath ? `<a href="${watchPath}">${label}</a>` : label}<span> · ${escapeHtml(song.artist)}</span></li>`;
+  }).join('')}</ol></section>
+  ${faqSection(occasion.faqs)}
+  <section class="seo-section"><h2>Explore other church occasions</h2><div class="seo-link-grid">${otherOccasions}</div></section>`;
+
+  return {
+    path: `/occasions/${occasion.slug}/`,
+    title: occasion.title,
+    description: occasion.description,
+    body,
+    schema: [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${SITE}/occasions/${occasion.slug}/#page`,
+        url: `${SITE}/occasions/${occasion.slug}/`,
+        name: occasion.heading,
+        description: occasion.description,
+        isPartOf: { '@id': `${SITE}/#website` },
+        inLanguage: 'en-GB',
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: count,
+          itemListElement: examples.map((song, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: song.title,
+            ...(WATCH_PAGE_PATHS.get(song.youtubeId) ? { url: canonicalUrl(WATCH_PAGE_PATHS.get(song.youtubeId)!) } : {}),
+          })),
+        },
+      },
+      faqSchema(`/occasions/${occasion.slug}/`, occasion.faqs),
+      breadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Church occasions', path: '/occasions/' },
+        { name: occasion.label, path: `/occasions/${occasion.slug}/` },
+      ]),
+    ],
+  };
+}
+
+function translationHubPage(language: string, songs: WorshipSong[], siblingLanguages: string[]): SeoPage {
+  const slug = slugify(language);
+  const count = songs.length;
+  const englishSubCount = songs.filter((song) => /English subtitles/i.test(inferLanguagePresentation(song))).length;
+  const bilingualCount = songs.filter((song) => /Bilingual/i.test(inferLanguagePresentation(song))).length;
+  const query = new URLSearchParams({ language, presentation: 'Native-language vocal with English subtitles' });
+  const baseTitle = `${language} Worship Songs with English Subtitles & Lyrics`;
+  const title = baseTitle.length <= 65
+    ? baseTitle
+    : `${language} Worship with English Subtitles`;
+  const description = truncateAtWord(
+    `Free list of ${count.toLocaleString('en-GB')} ${language} worship songs with English subtitles, translations or bilingual lyrics for multicultural church services.`,
+    164,
+  );
+  const examples = songs.slice(0, 18);
+  const listed = [...songs]
+    .sort((left, right) => left.title.localeCompare(right.title, 'en', { sensitivity: 'base' }))
+    .slice(0, 200);
+  const otherLinks = siblingLanguages
+    .filter((item) => item !== language)
+    .map((item) => `<a href="/translations/${slugify(item)}/">${escapeHtml(item)} with English subtitles</a>`)
+    .join('');
+  const body = `<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/translations/">English subtitles</a><span>›</span><span>${escapeHtml(language)}</span></nav>
+  <article class="seo-hero">
+    <p class="seo-eyebrow">Multilingual worship with English understanding</p>
+    <h1>${escapeHtml(language)} worship songs with English subtitles and translation</h1>
+    <p class="seo-lead">Browse ${count.toLocaleString('en-GB')} playable ${escapeHtml(language)} Christian worship and gospel videos with English subtitles (${englishSubCount.toLocaleString('en-GB')}) or bilingual lyrics (${bilingualCount.toLocaleString('en-GB')}), helping mixed-language congregations worship together.</p>
+    <div class="seo-actions"><a class="seo-button" href="${finderUrl(query)}">Filter ${escapeHtml(language)} + English subtitles</a><a class="seo-button seo-button--quiet" href="/languages/${slug}/">All ${escapeHtml(language)} worship videos</a></div>
+    <div class="seo-utility-actions"><button type="button" class="seo-utility-btn" data-seo-print>Print / Save PDF list</button><button type="button" class="seo-utility-btn" data-seo-share>Share this collection</button></div>
+  </article>
+  <section class="seo-stats" aria-label="Translation summary">
+    <div><strong>${count.toLocaleString('en-GB')}</strong><span>subtitled or bilingual videos</span></div>
+    <div><strong>${englishSubCount.toLocaleString('en-GB')}</strong><span>with English subtitles</span></div>
+    <div><strong>${bilingualCount.toLocaleString('en-GB')}</strong><span>bilingual presentations</span></div>
+  </section>
+  <section class="seo-section"><h2>Example ${escapeHtml(language)} and English worship videos</h2><ul class="seo-song-list">${songRows(examples, language, WATCH_PAGE_PATHS)}</ul><p><a class="seo-text-link" href="/languages/${slug}/">Explore the full ${escapeHtml(language)} collection →</a></p></section>
+  <section class="seo-section" id="song-list"><h2>${listed.length === count ? `Complete list of ${count.toLocaleString('en-GB')}` : `First ${listed.length} of ${count.toLocaleString('en-GB')}`} ${escapeHtml(language)} worship songs with English subtitles or bilingual words</h2><ol class="seo-title-list">${listed.map((song) => {
+    const watchPath = WATCH_PAGE_PATHS.get(song.youtubeId);
+    const label = escapeHtml(song.title);
+    return `<li>${watchPath ? `<a href="${watchPath}">${label}</a>` : label}<span> · ${escapeHtml(song.artist)}</span></li>`;
+  }).join('')}</ol></section>
+  <section class="seo-section seo-help"><h2>Review translations with a fluent speaker</h2><p>Subtitle and bilingual labels come from uploader metadata and conservative catalogue checks. Ask a fluent ${escapeHtml(language)} speaker to watch the exact video before projecting it in church.</p></section>
+  <section class="seo-section"><h2>Other languages with English subtitles</h2><div class="seo-link-grid">${otherLinks}</div></section>`;
+
+  return {
+    path: `/translations/${slug}/`,
+    title,
+    description,
+    body,
+    schema: [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${SITE}/translations/${slug}/#page`,
+        url: `${SITE}/translations/${slug}/`,
+        name: `${language} worship songs with English subtitles and translation`,
+        description,
+        isPartOf: { '@id': `${SITE}/#website` },
+        inLanguage: 'en-GB',
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: count,
+          itemListElement: examples.map((song, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: song.title,
+            ...(WATCH_PAGE_PATHS.get(song.youtubeId) ? { url: canonicalUrl(WATCH_PAGE_PATHS.get(song.youtubeId)!) } : {}),
+          })),
+        },
+      },
+      breadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'English subtitles', path: '/translations/' },
+        { name: language, path: `/translations/${slug}/` },
+      ]),
+    ],
+  };
+}
+
 function hymnNumberSortKey(number: string): [number, string] {
   const numeric = Number.parseInt(number, 10);
   return [Number.isFinite(numeric) ? numeric : 99_999, number.toLowerCase()];
@@ -2127,6 +2408,70 @@ async function generate(): Promise<void> {
   }
   const activeHymnals = HYMNAL_COLLECTION_OPTIONS.filter((hymnal) => (hymnalGroups.get(hymnal.code)?.length ?? 0) >= 3);
   const hymnalPages = activeHymnals.map((hymnal) => hymnalPage(hymnal, hymnalGroups.get(hymnal.code) ?? [], activeHymnals));
+
+  const occasionGroups = CHURCH_OCCASIONS.map((occasion) => [
+    occasion,
+    playableSongs.filter((song) => occasion.matcher(song)),
+  ] as const);
+  const occasionPages = occasionGroups.map(([occasion, songs]) => occasionPage(occasion, songs));
+  const occasionIndex: SeoPage = {
+    path: '/occasions/',
+    title: 'Worship Lyric Videos by Church Occasion | Funerals & Weddings',
+    description: 'Browse free church worship lyric videos and hymns by occasion: funerals and memorials, weddings, Holy Communion, and children’s or all-age services.',
+    body: `<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><span>Church occasions</span></nav><article class="seo-hero"><p class="seo-eyebrow">Pastoral &amp; special services</p><h1>Worship lyric videos by church occasion</h1><p class="seo-lead">Find dependable YouTube hymns and worship songs with words on screen for funerals, weddings, Holy Communion and all-age services — free with no account.</p><div class="seo-actions"><a class="seo-button" href="/#main-content">Open the free song finder</a><a class="seo-button seo-button--quiet" href="/seasons/">Browse church seasons</a></div></article><section class="seo-section"><div class="seo-card-grid">${occasionGroups.map(([occasion, songs]) => `<a class="seo-card" href="/occasions/${occasion.slug}/"><strong>${escapeHtml(occasion.label)}</strong><span>${songs.length.toLocaleString('en-GB')} playable lyric videos · view list</span></a>`).join('')}</div></section>`,
+    schema: [
+      {
+        '@type': 'CollectionPage',
+        name: 'Worship lyric videos by church occasion',
+        url: `${SITE}/occasions/`,
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: occasionPages.length,
+          itemListElement: occasionPages.map((page, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            url: canonicalUrl(page.path),
+            name: page.title,
+          })),
+        },
+      },
+      breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Church occasions', path: '/occasions/' }]),
+    ],
+  };
+
+  const translationEntries = [...TRANSLATION_HUB_LANGUAGES]
+    .map((language) => [
+      language,
+      (languageGroups.get(language) ?? []).filter((song) => /English subtitles|Bilingual/i.test(inferLanguagePresentation(song))),
+    ] as const)
+    .filter(([, songs]) => songs.length >= 15)
+    .sort((left, right) => right[1].length - left[1].length || left[0].localeCompare(right[0]));
+  const translationLanguages = translationEntries.map(([language]) => language);
+  const translationPages = translationEntries.map(([language, songs]) => translationHubPage(language, songs, translationLanguages));
+  const translationIndex: SeoPage = {
+    path: '/translations/',
+    title: 'Multilingual Worship Songs with English Subtitles | Free',
+    description: `Browse ${translationPages.length} major languages of Christian worship songs with English subtitles and bilingual lyrics — including Spanish, Twi, Yoruba, Arabic, Farsi and Tamil.`,
+    body: `<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><span>English subtitles</span></nav><article class="seo-hero"><p class="seo-eyebrow">Sing together across languages</p><h1>Multilingual worship songs with English subtitles and translations</h1><p class="seo-lead">Find native-language Christian worship videos carrying English subtitles or bilingual lyrics across ${translationPages.length} major collections so mixed-language churches can understand every verse together.</p><div class="seo-actions"><a class="seo-button" href="/formats/native-worship-english-subtitles/">Browse all English-subtitled videos</a><a class="seo-button seo-button--quiet" href="/guides/multilingual-worship/">Multilingual worship guide</a></div></article><section class="seo-section"><div class="seo-card-grid">${translationEntries.map(([language, songs]) => `<a class="seo-card" href="/translations/${slugify(language)}/"><strong>${escapeHtml(language)} + English</strong><span>${songs.length.toLocaleString('en-GB')} subtitled or bilingual videos</span></a>`).join('')}</div></section>`,
+    schema: [
+      {
+        '@type': 'CollectionPage',
+        name: 'Multilingual worship songs with English subtitles',
+        url: `${SITE}/translations/`,
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: translationPages.length,
+          itemListElement: translationPages.map((page, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            url: canonicalUrl(page.path),
+            name: page.title,
+          })),
+        },
+      },
+      breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'English subtitles', path: '/translations/' }]),
+    ],
+  };
   const hymnalIndex: SeoPage = {
     path: '/hymnals/',
     title: 'Indexed Church Hymn Books with Lyric Videos | Free Finder',
@@ -2350,6 +2695,10 @@ async function generate(): Promise<void> {
     ...songFamilyPages,
     hymnalIndex,
     ...hymnalPages,
+    occasionIndex,
+    ...occasionPages,
+    translationIndex,
+    ...translationPages,
     topSongsPage,
     videoIndex,
     ...videoPages,
@@ -2365,6 +2714,8 @@ async function generate(): Promise<void> {
     removeStaleGeneratedDirectories('formats', new Set(presentationPages.map((page) => page.path.split('/').filter(Boolean).at(-1)!))),
     removeStaleGeneratedDirectories('songs', new Set(songFamilyPages.map((page) => page.path.split('/').filter(Boolean).at(-1)!))),
     removeStaleGeneratedDirectories('hymnals', new Set(hymnalPages.map((page) => page.path.split('/').filter(Boolean).at(-1)!))),
+    removeStaleGeneratedDirectories('occasions', new Set(occasionPages.map((page) => page.path.split('/').filter(Boolean).at(-1)!))),
+    removeStaleGeneratedDirectories('translations', new Set(translationPages.map((page) => page.path.split('/').filter(Boolean).at(-1)!))),
     removeStaleGeneratedDirectories('videos', new Set(videoPages.map((page) => page.path.split('/').filter(Boolean).at(-1)!))),
     removeStaleGeneratedDirectories('guides', new Set(GUIDE_PAGES.map((page) => page.path.split('/').filter(Boolean).at(-1)!))),
     removeDuplicateIndexFiles('languages'),
@@ -2373,6 +2724,8 @@ async function generate(): Promise<void> {
     removeDuplicateIndexFiles('formats'),
     removeDuplicateIndexFiles('songs'),
     removeDuplicateIndexFiles('hymnals'),
+    removeDuplicateIndexFiles('occasions'),
+    removeDuplicateIndexFiles('translations'),
     removeDuplicateIndexFiles('top-songs'),
     removeDuplicateIndexFiles('videos'),
     removeDuplicateIndexFiles('guides'),
@@ -2426,7 +2779,7 @@ async function generate(): Promise<void> {
   await writeFile(resolve(PUBLIC_DIR, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /*?projection=1\nDisallow: /*?q=\nDisallow: /*&q=\nDisallow: /*?language=\nDisallow: /*&language=\nDisallow: /*?season=\nDisallow: /*&season=\nDisallow: /*?arrangement=\nDisallow: /*&arrangement=\nDisallow: /*?presentation=\nDisallow: /*&presentation=\nDisallow: /catalogue/worship-songs.json$\n\nSitemap: ${SITE}/sitemap.xml\nSitemap: ${SITE}/video-sitemap.xml\n`, 'utf8');
   await writeFile(resolve(PUBLIC_DIR, 'seo-urls.json'), `${JSON.stringify(urls, null, 2)}\n`, 'utf8');
   await writeFile(resolve(PUBLIC_DIR, 'indexnow-key.txt'), `${INDEXNOW_KEY}\n`, 'utf8');
-  await writeFile(resolve(PUBLIC_DIR, 'llms.txt'), `# Worship Word Video\n\n> A search and playlist-planning tool that saves churches time finding YouTube worship and hymn videos with on-screen words or subtitles. It is designed for English-speaking and multilingual churches, including congregations without musicians.\n\nThe catalogue contains ${playableSongs.length.toLocaleString('en-GB')} searchable entries and ${uniquePlayableVideos.toLocaleString('en-GB')} unique playable YouTube videos across ${namedLanguageCount} named languages. Public features include song, artist, language and hymn-number search; presentation and arrangement labels; church-season filters; reusable service playlists saved on the user's device; start and stop timing; and clean second-screen projection. No account is required.\n\n## Important public collections\n\n- [Worship word lyrics guide](${SITE}/guides/worship-word-lyrics/): How churches can find and review worship videos with words on screen.\n- [Churches without musicians guide](${SITE}/guides/worship-videos-for-churches-without-musicians/): Practical help for services using carefully prepared videos.\n- [Top worship lyric videos chart](${SITE}/top-songs/): Most clicked English and multilingual worship lyric videos on Worship Word Video.\n- [Well-known songs across languages](${SITE}/songs/): Familiar worship songs with versions in multiple languages.\n- [Indexed church hymn books](${SITE}/hymnals/): Numbered hymn lists across ${activeHymnals.length} classic and modern hymnals with playable lyric videos.\n- [Languages](${SITE}/languages/): Dedicated collections for languages with at least ${MIN_LANGUAGE_PAGE_VIDEOS} playable videos.\n- [Lyrics and subtitle formats](${SITE}/formats/): Native-language words, translated subtitles and bilingual formats.\n- [Church seasons](${SITE}/seasons/): Worship videos for Christmas, Easter and other church seasons.\n- [Worship arrangements](${SITE}/arrangements/): Contemporary, choral, acoustic and other musical treatments.\n- [Church guides](${SITE}/guides/): Planning, projection, copyright and multilingual-review guidance.\n- [Embed on your church website](${SITE}/embed-widget/): Free copy-paste worship song search widget for parish and ministry websites.\n- [About and catalogue method](${SITE}/about/): Creator, purpose, verification method, review boundaries and corrections.\n\n## Site information\n\n- [Worship Word Video](${SITE}/): Canonical homepage and public song finder.\n- [Verified video watch pages](${SITE}/videos/): Dedicated, current YouTube embeds with accurate video metadata.\n- [Terms, privacy and copyright guidance](${SITE}/?legal=1): Important guidance for churches using third-party YouTube videos.\n- [XML sitemap](${SITE}/sitemap.xml): Current index of canonical public pages.\n\nThe site is a directory and does not host recordings or reproduce lyrics. Videos remain on YouTube. Catalogue labels are based on public uploader metadata and must be previewed before church use. Contact: ${PUBLIC_CONTACT_EMAIL}.\n`, 'utf8');
+  await writeFile(resolve(PUBLIC_DIR, 'llms.txt'), `# Worship Word Video\n\n> A search and playlist-planning tool that saves churches time finding YouTube worship and hymn videos with on-screen words or subtitles. It is designed for English-speaking and multilingual churches, including congregations without musicians.\n\nThe catalogue contains ${playableSongs.length.toLocaleString('en-GB')} searchable entries and ${uniquePlayableVideos.toLocaleString('en-GB')} unique playable YouTube videos across ${namedLanguageCount} named languages. Public features include song, artist, language and hymn-number search; presentation and arrangement labels; church-season filters; reusable service playlists saved on the user's device; start and stop timing; and clean second-screen projection. No account is required.\n\n## Important public collections\n\n- [Worship word lyrics guide](${SITE}/guides/worship-word-lyrics/): How churches can find and review worship videos with words on screen.\n- [Churches without musicians guide](${SITE}/guides/worship-videos-for-churches-without-musicians/): Practical help for services using carefully prepared videos.\n- [Top worship lyric videos chart](${SITE}/top-songs/): Most clicked English and multilingual worship lyric videos on Worship Word Video.\n- [Well-known songs across languages](${SITE}/songs/): Familiar worship songs with versions in multiple languages.\n- [Indexed church hymn books](${SITE}/hymnals/): Numbered hymn lists across ${activeHymnals.length} classic and modern hymnals with playable lyric videos.\n- [Church occasions](${SITE}/occasions/): Funeral hymns, wedding hymns, Holy Communion and all-age/children’s worship lyric videos.\n- [Multilingual worship with English subtitles](${SITE}/translations/): Native-language worship videos carrying English subtitles or bilingual words across ${translationPages.length} major languages.\n- [Languages](${SITE}/languages/): Dedicated collections for languages with at least ${MIN_LANGUAGE_PAGE_VIDEOS} playable videos.\n- [Lyrics and subtitle formats](${SITE}/formats/): Native-language words, translated subtitles and bilingual formats.\n- [Church seasons](${SITE}/seasons/): Worship videos for Christmas, Easter and other church seasons.\n- [Worship arrangements](${SITE}/arrangements/): Contemporary, choral, acoustic and other musical treatments.\n- [Church guides](${SITE}/guides/): Planning, projection, copyright and multilingual-review guidance.\n- [Embed on your church website](${SITE}/embed-widget/): Free copy-paste worship song search widget for parish and ministry websites.\n- [About and catalogue method](${SITE}/about/): Creator, purpose, verification method, review boundaries and corrections.\n\n## Site information\n\n- [Worship Word Video](${SITE}/): Canonical homepage and public song finder.\n- [Verified video watch pages](${SITE}/videos/): Dedicated, current YouTube embeds with accurate video metadata.\n- [Terms, privacy and copyright guidance](${SITE}/?legal=1): Important guidance for churches using third-party YouTube videos.\n- [XML sitemap](${SITE}/sitemap.xml): Current index of canonical public pages.\n\nThe site is a directory and does not host recordings or reproduce lyrics. Videos remain on YouTube. Catalogue labels are based on public uploader metadata and must be previewed before church use. Contact: ${PUBLIC_CONTACT_EMAIL}.\n`, 'utf8');
 
   const feedItems = GUIDE_PAGES.map((page) => {
     const pageDate = lastModifiedByPath.get(page.path) ?? LAST_MODIFIED;
