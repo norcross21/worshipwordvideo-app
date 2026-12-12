@@ -9,6 +9,8 @@ import {
 } from '../data/projection';
 import { formatPlaybackTime } from '../data/worshipQueue';
 import { YouTubePlayer } from './YouTubePlayer';
+import type { YouTubePlayerInstance } from '../lib/youtubeIframeApi';
+import type { PlaybackStatus } from '../data/projection';
 
 function placementFromUrl(): { left: number; top: number; width: number; height: number } | null {
   const parameters = new URLSearchParams(window.location.search);
@@ -19,14 +21,25 @@ function placementFromUrl(): { left: number; top: number; width: number; height:
 }
 
 export function ProjectionScreen() {
-  const [projection, setProjection] = useState(readProjectionState);
+  const urlLaunchId = new URLSearchParams(window.location.search).get('launch') ?? '';
+  const [projection, setProjection] = useState(() => {
+    const saved = readProjectionState();
+    // A test popup may load before its controller has published the silent queue.
+    if (urlLaunchId.startsWith('test-') && saved.launchId !== urlLaunchId) {
+      return { ...saved, launchId: urlLaunchId, queue: [], playingIndex: null, stopped: false };
+    }
+    return saved;
+  });
   const [isFullscreen, setIsFullscreen] = useState(Boolean(document.fullscreenElement));
   const [fullscreenError, setFullscreenError] = useState('');
-  const hadVideoRef = useRef(readProjectionState().playingIndex != null);
-  const urlLaunchId = new URLSearchParams(window.location.search).get('launch') ?? '';
+  const hadVideoRef = useRef(projection.playingIndex != null);
   const activeLaunchId = projection.launchId || urlLaunchId;
+  const testing = activeLaunchId.startsWith('test-') && !projection.stopped;
   const item = projection.playingIndex == null ? null : projection.queue[projection.playingIndex] ?? null;
   const itemTitle = item?.title;
+  const player = useRef<YouTubePlayerInstance | null>(null);
+  const status = useRef<PlaybackStatus | null>(null);
+  const playbackKey = JSON.stringify([item?.id, projection.playbackRevision]);
 
   const enterFullscreen = useCallback(async (silent = false): Promise<boolean> => {
     if (document.fullscreenElement) return true;
@@ -47,10 +60,16 @@ export function ProjectionScreen() {
   useEffect(() => subscribeToProjectionState(setProjection), []);
 
   useEffect(() => subscribeToProjectionCommands((command) => {
-    if (!activeLaunchId || command.launchId !== activeLaunchId || command.type !== 'close') return;
+    if (!activeLaunchId || command.launchId !== activeLaunchId) return;
+    if (command.type !== 'close') {
+      if (command.itemId !== playbackKey || !player.current) return;
+      if (command.type === 'pause') player.current.pauseVideo();
+      if (command.type === 'resume') player.current.playVideo();
+      return;
+    }
     publishProjectionCommand('closed', activeLaunchId);
     window.close();
-  }), [activeLaunchId]);
+  }), [activeLaunchId, playbackKey]);
 
   useEffect(() => {
     document.body.classList.add('projection-body');
@@ -84,8 +103,14 @@ export function ProjectionScreen() {
 
   useEffect(() => {
     if (!activeLaunchId) return;
-    const announceReady = () => publishProjectionCommand('ready', activeLaunchId);
-    const announceHeartbeat = () => publishProjectionCommand('heartbeat', activeLaunchId);
+    const details = () => testing
+      ? `${window.screen.width} × ${window.screen.height} · ${document.fullscreenElement ? 'Full screen' : 'Windowed — select Full screen on the test display'}`
+      : undefined;
+    const announceReady = () => publishProjectionCommand('ready', activeLaunchId, details());
+    const announceHeartbeat = () => {
+      if (status.current) publishProjectionCommand(status.current, activeLaunchId, playbackKey);
+      publishProjectionCommand('heartbeat', activeLaunchId, details());
+    };
     announceReady();
     const heartbeat = window.setInterval(announceHeartbeat, PROJECTION_HEARTBEAT_INTERVAL_MS);
     window.addEventListener('focus', announceReady);
@@ -100,7 +125,7 @@ export function ProjectionScreen() {
       window.removeEventListener('pageshow', announceReady);
       document.removeEventListener('visibilitychange', handleVisibility);
     };
-  }, [activeLaunchId]);
+  }, [activeLaunchId, playbackKey, testing, isFullscreen]);
 
   useEffect(() => {
     document.title = itemTitle ? `${itemTitle} · Projection` : 'Worship projection';
@@ -111,9 +136,9 @@ export function ProjectionScreen() {
   }, [item]);
 
   useEffect(() => {
-    if (!item || projection.stopped || new URLSearchParams(window.location.search).get('placed') !== '1') return;
+    if ((!item && !testing) || projection.stopped || new URLSearchParams(window.location.search).get('placed') !== '1') return;
     void enterFullscreen(true);
-  }, [enterFullscreen, item, projection.stopped]);
+  }, [enterFullscreen, item, projection.stopped, testing]);
 
   const closeProjection = () => {
     publishProjectionCommand('closed', activeLaunchId);
@@ -132,6 +157,14 @@ export function ProjectionScreen() {
             startSeconds={item.startSeconds}
             endSeconds={item.endSeconds}
             className="projection-screen__player"
+            onPlayer={instance => {
+              player.current = instance;
+              if (!instance) status.current = null;
+            }}
+            onPlayback={state => {
+              status.current = state;
+              publishProjectionCommand(state, activeLaunchId, playbackKey);
+            }}
             onEnded={() => publishProjectionCommand('ended', activeLaunchId, item.id)}
           />
           <div className="projection-screen__caption">
@@ -139,15 +172,13 @@ export function ProjectionScreen() {
             {(item.startSeconds != null || item.endSeconds != null) && <span>{formatPlaybackTime(item.startSeconds) || '0:00'} → {formatPlaybackTime(item.endSeconds) || 'video end'}</span>}
           </div>
         </div>
+      ) : projection.stopped ? (
+        <div aria-label="Blank screen" />
       ) : (
         <div className="projection-screen__waiting">
           <MonitorUp size={52} />
-          <h1>{projection.stopped ? 'Video stopped' : hadVideoRef.current ? 'Service complete' : 'Church screen connected'}</h1>
-          <p>{projection.stopped
-            ? 'The church screen is ready. Choose Restart, Previous or Next on the private controller.'
-            : hadVideoRef.current
-              ? 'The final worship video has finished. Choose another video from the private controller whenever you are ready.'
-              : 'Choose a video on the private controller. It will appear here automatically.'}</p>
+          <h1>{testing ? 'Screen test' : hadVideoRef.current ? 'Service complete' : 'Church screen connected'}</h1>
+          {testing && <p>Only this window should be on the church display. Your controls stay on the laptop.</p>}
           {!isFullscreen && (
             <button type="button" className="projection-screen__fullscreen-primary" onClick={() => void enterFullscreen()}>
               <Maximize2 size={22} /> Optional full screen

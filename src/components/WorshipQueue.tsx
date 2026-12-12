@@ -21,6 +21,7 @@ import { VideoTrimEditor } from './VideoTrimEditor';
 import { ProjectionSetupGuide } from './ProjectionSetupGuide';
 import {
   openProjectionWindow,
+  projectionReceiverAvailable,
   publishProjectionState,
   readProjectionState,
   subscribeToProjectionCommands,
@@ -62,7 +63,8 @@ export function WorshipQueue({
   const [endDraft, setEndDraft] = useState('');
   const [timingError, setTimingError] = useState('');
   const [projectionMessage, setProjectionMessage] = useState('');
-  const [showProjectionGuide, setShowProjectionGuide] = useState(false);
+  const [showProjectionGuide, setShowProjectionGuide] = useState<ProjectionLaunchResult | false>(false);
+  const [opening, setOpening] = useState(false);
   const [projectionActive, setProjectionActive] = useState(false);
   const [readiness, setReadiness] = useState<{ issues: string[]; warnings: string[] } | null>(null);
   const projectionWindowRef = useRef<Window | null>(null);
@@ -83,12 +85,19 @@ export function WorshipQueue({
     setPlayingIndex(index);
     setPlaybackRevision(nextRevision);
     const currentProjection = readProjectionState();
-    const hasPresentationSession = Boolean(currentProjection.launchId && currentProjection.playingIndex != null);
+    const hasPresentationSession = projectionReceiverAvailable(currentProjection);
     // The persisted controller state is authoritative. A service component can
     // retain an older launch ref after the operator presents a separate single
     // video, and must never pull the receiver back into that retired session.
-    const launchId = hasPresentationSession ? currentProjection.launchId : projectionLaunchIdRef.current;
-    if (projectionActive || hasPresentationSession) {
+    const prefix = `service:${activeService.id}:`;
+    const launchId = currentProjection.launchId.startsWith(prefix)
+      ? currentProjection.launchId : `${prefix}${Date.now()}`;
+    if (!hasPresentationSession) {
+      setProjectionActive(false);
+      return;
+    }
+    if (launchId) {
+      setProjectionActive(true);
       projectionLaunchIdRef.current = launchId;
       publishProjectionState({
         queue,
@@ -98,7 +107,7 @@ export function WorshipQueue({
         stopped: false,
       });
     }
-  }, [activeService, projectionActive, queue]);
+  }, [activeService, queue]);
 
   useEffect(() => {
     setReadiness(null);
@@ -123,6 +132,7 @@ export function WorshipQueue({
   useEffect(() => subscribeToProjectionCommands((command) => {
     if (!command.launchId) return;
     if (command.type === 'ready' || command.type === 'heartbeat') {
+      if (!activeService || !command.launchId.startsWith(`service:${activeService.id}:`)) return;
       const stored = readProjectionState();
       if (stored.launchId !== command.launchId) return;
       const storedItem = stored.playingIndex == null ? null : stored.queue[stored.playingIndex];
@@ -162,7 +172,7 @@ export function WorshipQueue({
       setShowProjectionGuide(false);
       setProjectionMessage('The church projection window was closed.');
     }
-  }), [queue.length, selectVideo]);
+  }), [activeService, queue.length, selectVideo]);
 
   useEffect(() => subscribeToProjectionState((state) => {
     if (!state.launchId) return;
@@ -174,17 +184,23 @@ export function WorshipQueue({
       setProjectionActive(false);
       return;
     }
+    if (!activeService || !state.launchId.startsWith(`service:${activeService.id}:`)) {
+      setProjectionActive(false);
+      setPlayingIndex(null);
+      projectionLaunchIdRef.current = '';
+      return;
+    }
     const projectedItem = state.queue[state.playingIndex];
     if (!projectedItem) return;
     const matchingIndex = queueRef.current.findIndex((entry) => entry.id === projectedItem.id);
-    if (matchingIndex < 0) return;
+    if (matchingIndex < 0 || !projectionReceiverAvailable(state)) return;
     projectionLaunchIdRef.current = state.launchId;
     playingIndexRef.current = matchingIndex;
     playbackRevisionRef.current = state.playbackRevision;
     setPlayingIndex(matchingIndex);
     setPlaybackRevision(state.playbackRevision);
     setProjectionActive(true);
-  }), []);
+  }), [activeService]);
 
   useEffect(() => {
     if (!projectionActive) return;
@@ -282,37 +298,23 @@ export function WorshipQueue({
     url.search = '';
     url.searchParams.set('projection', '1');
     url.hash = '';
-    const launchId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-    projectionLaunchIdRef.current = launchId;
+    const launchId = `service:${activeService?.id}:${Date.now()}`;
     url.searchParams.set('launch', launchId);
-
+    const launch = await openProjectionWindow(url);
+    if (launch.result === 'blocked' || launch.result === 'single-screen') {
+      setProjectionMessage(launch.result === 'blocked'
+        ? 'Allow pop-ups for this site, then choose Present again.'
+        : 'Connect the church display and choose Extend rather than Mirror, then try again.');
+      return launch.result;
+    }
     const nextRevision = playbackRevisionRef.current + 1;
-    projectionWindowRef.current = null;
+    projectionLaunchIdRef.current = launchId;
+    projectionWindowRef.current = launch.popup;
     playingIndexRef.current = 0;
     playbackRevisionRef.current = nextRevision;
     setPlayingIndex(0);
     setPlaybackRevision(nextRevision);
     setProjectionActive(true);
-    publishProjectionState({ queue, playingIndex: 0, playbackRevision: nextRevision, launchId, stopped: false, autoAdvance: false });
-
-    const launch = await openProjectionWindow(url);
-    if (launch.result === 'blocked') {
-      projectionLaunchIdRef.current = '';
-      setProjectionActive(false);
-      playingIndexRef.current = null;
-      setPlayingIndex(null);
-      setProjectionMessage('Your browser blocked the projection window. Allow pop-ups for this site, then try again.');
-      return 'blocked';
-    }
-    projectionWindowRef.current = launch.popup;
-    if (launch.result === 'single-screen') {
-      projectionWindowRef.current = null;
-      setProjectionActive(false);
-      playingIndexRef.current = null;
-      setPlayingIndex(null);
-      setProjectionMessage('Only one display was detected. Connect the church screen and choose Extend, then try again.');
-      return launch.result;
-    }
     publishProjectionState({ queue, playingIndex: 0, playbackRevision: nextRevision, launchId, stopped: false, autoAdvance: false });
     recordUsageEvent('projection_open');
     setProjectionMessage(launch.result === 'placed'
@@ -346,7 +348,15 @@ export function WorshipQueue({
         <div className="worship-queue__heading-actions">
           {activeService && queue.length > 0 && (
             <>
-              <button type="button" className="worship-queue__btn-project" onClick={() => setShowProjectionGuide(true)}><MonitorUp size={15} /> Present</button>
+              <button type="button" className="worship-queue__btn-project" disabled={opening} onClick={async () => {
+                setOpening(true);
+                try {
+                  const result = await openProjection();
+                  if (result === 'blocked' || result === 'single-screen') setShowProjectionGuide(result);
+                } finally {
+                  setOpening(false);
+                }
+              }}><MonitorUp size={15} /> {opening ? 'Opening…' : 'Present from start'}</button>
               <button type="button" className="worship-queue__btn-check" onClick={checkService}><CheckCircle2 size={15} /> Check service</button>
               <button type="button" className="worship-queue__btn-icon-danger" onClick={clearQueue} title="Clear playlist" aria-label="Clear playlist"><Trash2 size={15} /><span>Clear</span></button>
             </>
@@ -491,6 +501,7 @@ export function WorshipQueue({
         <ProjectionSetupGuide
           serviceTitle={activeService?.title || 'Current service'}
           songCount={queue.length}
+          initialResult={showProjectionGuide}
           onOpenProjection={openProjection}
           onClose={() => setShowProjectionGuide(false)}
         />

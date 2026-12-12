@@ -1,4 +1,4 @@
-import { ListMusic } from 'lucide-react';
+import { ListMusic, Search } from 'lucide-react';
 
 interface HeaderProps {
   activeTab: 'all' | 'playlist';
@@ -25,12 +25,12 @@ export function Header({ activeTab, onSelectTab, playlistCount, activeServiceTit
           <button
             type="button"
             className={`nav-tab nav-tab--playlist ${activeTab === 'playlist' ? 'is-active' : ''}`}
-            aria-pressed={activeTab === 'playlist'}
-            onClick={() => onSelectTab('playlist')}
-            title={activeServiceTitle ? `Open ${activeServiceTitle}` : 'Open service planning'}
+            onClick={() => onSelectTab(activeTab === 'playlist' ? 'all' : 'playlist')}
+            aria-label={activeTab === 'playlist' ? 'Find songs' : activeServiceTitle ? `Service plan: ${activeServiceTitle}` : 'Service plan'}
           >
-            <ListMusic size={17} /> <span className="nav-tab__label">Service plan</span>
-            {playlistCount > 0 && <span className="playlist-badge">{playlistCount}</span>}
+            {activeTab === 'playlist' ? <Search size={17} /> : <ListMusic size={17} />}
+            <span className="nav-tab__label">{activeTab === 'playlist' ? 'Find songs' : 'Service plan'}</span>
+            {activeTab !== 'playlist' && playlistCount > 0 && <span className="playlist-badge">{playlistCount}</span>}
           </button>
         </nav>
       </div>

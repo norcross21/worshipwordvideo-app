@@ -18,6 +18,22 @@ beforeEach(() => {
 });
 
 describe('account-free saved services', () => {
+  it('retains older plans when more than 100 services are created', () => {
+    for (let i = 0; i < 101; i++) upsertSavedService(createSavedService({ title: 'Service ' + i }));
+    expect(loadSavedServices()).toHaveLength(101);
+    expect(loadSavedServices().some(service => service.title === 'Service 0')).toBe(true);
+  });
+
+  it('does not report success or overwrite saved plans on storage errors', () => {
+    const original = createSavedService({ title: 'Morning' });
+    upsertSavedService(original);
+    vi.spyOn(localStorage, 'setItem').mockImplementationOnce(() => { throw new Error('Quota exceeded'); });
+    expect(() => deleteSavedService(original.id)).toThrow('Quota exceeded');
+    expect(loadSavedServices()).toEqual([original]);
+    vi.spyOn(localStorage, 'getItem').mockImplementationOnce(() => { throw new Error('Cannot read'); });
+    expect(() => upsertSavedService(createSavedService({ title: 'Evening' }))).toThrow('Cannot read');
+    expect(loadSavedServices()).toEqual([original]);
+  });
   it('creates, updates and restores a service in this browser', () => {
     const service = createSavedService({ title: 'Sunday worship', serviceDate: '2026-09-13' });
     upsertSavedService(service);

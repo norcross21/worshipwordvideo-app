@@ -23,7 +23,7 @@ import {
   upsertSavedService,
   type SavedService,
 } from '../data/localServices';
-import { formatPlaybackTime, type WorshipQueueItem } from '../data/worshipQueue';
+import { formatPlaybackTime, WORSHIP_QUEUE_LIMIT, type WorshipQueueItem } from '../data/worshipQueue';
 import { useAccessibleDialog } from '../hooks/useAccessibleDialog';
 import { recordUsageEvent } from '../lib/usageAnalytics';
 
@@ -300,12 +300,22 @@ export function SavedPlaylistsModal({
     }
   };
 
+  const saveChanges = (service: SavedService) => {
+    try {
+      setPlaylists(upsertSavedService(service));
+      return true;
+    } catch {
+      setSuccess('');
+      setError('Changes not saved. Check browser storage and try again.');
+      return false;
+    }
+  };
+
   const handleRenamePlaylist = async (playlist: SavedService, title: string): Promise<boolean> => {
     setError('');
     const renamed = { ...playlist, title, updated_at: new Date().toISOString() };
-    setPlaylists(upsertSavedService(renamed));
+    if (!saveChanges(renamed)) return false;
     onPlaylistUpsert?.(renamed);
-    if (activePlaylistId === renamed.id) await onActivatePlaylist(renamed);
     setSuccess(`Renamed service to “${renamed.title}”.`);
     return true;
   };
@@ -318,7 +328,7 @@ export function SavedPlaylistsModal({
       ...createSavedService({ title: copyTitle, notes: playlist.notes ?? undefined }),
       items: Array.isArray(playlist.items) ? playlist.items : [],
     };
-    setPlaylists(upsertSavedService(duplicate));
+    if (!saveChanges(duplicate)) return;
     onPlaylistUpsert?.(duplicate);
     setSuccess(`Created “${duplicate.title}” with ${duplicate.items.length} video${duplicate.items.length === 1 ? '' : 's'}.`);
   };
@@ -328,7 +338,7 @@ export function SavedPlaylistsModal({
     setSuccess('');
     const archivedAt = playlist.archived_at ? null : new Date().toISOString();
     const updated = { ...playlist, archived_at: archivedAt, updated_at: new Date().toISOString() };
-    setPlaylists(upsertSavedService(updated));
+    if (!saveChanges(updated)) return;
     if (archivedAt && activePlaylistId === playlist.id) onPlaylistDeleted?.(playlist.id);
     else if (!archivedAt) onPlaylistUpsert?.(updated);
     setSuccess(`${archivedAt ? 'Archived' : 'Restored'} “${playlist.title}”.`);
@@ -336,6 +346,10 @@ export function SavedPlaylistsModal({
 
   const openPlaylist = async (playlist: SavedService) => {
     setError('');
+    if (pendingItem && playlist.items.length >= WORSHIP_QUEUE_LIMIT && !playlist.items.some(item => item.youtubeId === pendingItem.youtubeId)) {
+      setError('This service is full. Choose another or create a new service.');
+      return;
+    }
     setOpeningId(playlist.id);
     try {
       await onActivatePlaylist(playlist);

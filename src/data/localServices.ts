@@ -1,7 +1,6 @@
 import { WORSHIP_QUEUE_LIMIT, type WorshipQueueItem } from './worshipQueue';
 
 const LOCAL_SERVICES_KEY = 'worship_word_video_services_v1';
-const LOCAL_SERVICE_LIMIT = 100;
 
 export interface SavedService {
   id: string;
@@ -45,23 +44,19 @@ function newestFirst(services: SavedService[]): SavedService[] {
   return [...services].sort((a, b) => b.updated_at.localeCompare(a.updated_at));
 }
 
+function readServices(): SavedService[] {
+  const parsed: unknown = JSON.parse(localStorage.getItem(LOCAL_SERVICES_KEY) ?? '[]');
+  if (!Array.isArray(parsed)) throw new Error('Cannot read saved services');
+  return newestFirst(parsed.map(normaliseService).filter((service): service is SavedService => Boolean(service)));
+}
+
 export function loadSavedServices(): SavedService[] {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(LOCAL_SERVICES_KEY) ?? '[]') as unknown;
-    if (!Array.isArray(parsed)) return [];
-    return newestFirst(parsed.map(normaliseService).filter((service): service is SavedService => Boolean(service))).slice(0, LOCAL_SERVICE_LIMIT);
-  } catch {
-    return [];
-  }
+  try { return readServices(); } catch { return []; }
 }
 
 export function saveSavedServices(services: SavedService[]): SavedService[] {
-  const safeServices = newestFirst(services.map(normaliseService).filter((service): service is SavedService => Boolean(service))).slice(0, LOCAL_SERVICE_LIMIT);
-  try {
-    localStorage.setItem(LOCAL_SERVICES_KEY, JSON.stringify(safeServices));
-  } catch {
-    // Keep the in-memory planning experience available when browser storage is restricted.
-  }
+  const safeServices = newestFirst(services.map(normaliseService).filter((service): service is SavedService => Boolean(service)));
+  localStorage.setItem(LOCAL_SERVICES_KEY, JSON.stringify(safeServices));
   return safeServices;
 }
 
@@ -80,9 +75,9 @@ export function createSavedService(input: { title: string; serviceDate?: string;
 }
 
 export function upsertSavedService(service: SavedService): SavedService[] {
-  return saveSavedServices([service, ...loadSavedServices().filter((item) => item.id !== service.id)]);
+  return saveSavedServices([service, ...readServices().filter((item) => item.id !== service.id)]);
 }
 
 export function deleteSavedService(serviceId: string): SavedService[] {
-  return saveSavedServices(loadSavedServices().filter((service) => service.id !== serviceId));
+  return saveSavedServices(readServices().filter((service) => service.id !== serviceId));
 }

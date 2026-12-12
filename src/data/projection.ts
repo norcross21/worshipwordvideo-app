@@ -36,7 +36,8 @@ export type WindowWithScreenDetails = Window & {
   getScreenDetails?: () => Promise<ProjectionScreenDetails>;
 };
 
-export type ProjectionCommandType = 'start' | 'ready' | 'heartbeat' | 'close' | 'closed' | 'ended';
+export type PlaybackStatus = 'playing' | 'paused' | 'blocked' | 'fallback';
+export type ProjectionCommandType = 'start' | 'ready' | 'heartbeat' | 'close' | 'closed' | 'ended' | 'pause' | 'resume' | PlaybackStatus;
 
 export interface ProjectionCommand {
   id: string;
@@ -252,7 +253,7 @@ export async function openProjectionWindow(url: URL, options: ProjectionWindowOp
   // fullscreened or repositioned. A remembered display opens in the right place
   // immediately, before the asynchronous screen check completes.
   const popup = window.open('', PROJECTION_WINDOW_NAME, projectionPopupFeatures(initialPlacement));
-  if (!popup) return { result: 'blocked', popup: null, reused: false };
+  if (!popup || popup === window || popup.closed) return { result: 'blocked', popup: null, reused: false };
 
   activeProjectionWindow = popup;
   const reused = popupAlreadyShowsProjection(popup);
@@ -294,6 +295,7 @@ export async function openProjectionWindow(url: URL, options: ProjectionWindowOp
     }
   }
 
+  if (popup.closed) return { result: 'blocked', popup: null, reused: false };
   if (result === 'single-screen') {
     popup.close();
     if (activeProjectionWindow === popup) activeProjectionWindow = null;
@@ -319,6 +321,20 @@ export async function openProjectionWindow(url: URL, options: ProjectionWindowOp
   }
   popup.focus();
   return { result, popup, reused };
+}
+
+// A saved playlist is not evidence that a receiver is still listening.
+export function projectionReceiverAvailable(state: ProjectionState): boolean {
+  if (!state.launchId || state.playingIndex == null) return false;
+  if (activeProjectionWindow) return !activeProjectionWindow.closed;
+  try {
+    const signal = JSON.parse(localStorage.getItem(PROJECTION_COMMAND_STORAGE_KEY) ?? 'null') as ProjectionCommand | null;
+    return Boolean(signal && signal.launchId === state.launchId
+      && ['ready', 'heartbeat', 'playing', 'paused', 'blocked', 'fallback'].includes(signal.type)
+      && Date.now() - signal.issuedAt < PROJECTION_HEARTBEAT_INTERVAL_MS * 3);
+  } catch {
+    return false;
+  }
 }
 
 export function closeProjectionWindow(): void {
@@ -369,6 +385,8 @@ export function publishProjectionState(state: ProjectionStateInput): ProjectionS
     updatedAt: Date.now(),
   };
   try { localStorage.setItem(PROJECTION_STORAGE_KEY, JSON.stringify(next)); } catch { /* Use the live transports below. */ }
+  // Storage events only fire in other documents.
+  window.dispatchEvent?.(new CustomEvent(PROJECTION_CHANNEL_NAME, { detail: next }));
   try {
     if ('BroadcastChannel' in window) {
       statePublisherChannel ??= new BroadcastChannel(PROJECTION_CHANNEL_NAME);
@@ -413,11 +431,14 @@ export function subscribeToProjectionState(onState: (state: ProjectionState) => 
   };
   window.addEventListener('storage', handleStorage);
   window.addEventListener('message', handleMessage);
+  const local = (event: Event) => deliver((event as CustomEvent<ProjectionState>).detail);
+  window.addEventListener(PROJECTION_CHANNEL_NAME, local);
   const channel = 'BroadcastChannel' in window ? new BroadcastChannel(PROJECTION_CHANNEL_NAME) : null;
   if (channel) channel.onmessage = (event: MessageEvent<ProjectionState>) => deliver(event.data);
   return () => {
     window.removeEventListener('storage', handleStorage);
     window.removeEventListener('message', handleMessage);
+    window.removeEventListener(PROJECTION_CHANNEL_NAME, local);
     channel?.close();
   };
 }
@@ -440,13 +461,14 @@ export function publishProjectionCommand(type: ProjectionCommandType, launchId: 
     // Direct opener messaging remains available.
   }
   try {
-    if (window.opener && !window.opener.closed) {
+    const target = type === 'pause' || type === 'resume' || type === 'close' ? activeProjectionWindow : window.opener;
+    if (target && !target.closed) {
       const envelope: ProjectionMessageEnvelope<ProjectionCommand> = {
         source: PROJECTION_MESSAGE_SOURCE,
         kind: 'command',
         payload: command,
       };
-      window.opener.postMessage(envelope, window.location.origin);
+      target.postMessage(envelope, window.location.origin);
     }
   } catch {
     // The storage or BroadcastChannel transport may still have delivered it.
@@ -455,10 +477,12 @@ export function publishProjectionCommand(type: ProjectionCommandType, launchId: 
 }
 
 export function subscribeToProjectionCommands(onCommand: (command: ProjectionCommand) => void): () => void {
-  let lastCommandId = '';
+  // The storage, channel and opener copies can arrive interleaved.
+  const recentIds: string[] = [];
   const deliver = (command: ProjectionCommand | null) => {
-    if (!command || command.id === lastCommandId) return;
-    lastCommandId = command.id;
+    if (!command?.id || recentIds.includes(command.id)) return;
+    recentIds.push(command.id);
+    if (recentIds.length > 32) recentIds.shift();
     onCommand(command);
   };
   const handleStorage = (event: StorageEvent) => {
@@ -467,7 +491,9 @@ export function subscribeToProjectionCommands(onCommand: (command: ProjectionCom
   };
   const handleMessage = (event: MessageEvent<unknown>) => {
     if (event.origin !== window.location.origin || !validEnvelope<ProjectionCommand>(event.data, 'command')) return;
-    activeProjectionWindow = event.source as Window | null;
+    if (event.data.payload.type === 'heartbeat' || event.data.payload.type === 'ready') {
+      activeProjectionWindow = event.source as Window | null;
+    }
     deliver(event.data.payload);
   };
   window.addEventListener('storage', handleStorage);

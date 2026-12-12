@@ -2,6 +2,8 @@ import { startTransition, useCallback, useDeferredValue, useEffect, useLayoutEff
 import {
   Search,
   ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
   BadgeCheck,
   ListPlus,
   ExternalLink,
@@ -40,7 +42,7 @@ import {
   shortPresentationLabel,
 } from '../data/songPresentation';
 import { inferWorshipSeasons, WORSHIP_SEASONS, type WorshipSeason } from '../data/songSeason';
-import { finderParameter } from '../data/finderLocation';
+import { finderParameter, videoFinderUrl } from '../data/finderLocation';
 import { YouTubePlayer } from './YouTubePlayer';
 import { youtubeWatchUrl } from '../data/youtube';
 import { firstPlayableSong } from '../data/songSelection';
@@ -55,10 +57,13 @@ import {
 } from '../lib/popularVideos';
 
 interface SongLibraryDashboardProps {
+  visible: boolean;
+  plannedVideos: string[];
+  onViewPlan: () => void;
   initialFilter?: 'all' | 'ccli' | 'hymnals' | 'verified';
   onAddToPlaylist: (song: WorshipSong) => void;
   activeServiceTitle?: string | null;
-  onPresentVideo?: (song: WorshipSong) => void;
+  onPresentVideo?: (song: WorshipSong) => Promise<boolean>;
   onVisitorEngaged?: () => void;
 }
 
@@ -84,6 +89,7 @@ function initialQueryParameter(name: string): string {
 }
 
 const initialSearchQuery = initialQueryParameter('q');
+const requestedVideo = initialQueryParameter('video');
 const requestedLanguage = initialQueryParameter('language');
 const initialLanguage = requestedLanguage || 'all';
 const requestedSeason = initialQueryParameter('season');
@@ -93,7 +99,7 @@ const initialArrangement = WORSHIP_ARRANGEMENTS.includes(requestedArrangement as
 const requestedPresentation = initialQueryParameter('presentation');
 const initialPresentation = LANGUAGE_PRESENTATIONS.includes(requestedPresentation as (typeof LANGUAGE_PRESENTATIONS)[number]) ? requestedPresentation : 'all';
 const hasInitialFinderRequest = Boolean(
-  initialSearchQuery
+  initialSearchQuery || requestedVideo
   || initialLanguage !== 'all'
   || initialSeason !== 'all'
   || initialArrangement !== 'all'
@@ -101,6 +107,7 @@ const hasInitialFinderRequest = Boolean(
 );
 
 export function SongLibraryDashboard({
+  visible, plannedVideos, onViewPlan,
   initialFilter = 'all',
   onAddToPlaylist,
   activeServiceTitle = null,
@@ -130,12 +137,22 @@ export function SongLibraryDashboard({
   const [approvedVideoIds] = useState<Set<string>>(getApprovedRuntimeVideos);
   const [visibleSongCount, setVisibleSongCount] = useState(initialResultBatchSize);
   const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
-  const [browseAllCatalogue, setBrowseAllCatalogue] = useState(false);
+  const [previewRevision, setPreviewRevision] = useState(0);
+  const [sending, setSending] = useState(false);
+  const [browseAllCatalogue, setBrowseAllCatalogue] = useState(Boolean(requestedVideo));
+  const [linkedVideo, setLinkedVideo] = useState(requestedVideo);
   const [popularItems, setPopularItems] = useState<PopularVideoCount[]>([]);
   const [popularWindowDays, setPopularWindowDays] = useState(30);
   const [popularTotalClicks, setPopularTotalClicks] = useState(0);
   const [shareFeedback, setShareFeedback] = useState('');
   const mobileBackRef = useRef<HTMLButtonElement>(null);
+  const [compact, setCompact] = useState(() => window.matchMedia(MOBILE_CATALOGUE_QUERY).matches);
+  useEffect(() => {
+    const query = window.matchMedia(MOBILE_CATALOGUE_QUERY);
+    const update = () => setCompact(query.matches);
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
   const mountedRef = useRef(false);
   const fullCatalogueRequestedRef = useRef(false);
   const fullCatalogueLoadedRef = useRef(false);
@@ -207,7 +224,10 @@ export function SongLibraryDashboard({
       })
       .catch(() => {
         fullCatalogueRequestedRef.current = false;
-        if (mountedRef.current) setCatalogueHydrating(false);
+        if (mountedRef.current) {
+          setCatalogueHydrating(false);
+          setCatalogueError('The full catalogue could not load. Check your connection and try again.');
+        }
       });
   }, []);
 
@@ -261,11 +281,23 @@ export function SongLibraryDashboard({
     }
   };
 
+  const clearFilters = () => {
+    setSelectedCategory('All');
+    setSelectedHymnal('all');
+    setSelectedSeason('all');
+    setSelectedArrangement('all');
+    setSelectedPresentation('all');
+    setOnlyVerifiedWords(false);
+    setOnlyCcliTop100(false);
+  };
+
   const showResults = () => {
     setMobileDetailOpen(false);
     if (window.matchMedia(MOBILE_CATALOGUE_QUERY).matches) {
       window.requestAnimationFrame(() => {
-        document.querySelector('.music-dashboard__toolbar')?.scrollIntoView({ block: 'start' });
+        const result = document.querySelector<HTMLButtonElement>('.song-card[aria-pressed="true"]');
+        result?.focus({ preventScroll: true });
+        (result ?? document.querySelector('.music-dashboard__toolbar'))?.scrollIntoView({ block: 'center' });
       });
     }
   };
@@ -357,13 +389,28 @@ export function SongLibraryDashboard({
   }, [popularItems, catalogueComplete, songs, requestFullCatalogue]);
 
   const activeSongList = useMemo(
-    () => (isTopTenView ? topTenEntries.map((entry) => entry.song) : filteredSongs),
-    [isTopTenView, topTenEntries, filteredSongs],
+    () => {
+      if (isTopTenView) return topTenEntries.map((entry) => entry.song);
+      if (!linkedVideo) return filteredSongs;
+      const index = filteredSongs.findIndex((song) => song.youtubeId === linkedVideo);
+      if (index < 0) return catalogueComplete || catalogueError ? filteredSongs : [];
+      return [filteredSongs[index], ...filteredSongs.slice(0, index), ...filteredSongs.slice(index + 1)];
+    },
+    [isTopTenView, topTenEntries, filteredSongs, linkedVideo, catalogueComplete, catalogueError],
   );
 
   // Only close the mobile detail view and reset pagination when the user changes
   // their search query, filters, or Top 10 vs full-catalogue mode — NEVER when
   // background catalogue hydration or a live click-count increment updates the list.
+  const resultIndex = compact && mobileDetailOpen && selectedSong
+    ? activeSongList.findIndex(song => song.id === selectedSong.id) : -1;
+  const moveResult = (step: number) => {
+    const index = resultIndex + step;
+    if (resultIndex < 0 || !activeSongList[index]) return;
+    setVisibleSongCount(old => Math.max(old, index + 1));
+    showSong(activeSongList[index]);
+  };
+
   const previousFilterKeyRef = useRef<string | null>(null);
   const filterKey = JSON.stringify([
     browseAllCatalogue,
@@ -382,10 +429,15 @@ export function SongLibraryDashboard({
     const filterChanged = previousFilterKeyRef.current !== null && previousFilterKeyRef.current !== filterKey;
     previousFilterKeyRef.current = filterKey;
     if (filterChanged) {
+      setLinkedVideo('');
       setVisibleSongCount(initialResultBatchSize());
       setMobileDetailOpen(false);
     }
   }, [filterKey]);
+
+  useLayoutEffect(() => {
+    if (linkedVideo && activeSongList[0]?.youtubeId === linkedVideo) setMobileDetailOpen(true);
+  }, [linkedVideo, activeSongList]);
 
   useLayoutEffect(() => {
     setSelectedSong((current) => {
@@ -421,10 +473,7 @@ export function SongLibraryDashboard({
     const watchPath = WATCH_PATH_BY_ID.get(song.youtubeId);
     const shareUrl = watchPath
       ? `https://www.worshipwordvideo.org${watchPath}`
-      : `https://www.worshipwordvideo.org/#${new URLSearchParams({
-        q: song.englishTitle || song.title,
-        ...(song.language && song.language !== 'English' ? { language: song.language } : {}),
-      }).toString()}`;
+      : `https://www.worshipwordvideo.org${videoFinderUrl(song.youtubeId, song.language)}`;
     const shareTitle = `${song.title} — Worship Word Video`;
     const shareText = `Watch “${song.title}” (${song.language ?? 'English'} worship lyric video) on Worship Word Video:`;
 
@@ -446,7 +495,7 @@ export function SongLibraryDashboard({
   };
 
   return (
-    <div className="music-dashboard">
+    <div className={`music-dashboard${compact && mobileDetailOpen ? ' viewing-recording' : ''}`}>
       <section className="library-intro">
         <div>
           <h1>Find worship lyric videos for church services</h1>
@@ -459,10 +508,17 @@ export function SongLibraryDashboard({
         <div className="search-box">
           <Search size={18} className="search-box__icon" />
           <input
-            type="text"
+            type="search"
+            onKeyDown={event => {
+              if (event.key === 'Enter' && !event.nativeEvent.isComposing && !isSearchPending && activeSongList[0]) {
+                showSong(activeSongList[0]);
+                event.currentTarget.blur();
+              }
+            }}
             className="search-box__input"
             aria-label="Search songs, artists, languages, or hymn numbers"
-            placeholder="Search songs, artists, languages or hymn numbers…"
+            enterKeyHint="search"
+            placeholder={compact ? "Song, artist or hymn number" : "Search songs, artists, languages or hymn numbers…"}
             value={searchQuery}
             onFocus={requestFullCatalogue}
             onChange={(event) => {
@@ -524,7 +580,12 @@ export function SongLibraryDashboard({
         </div>
       </div>
 
-      {/* Optional filters stay out of the main search path until requested. */}
+      {advancedFilterCount > 0 && <div className="finder-refine">
+        <span>{[selectedSeason, selectedCategory, selectedArrangement, selectedPresentation, selectedHymnal,
+          onlyVerifiedWords && 'Words on screen', onlyCcliTop100 && 'CCLI UK Top 100']
+          .filter(value => value && value !== 'all' && value !== 'All').join(' · ')}</span>
+        <button type="button" onClick={clearFilters}>Clear filters</button>
+      </div>}
       {showAdvancedFilters && <div className="filter-bar">
         <div className="filter-bar__grid">
           <label className="filter-field">
@@ -611,7 +672,7 @@ export function SongLibraryDashboard({
           </div>
 
           <div className="song-list-panel__scroll">
-            {catalogueLoading && !isTopTenView ? (
+            {(catalogueLoading || (linkedVideo && catalogueHydrating && !activeSongList.length)) && !isTopTenView ? (
               <div className="catalogue-loading-state" role="status"><span aria-hidden="true" /><strong>Loading the worship catalogue…</strong><small>Your service planner remains ready while the finder opens.</small></div>
             ) : catalogueError && !isTopTenView ? (
               <div className="empty-search-state" role="alert">
@@ -677,7 +738,12 @@ export function SongLibraryDashboard({
               <div className="empty-search-state">
                 <Music size={32} />
                 <p>No songs match your criteria.</p>
-                <button type="button" className="btn-secondary" onClick={() => { setBrowseAllCatalogue(false); setSearchQuery(''); setSelectedCategory('All'); setSelectedHymnal('all'); setSelectedLanguage('all'); setSelectedSeason('all'); setSelectedArrangement('all'); setSelectedPresentation('all'); setOnlyVerifiedWords(false); setOnlyCcliTop100(false); }}>
+                <button type="button" className="btn-secondary" onClick={() => {
+                  setBrowseAllCatalogue(false);
+                  setSearchQuery('');
+                  setSelectedLanguage('all');
+                  clearFilters();
+                }}>
                   Back to Top 10
                 </button>
               </div>
@@ -692,7 +758,10 @@ export function SongLibraryDashboard({
                   <Flame size={14} aria-hidden="true" /> Show Top 10 most clicked
                 </button>
               )}
-              {filteredSongs.slice(0, visibleSongCount).map((song) => {
+              {linkedVideo && catalogueComplete && activeSongList[0]?.youtubeId !== linkedVideo && (
+                <p role="status">That video is no longer listed. Browse other videos below.</p>
+              )}
+              {activeSongList.slice(0, visibleSongCount).map((song) => {
                 const isSelected = selectedSong?.id === song.id;
                 const hymnalRefs = songHymnalReferences(song);
                 return (
@@ -743,9 +812,16 @@ export function SongLibraryDashboard({
         <div className="song-detail-panel">
           {selectedSong ? (
             <>
-              <button ref={mobileBackRef} type="button" className="mobile-results-back" onClick={showResults}>
-                <ArrowLeft size={17} /> Back to results
-              </button>
+              {compact && <div className="mobile-result-navigation">
+                <button ref={mobileBackRef} type="button" className="mobile-results-back" onClick={showResults}>
+                  <ArrowLeft size={17} /> Results
+                </button>
+                {resultIndex >= 0 && <div>
+                  <button type="button" aria-label="Previous result" disabled={resultIndex === 0} onClick={() => moveResult(-1)}><ChevronLeft size={20} /></button>
+                  <span role="status">{resultIndex + 1} / {activeSongList.length.toLocaleString()}</span>
+                  <button type="button" aria-label="Next result" disabled={resultIndex + 1 >= activeSongList.length} onClick={() => moveResult(1)}><ChevronRight size={20} /></button>
+                </div>}
+              </div>}
               <div className="song-detail-panel__header">
                 <div>
                   <h2 className="song-detail__title">{selectedSong.title}</h2>
@@ -764,9 +840,10 @@ export function SongLibraryDashboard({
                     </span>
                   </div>
                   {selectedSong.catalogueReview && (
-                    <p className="song-detail__review-note">
+                    <details className="song-detail__review-note">
+                      <summary>Before using this video in church</summary>
                       YouTube link and uploader wording checked{selectedSong.qualityCheckedOn ? ` on ${selectedSong.qualityCheckedOn}` : ''}; this is not a fluent-language or theological review. Preview the complete video before using it in church.
-                    </p>
+                    </details>
                   )}
                 </div>
 
@@ -775,15 +852,29 @@ export function SongLibraryDashboard({
                     <button
                       type="button"
                       className="btn-present-single"
-                      onClick={() => onPresentVideo({
-                        ...selectedSong,
-                        wordsIndicated: selectedSong.wordsIndicated || approvedVideoIds.has(selectedSong.youtubeId),
-                      })}
+                      disabled={sending}
+                      onClick={async () => {
+                        setSending(true);
+                        try {
+                          const opened = await onPresentVideo({
+                            ...selectedSong,
+                            wordsIndicated: selectedSong.wordsIndicated || approvedVideoIds.has(selectedSong.youtubeId),
+                          });
+                          // Reset the local iframe so two copies cannot play over each other.
+                          if (opened) setPreviewRevision((value) => value + 1);
+                        } finally {
+                          setSending(false);
+                        }
+                      }}
                     >
-                      <MonitorUp size={16} /> Send to screen
+                      <MonitorUp size={16} /> {sending ? 'Opening screen…' : 'Send to screen'}
                     </button>
                   )}
-                  <button
+                  {activeServiceTitle && plannedVideos.includes(selectedSong.youtubeId) ? (
+                    <button type="button" className="btn-add-playlist" onClick={onViewPlan}>
+                      <ListPlus size={16} /> In service · View plan
+                    </button>
+                  ) : <button
                     type="button"
                     className="btn-add-playlist"
                     onClick={() => onAddToPlaylist({
@@ -791,8 +882,8 @@ export function SongLibraryDashboard({
                       wordsIndicated: selectedSong.wordsIndicated || approvedVideoIds.has(selectedSong.youtubeId),
                     })}
                   >
-                    <ListPlus size={16} /> {activeServiceTitle ? `Add to ${activeServiceTitle}` : 'Choose a service first'}
-                  </button>
+                    <ListPlus size={16} /> {activeServiceTitle ? 'Add to service' : 'Choose or create service'}
+                  </button>}
                 </div>
               </div>
 
@@ -812,11 +903,12 @@ export function SongLibraryDashboard({
               {selectedSong.youtubeId ? (
                 <>
                   <div className="video-player-wrapper">
-                    <YouTubePlayer
+                    {visible && (!compact || mobileDetailOpen) && <YouTubePlayer
+                      key={previewRevision}
                       videoId={selectedSong.youtubeId}
                       title={`${selectedSong.title} - ${selectedSong.artist}`}
                       autoplay={false}
-                    />
+                    />}
                   </div>
                   <div className="video-fallback-links">
                     <a className="video-fallback-link" href={youtubeWatchUrl(selectedSong.youtubeId)} target="_blank" rel="noreferrer">

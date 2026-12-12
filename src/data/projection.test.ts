@@ -4,10 +4,12 @@ import {
   openProjectionWindow,
   projectionEndedTransition,
   projectionPopupFeatures,
+  projectionReceiverAvailable,
   projectionScreenKey,
   projectionScreenOptions,
   publishProjectionState,
   readProjectionState,
+  subscribeToProjectionCommands,
   type ProjectionState,
   type ProjectionScreenInfo,
 } from './projection';
@@ -74,6 +76,54 @@ describe('projection window helpers', () => {
       screens: [laptop, mainProjector, sideProjector],
       currentScreen: laptop,
     })).toEqual([sideProjector, mainProjector]);
+  });
+
+  it('ignores delayed duplicate pause commands after resume', () => {
+    const target = new EventTarget();
+    vi.stubGlobal('window', target);
+    const received = vi.fn();
+    const unsubscribe = subscribeToProjectionCommands(received);
+    for (const type of ['pause', 'resume', 'pause']) {
+      target.dispatchEvent(Object.assign(new Event('storage'), {
+        key: 'worship_word_video_projection_command_v1',
+        newValue: JSON.stringify({ id: type, type, launchId: 'test' }),
+      }));
+    }
+    unsubscribe();
+    expect(received.mock.calls.map(([command]) => command.type)).toEqual(['pause', 'resume']);
+  });
+
+  it('never treats a saved service alone as a connected receiver', () => {
+    const signal = { type: 'heartbeat', launchId: presentationState.launchId, issuedAt: Date.now() };
+    vi.stubGlobal('localStorage', { getItem: () => JSON.stringify(signal) });
+    expect(projectionReceiverAvailable(presentationState)).toBe(true);
+    signal.issuedAt -= 60_000;
+    expect(projectionReceiverAvailable(presentationState)).toBe(false);
+    signal.issuedAt = Date.now();
+    signal.type = 'closed';
+    expect(projectionReceiverAvailable(presentationState)).toBe(false);
+  });
+
+  it('does not move the dashboard if the popup is blocked or resolves to itself', async () => {
+    const open = vi.fn();
+    const controller = { screen: laptop, open, moveTo: vi.fn(), close: vi.fn() };
+    vi.stubGlobal('window', controller);
+    open.mockReturnValueOnce(null).mockReturnValueOnce(controller);
+    for (let i = 0; i < 2; i++) {
+      expect((await openProjectionWindow(new URL('https://example.test/'))).result).toBe('blocked');
+    }
+    expect(controller.moveTo).not.toHaveBeenCalled();
+    expect(controller.close).not.toHaveBeenCalled();
+  });
+
+  it('targets an extended Sidecar display to the left of the laptop', () => {
+    const ipad = { ...projector, availLeft: -1116, availWidth: 1116, availHeight: 742 };
+    const target = chooseProjectionScreen({ screens: [ipad, laptop], currentScreen: laptop });
+    expect(target).toBe(ipad);
+    const features = projectionPopupFeatures(ipad);
+    expect(features).toContain('left=-1116');
+    expect(features).toContain('width=1116');
+    expect(features).toContain('height=742');
   });
 
   it('requests a minimal correctly positioned popup', () => {

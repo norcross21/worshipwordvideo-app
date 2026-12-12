@@ -9,7 +9,7 @@ import { WORSHIP_VIDEO_AUDIT } from '../src/data/worshipVideoAudit';
 import type { LanguagePresentation, WorshipSong } from '../src/data/worshipSongs';
 import { canonicaliseSongLanguage } from '../src/data/songLanguage';
 import { SONG_FAMILIES, songFamilyForSong, type SongFamilyDefinition } from '../src/data/songFamilies';
-import { finderUrl } from '../src/data/finderLocation';
+import { finderUrl, videoFinderUrl } from '../src/data/finderLocation';
 import { PUBLIC_CONTACT_EMAIL } from '../src/data/contact';
 import VIDEO_WATCH_PAGE_DATA from '../src/data/videoWatchPages.json';
 
@@ -379,10 +379,8 @@ ${page.videoEmbedUrl ? `  <meta property="og:video" content="${page.videoEmbedUr
 
 function songRows(songs: WorshipSong[], language?: string, watchPagePaths?: Map<string, string>): string {
   return songs.slice(0, 18).map((song) => {
-    const query = new URLSearchParams({ q: song.englishTitle || song.title });
-    if (language) query.set('language', language);
     const presentation = inferLanguagePresentation(song);
-    const href = watchPagePaths?.get(song.youtubeId) ?? finderUrl(query);
+    const href = watchPagePaths?.get(song.youtubeId) ?? escapeHtml(videoFinderUrl(song.youtubeId, language ?? song.language));
     return `<li>
       <a href="${href}"><strong>${escapeHtml(song.title)}</strong></a>
       ${song.englishTitle && song.englishTitle !== song.title ? `<span class="seo-translation">English: ${escapeHtml(song.englishTitle)}</span>` : ''}
@@ -879,7 +877,7 @@ function languagePage(language: string, songs: WorshipSong[], related: string[],
       ? `Every ${escapeHtml(language)} lyric video in the catalogue, in alphabetical order by its upload title, with the uploader alongside.`
       : `${listedSongs.length.toLocaleString('en-GB')} selected ${escapeHtml(language)} lyric videos across A–Z, in alphabetical order by upload title. <a class="seo-text-link" href="${finderUrl(appQuery)}">Search all ${count.toLocaleString('en-GB')} in the finder →</a>`}</p>
     <ol class="seo-title-list">${listedSongs.map((song) => {
-      const path = watchPagePaths.get(song.youtubeId);
+      const path = watchPagePaths.get(song.youtubeId) ?? escapeHtml(videoFinderUrl(song.youtubeId, language));
       const title = escapeHtml(song.title);
       return `<li>${path ? `<a href="${path}">${title}</a>` : title}<span> · ${escapeHtml(song.artist)}</span></li>`;
     }).join('')}</ol>
@@ -893,7 +891,8 @@ function languagePage(language: string, songs: WorshipSong[], related: string[],
     <p class="seo-eyebrow">Multilingual worship catalogue</p>
     <h1>${languageSeoOverride?.heading ?? `${escapeHtml(language)} worship videos with words`}</h1>
     <p class="seo-lead">${languageSeoOverride?.lead ?? `Explore ${count.toLocaleString('en-GB')} playable Christian worship and hymn videos catalogued for ${escapeHtml(language)}-speaking churches, international congregations and services where English is a second language.`}</p>
-    <div class="seo-actions"><a class="seo-button" href="${finderUrl(appQuery)}">Search all ${escapeHtml(language)} videos</a><a class="seo-button seo-button--quiet" href="/guides/multilingual-worship/">Plan multilingual worship</a></div>
+    <div class="seo-actions"><a class="seo-button" href="${finderUrl(appQuery)}">Search all ${escapeHtml(language)} videos</a><a class="seo-button seo-button--quiet" href="#song-list">Browse A–Z</a></div>
+    <p><a class="seo-text-link" href="/guides/multilingual-worship/">Plan multilingual worship →</a></p>
     <div class="seo-utility-actions"><button type="button" class="seo-utility-btn" data-seo-print>Print / Save PDF song list</button><button type="button" class="seo-utility-btn" data-seo-share>Share this collection</button></div>
   </article>
   <section class="seo-stats" aria-label="Catalogue summary">
@@ -1353,7 +1352,7 @@ function videoWatchPage(video: VideoWatchPageRecord, allVideos: VideoWatchPageRe
       <iframe src="${embedUrl}" title="${escapeHtml(video.videoTitle)}" width="1280" height="720" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
     </div>
     <p class="seo-lead">A playable YouTube worship video catalogued as ${escapeHtml(video.presentation.toLowerCase())}. Preview the complete video before using it in a church service.</p>
-    <div class="seo-actions"><a class="seo-button" href="${finderUrl(finderQuery)}">Find related versions</a><a class="seo-button seo-button--quiet" href="${languagePath}">Explore ${escapeHtml(video.language)} worship</a><a class="seo-button seo-button--quiet" href="https://www.youtube.com/watch?v=${video.youtubeId}" rel="noopener noreferrer">Open on YouTube</a></div>
+    <div class="seo-actions"><a class="seo-button" href="${escapeHtml(videoFinderUrl(video.youtubeId, video.language))}">Open in service planner</a><a class="seo-button seo-button--quiet" href="${finderUrl(finderQuery)}">Find related versions</a><a class="seo-button seo-button--quiet" href="${languagePath}">Explore ${escapeHtml(video.language)} worship</a><a class="seo-button seo-button--quiet" href="https://www.youtube.com/watch?v=${video.youtubeId}" rel="noopener noreferrer">Open on YouTube</a></div>
     <div class="seo-utility-actions"><button type="button" class="seo-utility-btn" data-seo-share>Share this video page</button></div>
   </article>
   <section class="seo-video-facts" aria-label="Video details">

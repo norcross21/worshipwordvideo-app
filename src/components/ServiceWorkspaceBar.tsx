@@ -32,7 +32,7 @@ export function ServiceWorkspaceBar({
   const status = saveState === 'saving'
     ? 'Saving…'
     : saveState === 'error'
-      ? 'Not saved — check connection'
+      ? 'Not saved'
       : activeService
         ? `${activeService.items?.length ?? 0} video${activeService.items?.length === 1 ? '' : 's'}`
         : 'Choose one before adding videos';
@@ -47,7 +47,7 @@ export function ServiceWorkspaceBar({
             <select
               aria-label="Current service"
               value={activeService.id}
-              disabled={loading}
+              disabled={loading || saveState === 'error'}
               onChange={(event) => selectService(event.target.value)}
             >
               {choices.map((service) => (

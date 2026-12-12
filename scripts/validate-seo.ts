@@ -67,6 +67,10 @@ const watchPageData = JSON.parse(await readFile(resolve(ROOT, 'src', 'data', 'vi
 const catalogue = JSON.parse(catalogueText) as { version?: number; checkedOn?: string; dictionaries?: { language?: string[] }; songs?: unknown[][] };
 const starterCatalogue = JSON.parse(starterCatalogueText) as { version?: number; songs?: unknown[][] };
 const catalogueRows = catalogue.songs ?? [];
+const videoLanguages = new Map(catalogueRows.map(row => [
+  row[4], catalogue.dictionaries?.language?.[Number(row[5]) - 1] ?? 'English',
+]));
+let recordingLinks = 0;
 const starterRows = starterCatalogue.songs ?? [];
 const catalogueVideoIds = catalogueRows.map((row) => row[4]).filter((value): value is string => typeof value === 'string');
 const watchPageLanguages = new Set(watchPageData.map((video) => video.language));
@@ -113,6 +117,16 @@ for (const file of pages) {
   if (description && (decodedLength(description) < 70 || decodedLength(description) > 165)) errors.push(`${route}: description length should be 70–165 characters`);
   if (/href="\/\?/.test(html)) errors.push(`${route}: finder links must use fragment parameters, not crawlable query parameters`);
   if (!html.includes('href="/about/"') && route !== '/about/') errors.push(`${route}: missing editorial-method link to /about/`);
+
+  for (const link of html.matchAll(/href="\/#main-content\?video=([^"]+)"/g)) {
+    const params = new URLSearchParams('video=' + link[1].replaceAll('&amp;', '&'));
+    const id = params.get('video');
+    const language = params.get('language');
+    if (!videoLanguages.has(id) || (language && videoLanguages.get(id) !== language)) {
+      errors.push(`${route}: recording link does not match catalogue: ${id} (${language})`);
+    }
+    recordingLinks++;
+  }
 
   if (title) {
     const earlier = titles.get(title);
@@ -214,6 +228,7 @@ console.log(JSON.stringify({
   videoLanguages: watchPageLanguages.size,
   videoSitemapUrls: videoSitemapUrls.size,
   internalLinks: 'valid',
+  recordingLinks,
   catalogueVideos: catalogueRows.length,
   starterVideos: starterRows.length,
   starterBytes: Buffer.byteLength(starterCatalogueText),

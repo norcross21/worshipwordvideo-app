@@ -4,6 +4,7 @@ import { useAccessibleDialog } from '../hooks/useAccessibleDialog';
 import type { ProjectionLaunchResult } from '../data/projection';
 
 interface ProjectionSetupGuideProps {
+  initialResult?: ProjectionLaunchResult;
   serviceTitle: string;
   songCount: number;
   onOpenProjection: () => Promise<ProjectionLaunchResult>;
@@ -11,12 +12,13 @@ interface ProjectionSetupGuideProps {
 }
 
 export function ProjectionSetupGuide({
+  initialResult,
   serviceTitle,
   songCount,
   onOpenProjection,
   onClose,
 }: ProjectionSetupGuideProps) {
-  const [launchResult, setLaunchResult] = useState<ProjectionLaunchResult | null>(null);
+  const [launchResult, setLaunchResult] = useState<ProjectionLaunchResult | null>(initialResult ?? null);
   const [opening, setOpening] = useState(false);
   const platform = useMemo(() => /mac|iphone|ipad/i.test(navigator.platform || navigator.userAgent) ? 'mac' : 'windows', []);
   const dialogRef = useAccessibleDialog<HTMLDivElement>(onClose);

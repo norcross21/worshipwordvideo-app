@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { finderParameter, finderUrl } from './finderLocation';
+import { finderParameter, finderUrl, videoFinderUrl } from './finderLocation';
 
 describe('finder locations', () => {
+  it('preserves a precise recording and accepts older title-only shares', () => {
+    const url = new URL(videoFinderUrl('abcdefg-123', 'Persian / Farsi'), 'https://example.test');
+    expect(url.search).toBe('');
+    expect(finderParameter('', url.hash, 'video')).toBe('abcdefg-123');
+    expect(finderParameter('', url.hash, 'language')).toBe('Persian / Farsi');
+    expect(finderParameter('', '#q=Holy+Forever&language=Twi', 'q')).toBe('Holy Forever');
+  });
   it('opens language and vocal-format selections together', () => {
     const language = 'Luganda';
     const presentation = 'Native-language vocal with English subtitles';

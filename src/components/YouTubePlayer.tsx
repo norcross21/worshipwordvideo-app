@@ -5,7 +5,11 @@ import {
   type YouTubePlayerInstance,
 } from '../lib/youtubeIframeApi';
 
+import type { PlaybackStatus } from '../data/projection';
+
 interface YouTubePlayerProps {
+  onPlayback?: (status: PlaybackStatus) => void;
+  onPlayer?: (instance: YouTubePlayerInstance | null) => void;
   videoId: string;
   title: string;
   autoplay?: boolean;
@@ -79,8 +83,10 @@ function EventAwareYouTubePlayer({
   startSeconds,
   endSeconds,
   controls = true,
-  onEnded,
+  onEnded, onPlayback, onPlayer,
 }: YouTubePlayerProps) {
+  const callbacks = useRef({ onPlayback, onPlayer });
+  callbacks.current = { onPlayback, onPlayer };
   const hostRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YouTubePlayerInstance | null>(null);
   const endedHandlerRef = useRef(onEnded);
@@ -88,6 +94,13 @@ function EventAwareYouTubePlayer({
   const [ready, setReady] = useState(false);
   const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   endedHandlerRef.current = onEnded;
+
+  useEffect(() => {
+    if (playerUnavailable) {
+      callbacks.current.onPlayer?.(null);
+      callbacks.current.onPlayback?.('fallback');
+    }
+  }, [playerUnavailable]);
 
   useEffect(() => {
     let disposed = false;
@@ -115,14 +128,23 @@ function EventAwareYouTubePlayer({
           host: 'https://www.youtube-nocookie.com',
           playerVars,
           events: {
-            onReady: () => {
-              if (!disposed) setReady(true);
+            onReady: ({ target }) => {
+              if (disposed) return;
+              callbacks.current.onPlayer?.(target);
+              setReady(true);
             },
             onAutoplayBlocked: () => {
-              if (!disposed) setAutoplayBlocked(true);
+              if (disposed) return;
+              setAutoplayBlocked(true);
+              callbacks.current.onPlayback?.('blocked');
             },
             onStateChange: (event) => {
-              if (!disposed && event.data === YOUTUBE_PLAYER_ENDED) endedHandlerRef.current?.();
+              if (disposed) return;
+              if (event.data === 1) {
+                setAutoplayBlocked(false);
+                callbacks.current.onPlayback?.('playing');
+              } else if (event.data === 2) callbacks.current.onPlayback?.('paused');
+              else if (event.data === YOUTUBE_PLAYER_ENDED) endedHandlerRef.current?.();
             },
             onError: () => {
               if (!disposed) setPlayerUnavailable(true);
@@ -142,6 +164,7 @@ function EventAwareYouTubePlayer({
       } catch {
         // YouTube may already have removed its iframe during navigation.
       }
+      callbacks.current.onPlayer?.(null);
       playerRef.current = null;
     };
   }, [autoplay, controls, endSeconds, startSeconds, videoId]);

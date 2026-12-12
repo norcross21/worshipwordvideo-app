@@ -5,6 +5,7 @@ import {
   getActiveServiceId,
   getWorshipQueue,
   addToWorshipQueue,
+  WORSHIP_QUEUE_LIMIT,
   saveActiveServiceId,
   saveWorshipQueue,
   worshipQueueItem,
@@ -93,7 +94,14 @@ function MainApp() {
 
     setServiceSaveState('saving');
     const updated = { ...current, items: queue, updated_at: new Date().toISOString() };
-    const stored = upsertSavedService(updated);
+    if (savedStateTimerRef.current) window.clearTimeout(savedStateTimerRef.current);
+    let stored: SavedService[];
+    try {
+      stored = upsertSavedService(updated);
+    } catch {
+      setServiceSaveState('error');
+      return;
+    }
     activeServiceRef.current = updated;
     setActiveService(updated);
     setAvailableServices(currentServices(stored));
@@ -122,6 +130,10 @@ function MainApp() {
       return;
     }
 
+    if (queue.length >= WORSHIP_QUEUE_LIMIT && !queue.some(entry => entry.youtubeId === item.youtubeId)) {
+      showToast('This plan is full. Remove a video or start another service.');
+      return;
+    }
     const nextQueue = addToWorshipQueue(queue, item);
     setQueue(nextQueue);
     if (nextQueue.length > queue.length) recordUsageEvent('playlist_add');
@@ -134,6 +146,10 @@ function MainApp() {
     let items = Array.isArray(playlist.items) ? playlist.items : [];
     const recoveredItems = activeService ? [] : queue;
     for (const recoveredItem of recoveredItems) items = addToWorshipQueue(items, recoveredItem);
+    const alreadyAdded = pendingPlaylistItem && items.some(item => item.youtubeId === pendingPlaylistItem.youtubeId);
+    if (pendingPlaylistItem && !alreadyAdded && items.length >= WORSHIP_QUEUE_LIMIT) {
+      throw new Error('Service full');
+    }
     if (pendingPlaylistItem) items = addToWorshipQueue(items, pendingPlaylistItem);
 
     const nextService = {
@@ -142,7 +158,7 @@ function MainApp() {
       updated_at: JSON.stringify(items) === JSON.stringify(playlist.items) ? playlist.updated_at : new Date().toISOString(),
     };
     const stored = upsertSavedService(nextService);
-    if (pendingPlaylistItem) recordUsageEvent('playlist_add');
+    if (pendingPlaylistItem && !alreadyAdded) recordUsageEvent('playlist_add');
     activeServiceRef.current = nextService;
     setActiveService(nextService);
     setAvailableServices(currentServices(stored));
@@ -151,7 +167,7 @@ function MainApp() {
     saveActiveServiceId(playlist.id);
     setPendingPlaylistItem(null);
     setServiceSaveState('saved');
-    showToast(pendingPlaylistItem
+    showToast(alreadyAdded ? `This video is already in ${playlist.title}.` : pendingPlaylistItem
       ? `✓ Added “${pendingPlaylistItem.title}” to ${playlist.title}`
       : recoveredItems.length
         ? `✓ Opened ${playlist.title} and recovered ${recoveredItems.length} video${recoveredItems.length === 1 ? '' : 's'}`
@@ -178,19 +194,10 @@ function MainApp() {
   };
 
   const handlePresentSingleVideo = async (song: WorshipSong) => {
-    if (!song.youtubeId) return;
+    if (!song.youtubeId) return false;
     const item = worshipQueueItem(song);
     const playbackRevision = Date.now();
     const launchId = `single-${playbackRevision}`;
-    publishProjectionState({
-      queue: [item],
-      playingIndex: 0,
-      playbackRevision,
-      launchId,
-      stopped: false,
-      autoAdvance: false,
-    });
-
     const url = new URL(window.location.href);
     url.search = '';
     url.searchParams.set('projection', '1');
@@ -199,24 +206,25 @@ function MainApp() {
     const launch = await openProjectionWindow(url);
     if (launch.result === 'blocked') {
       showToast('Your browser blocked the presentation window. Allow pop-ups for this site, then try again.', 4_000);
-      return;
+      return false;
     }
     if (launch.result === 'single-screen') {
       showToast('Connect a second display and choose Extend, then try Send to screen again.', 4_000);
-      return;
+      return false;
     }
     recordUsageEvent('projection_open');
     publishProjectionState({
       queue: [item],
       playingIndex: 0,
-      playbackRevision: playbackRevision + 1,
+      playbackRevision,
       launchId,
       stopped: false,
       autoAdvance: false,
     });
     showToast(launch.result === 'placed'
-      ? `Showing “${song.title}” on the second screen.`
-      : `Showing “${song.title}” in the linked church-screen window.`);
+      ? `Opening “${song.title}” on the second screen.`
+      : `Opening “${song.title}” in the linked church-screen window.`);
+    return true;
   };
 
   return (
@@ -229,7 +237,7 @@ function MainApp() {
         activeServiceTitle={activeService?.title ?? null}
       />
 
-      <ProjectionControllerDock />
+      <ProjectionControllerDock showTest={activeTab === 'playlist'} />
 
       {toastMessage && <div className="toast-notification" role="status">{toastMessage}</div>}
 
@@ -238,13 +246,15 @@ function MainApp() {
           services={availableServices}
           activeService={activeService}
           saveState={serviceSaveState}
-          onSelectService={handleActivateService}
+          onSelectService={(service) => handleActivateService(service).catch(() => showToast('Could not switch service. Check browser storage.'))}
           onCreateService={() => {
+            if (serviceSaveState === 'error') return showToast('Retry saving your changes before creating a service.');
             setPendingPlaylistItem(null);
             setServiceModalMode('create');
             setShowSavedPlaylistsModal(true);
           }}
           onManageServices={() => {
+            if (serviceSaveState === 'error') return showToast('Retry saving your changes before changing service.');
             setPendingPlaylistItem(null);
             setServiceModalMode('manage');
             setShowSavedPlaylistsModal(true);
@@ -252,7 +262,12 @@ function MainApp() {
         />
 
         <Suspense fallback={<LoadingPanel />}>
-          {activeTab === 'playlist' ? (
+          {serviceSaveState === 'error' && (
+            <p role="alert" className="planner-warning">Changes not saved. Keep this tab open and check browser storage.
+              <button className="btn-secondary" onClick={() => setQueue([...queue])}>Retry save</button>
+            </p>
+          )}
+          {activeTab === 'playlist' && (
             <WorshipQueue
               key={activeService?.id ?? 'no-service'}
               queue={queue}
@@ -264,17 +279,19 @@ function MainApp() {
               }}
               onBrowseSongs={() => setActiveTab('all')}
             />
-          ) : (
-            <>
+          )}
+          <div hidden={activeTab !== 'all'}>
               <SongLibraryDashboard
+                visible={activeTab === 'all'}
+                plannedVideos={queue.map(item => item.youtubeId)}
+                onViewPlan={() => setActiveTab('playlist')}
                 initialFilter="all"
                 onAddToPlaylist={handleAddToPlaylist}
                 activeServiceTitle={activeService?.title ?? null}
                 onPresentVideo={handlePresentSingleVideo}
               />
               <SeoDiscoverySection />
-            </>
-          )}
+          </div>
         </Suspense>
       </main>
 
