@@ -361,11 +361,43 @@ export function SongLibraryDashboard({
     [isTopTenView, topTenEntries, filteredSongs],
   );
 
+  // Only close the mobile detail view and reset pagination when the user changes
+  // their search query, filters, or Top 10 vs full-catalogue mode — NEVER when
+  // background catalogue hydration or a live click-count increment updates the list.
+  const previousFilterKeyRef = useRef<string | null>(null);
+  const filterKey = JSON.stringify([
+    browseAllCatalogue,
+    deferredSearchQuery.trim(),
+    selectedLanguage,
+    selectedCategory,
+    selectedHymnal,
+    selectedSeason,
+    selectedArrangement,
+    selectedPresentation,
+    onlyVerifiedWords,
+    onlyCcliTop100,
+  ]);
+
   useLayoutEffect(() => {
-    setVisibleSongCount(initialResultBatchSize());
-    setMobileDetailOpen(false);
-    setSelectedSong((current) => activeSongList.find((song) => song.id === current?.id) ?? firstPlayableSong(activeSongList));
-  }, [activeSongList]);
+    const filterChanged = previousFilterKeyRef.current !== null && previousFilterKeyRef.current !== filterKey;
+    previousFilterKeyRef.current = filterKey;
+    if (filterChanged) {
+      setVisibleSongCount(initialResultBatchSize());
+      setMobileDetailOpen(false);
+    }
+  }, [filterKey]);
+
+  useLayoutEffect(() => {
+    setSelectedSong((current) => {
+      if (current && activeSongList.some((song) => song.id === current.id)) {
+        return current;
+      }
+      if (current && mobileDetailOpen) {
+        return current;
+      }
+      return firstPlayableSong(activeSongList);
+    });
+  }, [activeSongList, mobileDetailOpen]);
 
   const selectedHymnalReferences = useMemo(
     () => selectedSong ? songHymnalReferences(selectedSong) : [],
