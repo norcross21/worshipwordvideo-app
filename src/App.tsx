@@ -317,6 +317,7 @@ function MainApp() {
             <a href="/guides/">Church guides</a>
             <a href="/embed-widget/">Embed on church site</a>
             <a href="/about/">About &amp; catalogue method</a>
+            <a href="https://www.youtube.com/@worshipwordvideo" target="_blank" rel="noreferrer">YouTube channel</a>
             <a href={contactMailto('enquiry')}>Contact: {PUBLIC_CONTACT_EMAIL}</a>
             <button type="button" onClick={() => setShowLegalModal(true)}>Terms, Privacy &amp; Copyright</button>
             <a href={contactMailto('content report')}>Report a content concern</a>
