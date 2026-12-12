@@ -25,7 +25,7 @@ import { SeoDiscoverySection } from './components/SeoDiscoverySection';
 import { SearchClicksBadge } from './components/SearchClicksBadge';
 import { configureUsageAnalytics, recordUsageEvent } from './lib/usageAnalytics';
 import { recordSearchReferral } from './lib/popularVideos';
-import { openProjectionWindow, publishProjectionState } from './data/projection';
+import { openProjectionWindow, publishProjectionCommand, publishProjectionState, readProjectionState } from './data/projection';
 import { PUBLIC_CONTACT_EMAIL, contactMailto } from './data/contact';
 
 const SongLibraryDashboard = lazy(() => import('./components/SongLibraryDashboard').then((module) => ({ default: module.SongLibraryDashboard })));
@@ -60,7 +60,8 @@ function LoadingPanel({ label = 'Loading Worship Word Video…' }: { label?: str
 
 function MainApp() {
   const [initialPlanning] = useState(restorePlanningState);
-  const [activeTab, setActiveTab] = useState<'all' | 'playlist'>('all');
+  const controller = new URLSearchParams(window.location.search).get('controller');
+  const [activeTab, setActiveTab] = useState<'all' | 'playlist'>(controller === 'plan' ? 'playlist' : 'all');
   const [queue, setQueue] = useState<WorshipQueueItem[]>(initialPlanning.queue);
   const [activeService, setActiveService] = useState<SavedService | null>(initialPlanning.activeService);
   const [availableServices, setAvailableServices] = useState<SavedService[]>(initialPlanning.services);
@@ -75,8 +76,26 @@ function MainApp() {
 
   useEffect(() => {
     configureUsageAnalytics({ accessToken: null, suppressed: false });
+    if (controller) return;
     recordUsageEvent('visit', 'page');
     recordSearchReferral();
+  }, [controller]);
+
+  useEffect(() => {
+    const restore = () => {
+      const current = readProjectionState();
+      if (current.launchId) publishProjectionCommand('closed', current.launchId);
+      if (current.launchId.startsWith('test-') && !current.stopped) {
+        publishProjectionState({ ...current, stopped: true });
+      }
+      const latest = restorePlanningState();
+      activeServiceRef.current = latest.activeService;
+      setActiveService(latest.activeService);
+      setAvailableServices(latest.services);
+      setQueue(latest.queue);
+    };
+    window.addEventListener('projection-return', restore);
+    return () => window.removeEventListener('projection-return', restore);
   }, []);
 
   useEffect(() => {

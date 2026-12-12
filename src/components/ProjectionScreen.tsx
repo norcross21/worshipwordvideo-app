@@ -20,7 +20,7 @@ function placementFromUrl(): { left: number; top: number; width: number; height:
     : null;
 }
 
-export function ProjectionScreen() {
+export function ProjectionScreen({ embedded = false }: { embedded?: boolean }) {
   const urlLaunchId = new URLSearchParams(window.location.search).get('launch') ?? '';
   const [projection, setProjection] = useState(() => {
     const saved = readProjectionState();
@@ -68,8 +68,9 @@ export function ProjectionScreen() {
       return;
     }
     publishProjectionCommand('closed', activeLaunchId);
-    window.close();
-  }), [activeLaunchId, playbackKey]);
+    if (embedded) void document.exitFullscreen();
+    else window.close();
+  }), [activeLaunchId, playbackKey, embedded]);
 
   useEffect(() => {
     document.body.classList.add('projection-body');
@@ -128,8 +129,9 @@ export function ProjectionScreen() {
   }, [activeLaunchId, playbackKey, testing, isFullscreen]);
 
   useEffect(() => {
+    if (embedded) return;
     document.title = itemTitle ? `${itemTitle} · Projection` : 'Worship projection';
-  }, [itemTitle]);
+  }, [itemTitle, embedded]);
 
   useEffect(() => {
     if (item) hadVideoRef.current = true;
@@ -142,7 +144,8 @@ export function ProjectionScreen() {
 
   const closeProjection = () => {
     publishProjectionCommand('closed', activeLaunchId);
-    window.close();
+    if (embedded) void document.exitFullscreen();
+    else window.close();
   };
 
   return (

@@ -1,4 +1,5 @@
 import type { WorshipQueueItem } from './worshipQueue';
+import { companionActive, presentOnDisplay } from './fullscreenStage';
 
 const PROJECTION_STORAGE_KEY = 'worship_word_video_projection_v1';
 const PROJECTION_CHANNEL_NAME = 'worship-word-video-projection';
@@ -233,12 +234,11 @@ function popupAlreadyShowsProjection(popup: Window): boolean {
   }
 }
 
-/**
- * Open the clean receiver synchronously, then use the Window Management API to
- * move it to an external display when the browser grants access. Repeated calls
- * reuse the named receiver so choosing another song never creates stray windows.
- */
+/** Choose the external screen before consuming the operator's click. */
 export async function openProjectionWindow(url: URL, options: ProjectionWindowOptions = {}): Promise<ProjectionWindowLaunch> {
+  if (companionActive()) {
+    return { result: 'placed', popup: window.opener, reused: true };
+  }
   const multiScreenWindow = window as WindowWithScreenDetails;
   const rememberedScreen = readRememberedProjectionScreen();
   const initialPlacement: ProjectionScreenInfo = rememberedScreen ?? {
@@ -248,27 +248,8 @@ export async function openProjectionWindow(url: URL, options: ProjectionWindowOp
     availHeight: Math.min(720, window.screen.availHeight),
   };
 
-  // Open synchronously from the click so Chrome recognises this as a permitted
-  // popup. Only this clean receiver is moved; the controller document is never
-  // fullscreened or repositioned. A remembered display opens in the right place
-  // immediately, before the asynchronous screen check completes.
-  const popup = window.open('', PROJECTION_WINDOW_NAME, projectionPopupFeatures(initialPlacement));
-  if (!popup || popup === window || popup.closed) return { result: 'blocked', popup: null, reused: false };
-
-  activeProjectionWindow = popup;
-  const reused = popupAlreadyShowsProjection(popup);
-  if (!reused) {
-    try {
-      popup.document.title = 'Preparing church screen…';
-      popup.document.body.style.cssText = 'display:grid;place-items:center;min-height:100vh;margin:0;color:#fff;background:#06162d;font:700 22px system-ui,sans-serif';
-      popup.document.body.textContent = 'Preparing the church screen…';
-    } catch {
-      // The same-origin projection URL will still load.
-    }
-  }
-
   let target: ProjectionScreenInfo | null = rememberedScreen;
-  let result: ProjectionLaunchResult = target ? 'placed' : 'opened';
+  let result: ProjectionLaunchResult = 'opened';
   if (multiScreenWindow.getScreenDetails) {
     try {
       const details = await multiScreenWindow.getScreenDetails();
@@ -283,6 +264,17 @@ export async function openProjectionWindow(url: URL, options: ProjectionWindowOp
         : rememberedIndex >= 0 ? rememberedIndex : 0;
       target = availableTargets[targetIndex] ?? chooseProjectionScreen(details);
       if (target) {
+        if (details.screens.length === 2 && details.currentScreen && typeof document !== 'undefined'
+          && document.fullscreenEnabled && !document.fullscreenElement
+          && (!activeProjectionWindow || activeProjectionWindow.closed)) {
+          const plan = !url.searchParams.get('launch')?.startsWith('single-');
+          const controls = await presentOnDisplay(target, projectionPopupFeatures(details.currentScreen), plan);
+          if (controls === null) return { result: 'blocked', popup: null, reused: false };
+          if (controls) {
+            rememberProjectionScreen(target);
+            return { result: 'placed', popup: controls, reused: false };
+          }
+        }
         result = 'placed';
         rememberProjectionScreen(target);
       } else if (details.screens.length < 2) {
@@ -290,16 +282,15 @@ export async function openProjectionWindow(url: URL, options: ProjectionWindowOp
         target = null;
       }
     } catch {
+      target = rememberedScreen;
+      if (target) result = 'placed';
       // A stored position remains usable if permission was previously granted.
       // Other browsers retain the clean, manually full-screenable popup.
     }
   }
 
-  if (popup.closed) return { result: 'blocked', popup: null, reused: false };
   if (result === 'single-screen') {
-    popup.close();
-    if (activeProjectionWindow === popup) activeProjectionWindow = null;
-    return { result, popup: null, reused };
+    return { result, popup: null, reused: false };
   }
 
   if (target) {
@@ -308,11 +299,18 @@ export async function openProjectionWindow(url: URL, options: ProjectionWindowOp
     url.searchParams.set('top', String(Math.round(target.availTop)));
     url.searchParams.set('width', String(Math.round(target.availWidth)));
     url.searchParams.set('height', String(Math.round(target.availHeight)));
-    placePopup(popup, target);
   }
 
-  if (!reused) popup.location.replace(url.toString());
-  if (target) {
+  const previous = activeProjectionWindow;
+  const reused = Boolean(previous && !previous.closed && popupAlreadyShowsProjection(previous));
+  const features = projectionPopupFeatures(target ?? initialPlacement) + (target ? ',fullscreen=yes' : '');
+  const popup = reused ? previous : window.open('', PROJECTION_WINDOW_NAME, features);
+  if (!popup || popup === window || popup.closed) return { result: 'blocked', popup: null, reused: false };
+  activeProjectionWindow = popup;
+  const alreadyOpen = reused || popupAlreadyShowsProjection(popup);
+  if (!alreadyOpen) popup.location.replace(url.toString());
+  if (target && (!alreadyOpen || options.cycleScreen || options.preferredScreenKey)) {
+    placePopup(popup, target);
     // Chrome can ignore the first move while a new document is loading. Retrying
     // after navigation makes automatic placement substantially more reliable.
     [80, 350, 1_000].forEach((delay) => window.setTimeout(() => {
@@ -320,12 +318,13 @@ export async function openProjectionWindow(url: URL, options: ProjectionWindowOp
     }, delay));
   }
   popup.focus();
-  return { result, popup, reused };
+  return { result, popup, reused: alreadyOpen };
 }
 
 // A saved playlist is not evidence that a receiver is still listening.
 export function projectionReceiverAvailable(state: ProjectionState): boolean {
   if (!state.launchId || state.playingIndex == null) return false;
+  if (companionActive()) return true;
   if (activeProjectionWindow) return !activeProjectionWindow.closed;
   try {
     const signal = JSON.parse(localStorage.getItem(PROJECTION_COMMAND_STORAGE_KEY) ?? 'null') as ProjectionCommand | null;
@@ -338,6 +337,8 @@ export function projectionReceiverAvailable(state: ProjectionState): boolean {
 }
 
 export function closeProjectionWindow(): void {
+  // The companion's opener is the operator's original browser, never close it.
+  if (companionActive()) return;
   try {
     if (activeProjectionWindow && !activeProjectionWindow.closed) activeProjectionWindow.close();
   } catch {
@@ -452,6 +453,7 @@ export function publishProjectionCommand(type: ProjectionCommandType, launchId: 
     issuedAt: Date.now(),
   };
   try { localStorage.setItem(PROJECTION_COMMAND_STORAGE_KEY, JSON.stringify(command)); } catch { /* Use the live transports below. */ }
+  if (type === 'closed') window.dispatchEvent?.(new CustomEvent(PROJECTION_COMMAND_CHANNEL_NAME, { detail: command }));
   try {
     if ('BroadcastChannel' in window) {
       commandPublisherChannel ??= new BroadcastChannel(PROJECTION_COMMAND_CHANNEL_NAME);
@@ -496,6 +498,8 @@ export function subscribeToProjectionCommands(onCommand: (command: ProjectionCom
     }
     deliver(event.data.payload);
   };
+  const local = (event: Event) => deliver((event as CustomEvent<ProjectionCommand>).detail);
+  window.addEventListener(PROJECTION_COMMAND_CHANNEL_NAME, local);
   window.addEventListener('storage', handleStorage);
   window.addEventListener('message', handleMessage);
   const channel = 'BroadcastChannel' in window ? new BroadcastChannel(PROJECTION_COMMAND_CHANNEL_NAME) : null;
@@ -503,6 +507,7 @@ export function subscribeToProjectionCommands(onCommand: (command: ProjectionCom
   return () => {
     window.removeEventListener('storage', handleStorage);
     window.removeEventListener('message', handleMessage);
+    window.removeEventListener(PROJECTION_COMMAND_CHANNEL_NAME, local);
     channel?.close();
   };
 }

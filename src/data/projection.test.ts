@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { presentOnDisplay } from './fullscreenStage';
 import {
   chooseProjectionScreen,
   openProjectionWindow,
@@ -116,6 +117,24 @@ describe('projection window helpers', () => {
     expect(controller.close).not.toHaveBeenCalled();
   });
 
+  it('requests fullscreen on Sidecar before opening controls and recovers if blocked', async () => {
+    const ipad = { ...projector, availLeft: 1512, availTop: 90, availWidth: 1116, availHeight: 712 };
+    const stage = { id: '', style: {}, requestFullscreen: vi.fn(), remove: vi.fn() };
+    const open = vi.fn().mockReturnValue(null);
+    const exitFullscreen = vi.fn();
+    vi.stubGlobal('window', { location: { href: 'https://example.test/' }, open });
+    vi.stubGlobal('document', {
+      createElement: () => stage, body: { append: vi.fn() }, fullscreenElement: stage, exitFullscreen,
+    });
+    const features = projectionPopupFeatures(laptop);
+    expect(await presentOnDisplay(ipad, features, true)).toBeNull();
+    expect(stage.requestFullscreen).toHaveBeenCalledWith({ screen: ipad, navigationUI: 'hide' });
+    expect(stage.requestFullscreen.mock.invocationCallOrder[0]).toBeLessThan(open.mock.invocationCallOrder[0]);
+    expect(open).toHaveBeenCalledWith('https://example.test/?controller=plan', '_blank', features);
+    expect(exitFullscreen).toHaveBeenCalledOnce();
+    expect(stage.remove).toHaveBeenCalledOnce();
+  });
+
   it('targets an extended Sidecar display to the left of the laptop', () => {
     const ipad = { ...projector, availLeft: -1116, availWidth: 1116, availHeight: 742 };
     const target = chooseProjectionScreen({ screens: [ipad, laptop], currentScreen: laptop });
@@ -167,10 +186,12 @@ describe('projection window helpers', () => {
     });
 
     expect(launch.result).toBe('placed');
-    expect(open.mock.invocationCallOrder[0]).toBeLessThan(getScreenDetails.mock.invocationCallOrder[0]);
+    expect(getScreenDetails.mock.invocationCallOrder[0]).toBeLessThan(open.mock.invocationCallOrder[0]);
+    expect(popup.location.replace).toHaveBeenCalledWith(expect.stringContaining('projection=1'));
     expect(popup.moveTo).toHaveBeenCalledWith(1440, 0);
     expect(popup.resizeTo).toHaveBeenCalledWith(1920, 1080);
-    expect(popup.location.replace).toHaveBeenCalledWith(expect.stringContaining('projection=1'));
+    expect(open.mock.calls[0][2]).toContain('left=1440');
+    expect(open.mock.calls[0][2]).toContain('width=1920');
 
     getScreenDetails.mockRejectedValueOnce(new Error('permission unavailable'));
     const rememberedLaunch = await openProjectionWindow(new URL('https://example.test/?projection=1'));

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { companionActive } from '../data/fullscreenStage';
 import { ChevronDown, Play, Pause, MonitorUp, Power, RotateCcw, SkipBack, SkipForward, Square, X } from 'lucide-react';
 import {
   PROJECTION_HEARTBEAT_INTERVAL_MS,
@@ -69,6 +70,7 @@ export function ProjectionControllerDock({ showTest }: { showTest: boolean }) {
       setScreenMessage('The church-screen window was closed. Choose Show screen to continue.');
     }
     if (command.type === 'ended') {
+      if (document.fullscreenElement?.id === 'church-video-stage') return;
       const current = readProjectionState();
       const currentItem = current.playingIndex == null ? null : current.queue[current.playingIndex];
       // A retiring YouTube iframe can report "ended" just after the operator
@@ -285,10 +287,12 @@ export function ProjectionControllerDock({ showTest }: { showTest: boolean }) {
       </div>
 
       <div className="global-projection-controller__screen-actions">
+        {!companionActive() && <>
         <button type="button" className="is-primary" disabled={moving} onClick={() => void launchScreen(false)} title="Open or bring forward the clean church-screen window"><MonitorUp size={16} /> Show screen</button>
         <button type="button" className="is-display-picker" disabled={moving} aria-haspopup="menu" aria-expanded={showScreenChoices} onClick={() => void discoverScreens()}>
           Displays <ChevronDown size={15} />
         </button>
+        </>}
         <button type="button" className="is-close-screen" disabled={!connected} onClick={closeScreen} title="Close only the church-screen window; keep this presentation ready"><X size={15} /> Close screen</button>
         <button type="button" className="is-stop" onClick={endProjection} title="Finish the presentation and hide these controls"><Power size={16} /> End</button>
 
