@@ -27,6 +27,9 @@ describe('worship video approval', () => {
     expect(videoTitleIndicatesWords('Bondade de Deus — com letra e tradução')).toBe(true);
     expect(videoTitleIndicatesWords('La bonté de Dieu — paroles')).toBe(true);
     expect(videoTitleIndicatesWords('神的良善榮美 官方歌詞影片')).toBe(true);
+    expect(videoTitleIndicatesWords('Këngë adhurimi me tekst')).toBe(true);
+    expect(videoTitleIndicatesWords('Virsi 557 sanoilla')).toBe(true);
+    expect(videoTitleIndicatesWords('Flamlied 100 met lirieke')).toBe(true);
     expect(videoTitleIndicatesWords('Great Is Thy Faithfulness (Official Music Video)')).toBe(false);
   });
 

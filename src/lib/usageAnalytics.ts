@@ -13,6 +13,18 @@ const pendingEvents = new Set<string>();
 let accessToken: string | null = null;
 let analyticsSuppressed = false;
 
+export function getUsageSessionId(): string {
+  return pageSessionId;
+}
+
+export function isUsageAnalyticsSuppressed(): boolean {
+  return analyticsSuppressed;
+}
+
+export function getUsageAccessToken(): string | null {
+  return accessToken;
+}
+
 export interface UsageAnalyticsContext {
   accessToken?: string | null;
   suppressed?: boolean;

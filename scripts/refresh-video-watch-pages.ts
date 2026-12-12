@@ -17,6 +17,8 @@ const MAX_CANDIDATE_GROUPS = Number(process.env.WATCH_PAGE_MAX_GROUPS ?? 120);
 // Optional demand-led pass; the normal broad-language pass remains the default.
 const PRIORITY_LANGUAGES = (process.env.WATCH_PAGE_PRIORITY_LANGUAGES ?? '')
   .split(',').map((language) => language.trim()).filter(Boolean);
+const PRIORITY_IDS = (process.env.WATCH_PAGE_PRIORITY_IDS ?? '')
+  .split(',').map((id) => id.trim()).filter(Boolean);
 const FETCH_CONCURRENCY = 3;
 const REQUEST_TIMEOUT_MS = 20_000;
 const VIDEO_BLOCKLIST = new Set([
@@ -59,10 +61,14 @@ const VIDEO_BLOCKLIST = new Set([
 const LANGUAGE_ALIASES: Record<string, string[]> = {
   'Assyrian / Aramaic': ['assyrian', 'aramaic', 'syriac'],
   'Burmese / Myanmar': ['burmese', 'myanmar'],
+  Chichewa: ['chichewa', 'chewa', 'malawi'],
+  Fijian: ['fijian', 'fiji', 'viti'],
+  Javanese: ['javanese', 'jawa', 'jawi'],
   'Mandarin Chinese': ['mandarin', 'chinese', '中文', '汉语', '華語'],
   'Persian / Farsi': ['persian', 'farsi', 'فارسی'],
-  'Quechua': ['quechua', 'kichwa'],
+  Quechua: ['quechua', 'kichwa'],
   'Tagalog / Filipino': ['tagalog', 'filipino'],
+  Twi: ['twi', 'akan', 'ghanaian'],
   'Ukrainian and Russian (mixed)': ['ukrainian', 'russian'],
 };
 
@@ -364,6 +370,12 @@ async function refresh(): Promise<void> {
       const rightCount = existingLanguageCounts.get(right[0]) ?? 0;
       return leftCount - rightCount || right[1].length - left[1].length || left[0].localeCompare(right[0]);
     });
+
+  // Prioritize specific search-demand YouTube IDs first, retaining all live checks.
+  for (const id of PRIORITY_IDS) {
+    const match = uniqueSongs.find((song) => song.youtubeId === id);
+    if (match) addCandidateGroup([match], 1);
+  }
 
   // Use several independent candidates per priority language, retaining all
   // existing word-evidence, language, duration and live embed checks.

@@ -3523,6 +3523,181 @@ body.projection-body { margin: 0; overflow: hidden; background: #000; }
   text-decoration: none;
 }
 
+.discovery-section__collections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #e1ebf0;
+}
+
+.discovery-section__collections a {
+  padding: 0.3rem 0.55rem;
+  border: 1px solid #d5e2ec;
+  border-radius: 999px;
+  color: #1c3a63;
+  background: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.discovery-section__collections a:hover {
+  border-color: var(--color-brand-teal);
+  color: var(--color-brand-navy);
+}
+
+/* Top 10 most clicked worship videos inside the initial results panel */
+.song-list-panel__top-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.song-list-panel__top-title svg {
+  color: var(--color-brand-gold);
+  flex-shrink: 0;
+}
+
+.top-ten-banner {
+  margin: 0 0 0.6rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: #f0f7fc;
+  border: 1px solid #d3e7f5;
+  color: var(--color-text-muted);
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.song-card__top-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.song-card__rank {
+  flex: 0 0 auto;
+  min-width: 1.85rem;
+  padding: 0.16rem 0.4rem;
+  border-radius: 999px;
+  background: #e8f1fb;
+  color: var(--color-brand-navy);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.3;
+  margin-top: 0.08rem;
+}
+
+.song-card.is-selected .song-card__rank {
+  background: var(--color-brand-navy);
+  color: #ffffff;
+}
+
+.badge-popularity {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.48rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 750;
+  background: #eef2f6;
+  color: #394b61;
+}
+
+.badge-popularity.is-live {
+  background: var(--color-brand-gold-light);
+  color: #92400e;
+}
+
+.btn-back-top-ten {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  width: 100%;
+  margin-bottom: 0.55rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d3e7f5;
+  border-radius: var(--radius-sm);
+  background: #f0f7fc;
+  color: var(--color-brand-navy);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-back-top-ten:hover {
+  background: #e3f1fb;
+}
+
+.video-fallback-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+/* Homepage FAQ accordion (native details/summary) */
+.home-faq {
+  margin-top: 1.35rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid #dce6ec;
+}
+
+.home-faq h2 {
+  margin: 0 0 0.75rem;
+  color: var(--color-brand-navy);
+  font-size: 1.05rem;
+  font-weight: 750;
+}
+
+.home-faq__item {
+  border: 1px solid #dce5ea;
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  margin-bottom: 0.55rem;
+}
+
+.home-faq__item summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #163156;
+  cursor: pointer;
+}
+
+.home-faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.home-faq__item summary::before {
+  content: "▸";
+  flex-shrink: 0;
+  color: var(--color-brand-teal);
+  font-size: 0.85rem;
+}
+
+.home-faq__item[open] summary::before {
+  content: "▾";
+}
+
+.home-faq__item p {
+  margin: 0;
+  padding: 0 0.9rem 0.85rem 1.85rem;
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
 @media (max-width: 700px) {
   .discovery-section { margin-top: 1rem; border-radius: var(--radius-md); }
   .discovery-section__features { grid-template-columns: 1fr; }

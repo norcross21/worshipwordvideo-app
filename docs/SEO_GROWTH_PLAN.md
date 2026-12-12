@@ -1,13 +1,20 @@
 # Worship Word Video: SEO and Discovery Plan
 
-Last updated: 17 August 2026
+Last updated: 12 December 2026
 
 ## Current Google position
 
-- Google is indexing the home page and many dedicated collection pages. Search Console recorded 17 clicks from 206 impressions between 8 and 15 August 2026, an 8.3% click-through rate and an average position of 11.8. This is encouraging early evidence, but the period is too short and the volume too small to forecast stable traffic.
-- The broad searches **worship word lyrics**, **worship lyric videos for churches** and **free worship lyric videos for church** do not yet show Worship Word Video prominently on the first page. The site has index coverage, but it has not yet built enough relevance and authority for those competitive searches.
-- The page uses durable wording—tens of thousands of videos and more than 100 named languages—so future catalogue growth will not make search snippets inaccurate again.
-- Exact query impressions, clicks, click-through rate and average position must be read from the verified Google Search Console property. Public checks are useful evidence, but they are not a substitute for Search Console's measurements.
+- **3-month Search Console totals (Sep–Dec 2026):** **935 clicks**, **34,679 impressions**, **2.7% average CTR**, **7.3 average position** across 697 queries.
+- **28-day growth after the 18 November update:** clicks jumped **+137%** (223 → 529) and impressions rose **+114%** (9,089 → 19,408).
+  - Top traffic winners: `/languages/luganda/` (134 clicks in 28d, +120%), `/languages/fijian/` (46 clicks, +207%), `/languages/chichewa/` (45 clicks, +73%), `/languages/twi/` (44 clicks, up from 0), `/` homepage (27 clicks, average position 16.0 → 9.4, with `worship lyric videos` at 598 impressions / pos 5.9), `/languages/igbo/` (20 clicks), `/languages/amharic/` (19 clicks, +850%), `/languages/yoruba/` (14 clicks, up from 0), and `/languages/hausa/` (9 clicks, up from 0).
+- **Lessons applied in December 2026:**
+  1. **Match demand with catalogue depth:** top-ranking pages such as Fijian (14 songs), Igbo (22), Twi (65), Javanese (38) and Kinyarwanda (66) were expanded with 209 newly embed-verified worship lyric videos.
+  2. **Protect winning keywords in titles:** `/languages/punjabi/` dropped after "Worship" was omitted from its November title; restored `"Christian Worship"` alongside `"Punjabi Masih Song Lyrics"` and `"Masihi Geet"`.
+  3. **Capture exact song-title & native-term searches:** added dedicated verified watch pages and native-language copy for exact searched songs (*Natal Iki Berarti*, *Sau Levu Dina Na Loloma*, *Jisu Au Sa Lako Mai*, *Ndagushaka Iteka*, *Le Bala Kotuwa Thula*) and expanded `LANGUAGE_SEO` from 29 to 45 languages (including Twi & English, Hausa, Javanese, Indonesian, Afrikaans, Somali, Hmong, Samoan, Finnish, Khasi, Oromo, Arabic, Hindi, Korean, Italian, Ukrainian).
+  4. **Fix A–C alphabetical truncation on large language pages:** collections above 300 songs now select their top 300 most useful/popular entries across A–Z before alphabetising, rather than cutting off after letters A–C.
+  5. **Strengthen internal linking to watch pages & key languages:** example song lists now link directly to verified `/videos/` watch pages where available, and the homepage discovery bar highlights top-demand and under-indexed language hubs.
+- **Indexing watch-items (as of 7–10 Dec 2026):** 214 pages indexed vs 848 "Crawled - currently not indexed" (many legacy/variant URLs plus a few recrawled language pages) and 163 "Discovered - currently not indexed"; 23 video pages indexed out of 183+ submitted in `video-sitemap.xml`. Monitor indexing recovery and request indexing in Search Console for updated priority pages.
+- Exact query impressions, clicks, click-through rate and average position must continue to be read from the verified Google Search Console property. Public checks are useful evidence, but they are not a substitute for Search Console's measurements.
 
 ## Bing and other discovery systems
 

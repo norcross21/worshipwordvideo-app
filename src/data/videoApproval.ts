@@ -18,7 +18,7 @@ const RESEARCHED_WORD_VIDEO_IDS = [
 
 /** True only where the uploader explicitly describes visible lyrics, words or subtitles. */
 export function videoTitleIndicatesWords(title: string): boolean {
-  return /\b(?:lyrics?|lyric video|with words|words on screen|sing[ -]?along|subtitles?|latin\/english text|congregational words|con letras?|com letras?|paroles|lirik|versuri|napisy)\b|legendad[ao]|subtitulado|sous[- ]?titres?|слова|текст|субтит|كلمات|ترجمة|زیر.?نویس|ترجمه|متن سرود|歌詞|歌词|字幕|가사|자막|lời bài hát|phụ đề/iu.test(title);
+  return /\b(?:lyrics?|lyric video|with words|words on screen|sing[ -]?along|subtitles?|latin\/english text|congregational words|con letras?|com letras?|paroles|lirik|versuri|napisy|me tekst|sanoilla|lirieke)\b|legendad[ao]|subtitulado|sous[- ]?titres?|слова|текст|субтит|كلمات|ترجمة|زیر.?نویس|ترجمه|متن سرود|歌詞|歌词|字幕|가사|자막|lời bài hát|phụ đề/iu.test(title);
 }
 
 /** Audited videos whose metadata explicitly identifies visible words. */

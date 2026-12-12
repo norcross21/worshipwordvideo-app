@@ -85,6 +85,7 @@ interface VideoWatchPageRecord {
 }
 
 const VIDEO_WATCH_PAGES = VIDEO_WATCH_PAGE_DATA as VideoWatchPageRecord[];
+const WATCH_PAGE_PATHS = new Map(VIDEO_WATCH_PAGES.map((video) => [video.youtubeId, video.path]));
 
 const PRESENTATION_PAGE_DETAILS: Record<LanguagePresentation, {
   slug: string;
@@ -374,13 +375,14 @@ ${page.videoEmbedUrl ? `  <meta property="og:video" content="${page.videoEmbedUr
 </html>`;
 }
 
-function songRows(songs: WorshipSong[], language?: string): string {
+function songRows(songs: WorshipSong[], language?: string, watchPagePaths?: Map<string, string>): string {
   return songs.slice(0, 18).map((song) => {
     const query = new URLSearchParams({ q: song.englishTitle || song.title });
     if (language) query.set('language', language);
     const presentation = inferLanguagePresentation(song);
+    const href = watchPagePaths?.get(song.youtubeId) ?? finderUrl(query);
     return `<li>
-      <a href="${finderUrl(query)}"><strong>${escapeHtml(song.title)}</strong></a>
+      <a href="${href}"><strong>${escapeHtml(song.title)}</strong></a>
       ${song.englishTitle && song.englishTitle !== song.title ? `<span class="seo-translation">English: ${escapeHtml(song.englishTitle)}</span>` : ''}
       <span>${escapeHtml(song.artist)} · ${escapeHtml(presentation)}</span>
     </li>`;
@@ -451,14 +453,16 @@ const LANGUAGE_SEO: Record<string, LanguageSeoEntry> = {
   Fijian: {
     region: 'Fiji',
     terms: ['gospel'],
-    title: 'Fijian Gospel & Worship Songs with Lyrics',
-    // The two titles named here are the Fijian songs searchers ask for by name;
-    // both are in the catalogue. Revisit if either upload is ever removed.
-    description: 'Free Fijian gospel songs with lyrics: {count} videos, including Sau Levu Dina Na Loloma and Jisu Au Sa Lako Mai, with words or subtitles for church.',
+    listIntent: true,
+    nativeTerms: 'sere ni lotu and Viti gospel',
+    title: 'Fijian Gospel & Worship Songs with Lyrics | Fiji List',
+    // The titles named here are the Fijian songs searchers ask for by name;
+    // all three are in the catalogue. Revisit if any upload is ever removed.
+    description: 'Free list of {count} Fijian gospel songs with lyrics, including Sa Ka Talei, Sau Levu Dina Na Loloma and Jisu Au Sa Lako Mai, with words or English subtitles.',
     heading: 'Fijian gospel and worship songs with lyrics',
     schemaName: 'Fijian gospel and worship songs with lyrics',
-    lead: 'Browse {count} videos catalogued in Fijian, with uploader titles and word-format labels to help you choose worship for your congregation.',
-    intentSection: '<section class="seo-section"><h2>Choosing a Fijian gospel lyric video</h2><p>For congregational singing, look for Fijian vocals with Fijian words. For a service shared with English speakers, compare the English-subtitle and bilingual options below. These are different needs: an English recording with translated words is not the same as a song sung in Fijian.</p><p>Preview the lettering, pace and arrangement on your church screen. A choir performance may suit listening or reflection, while a clear lyric recording may be easier for everyone to sing along with.</p></section>',
+    lead: 'Browse {count} Fijian gospel songs, Fijian Methodist hymns (FMHB) and worship videos with words on screen or English translation.',
+    intentSection: '<section class="seo-section"><h2>Choosing a Fijian gospel lyric video</h2><p>Find Fijian gospel songs with lyrics, Fijian hymns (sere ni lotu) and sing-along karaoke videos — including popular searches such as <em>Sa Ka Talei</em>, <em>Sau Levu Dina Na Loloma</em> and <em>Jisu Au Sa Lako Mai</em>. For congregational singing, look for Fijian vocals with Fijian words; for a service shared with English speakers, compare the English-subtitle and bilingual options below.</p><p>Preview the lettering, pace and arrangement on your church screen. A choir performance may suit listening or reflection, while a clear lyric recording may be easier for everyone to sing along with.</p></section>',
   },
   English: {
     title: 'Worship Lyric Videos for Churches | English Songs',
@@ -472,69 +476,161 @@ const LANGUAGE_SEO: Record<string, LanguageSeoEntry> = {
     region: 'Uganda',
     terms: ['praise', 'gospel'],
     listIntent: true,
-    traditions: 'Church of Uganda hymns, Catholic and SDA songbook videos, contemporary praise and Luganda gospel songs',
+    nativeTerms: 'ennyimba z’okutendereza and Tukutendereza',
+    description: 'Free list of {count} praise and worship songs in Luganda with lyrics, including Church of Uganda Anglican hymns and gospel videos. Preview free, no sign-up.',
+    traditions: 'Anglican / Church of Uganda hymns, Catholic and SDA songbook videos, contemporary praise and Luganda gospel songs',
   },
   Chichewa: {
     region: 'Malawi',
     terms: ['praise', 'gospel'],
     listIntent: true,
-    nativeTerms: 'Chewa',
+    nativeTerms: 'Chewa and nyimbo za Mulungu',
     title: 'Chichewa Praise & Worship Songs | Malawi Gospel Lyrics List',
+    description: 'Free list of {count} Malawi praise and worship songs in Chichewa (Chewa) with lyrics on screen: watch church gospel videos free with no sign-up.',
+    traditions: 'Malawian gospel choirs, CCAP and RCZ hymns, Chewa praise and contemporary Chichewa worship',
   },
-  Igbo: { region: 'Nigeria', terms: ['praise', 'christian'] },
-  Yoruba: { region: 'Nigeria', terms: ['praise', 'christian'] },
+  Igbo: {
+    region: 'Nigeria',
+    terms: ['praise', 'christian'],
+    listIntent: true,
+    traditions: 'powerful Igbo worship songs, Nigerian gospel praise, Igbo hymns and Igbo-English lyric videos',
+  },
+  Yoruba: {
+    region: 'Nigeria',
+    terms: ['praise', 'christian'],
+    listIntent: true,
+    traditions: 'Yoruba praise and worship songs, Nigerian gospel hymns and bilingual Yoruba-English lyric videos',
+  },
+  Hausa: {
+    region: 'Northern Nigeria and West Africa',
+    terms: ['praise', 'gospel'],
+    listIntent: true,
+    traditions: 'Hausa praise and worship songs, Northern Nigerian Christian gospel and English-subtitled worship videos',
+  },
   Kinyarwanda: {
     region: 'Rwanda',
     terms: ['praise', 'gospel'],
+    listIntent: true,
     nativeTerms: 'indirimbo zo guhimbaza Imana',
-    title: 'Worship in Kinyarwanda: Praise & Gospel Songs with Lyrics',
-    description: 'Free Kinyarwanda worship songs with lyrics (indirimbo zo guhimbaza Imana): {count} praise and gospel videos for churches in Rwanda.',
+    title: 'Worship in Kinyarwanda | Praise & Gospel Songs with Lyrics',
+    description: 'Free list of {count} Kinyarwanda worship songs with lyrics (indirimbo zo guhimbaza Imana), including Ndagushaka, for churches in Rwanda.',
+    traditions: 'indirimbo zo guhimbaza Imana hymnbook songs, Rwandan choirs and contemporary Kinyarwanda gospel worship',
   },
-  Ndebele: { region: 'Zimbabwe', terms: ['gospel'] },
-  Lingala: { region: 'DR Congo', terms: ['gospel'] },
-  Swahili: { region: 'East Africa', terms: ['praise', 'gospel'] },
-  Twi: { region: 'Ghana', terms: ['gospel'] },
-  'Tagalog / Filipino': { region: 'the Philippines', terms: ['praise'], listIntent: true },
-  Sinhala: { region: 'Sri Lanka', terms: ['christian'], nativeTerms: 'geethika' },
+  Ndebele: { region: 'Zimbabwe', terms: ['gospel'], listIntent: true, nativeTerms: 'isiNdebele gospel' },
+  Lingala: { region: 'DR Congo', terms: ['praise', 'gospel'], listIntent: true, nativeTerms: 'chants d’adoration en lingala' },
+  Swahili: { region: 'East Africa', terms: ['praise', 'gospel'], listIntent: true, nativeTerms: 'nyimbo za kusifu na kuabudu' },
+  Twi: {
+    region: 'Ghana',
+    terms: ['praise', 'gospel'],
+    listIntent: true,
+    nativeTerms: 'Akan Twi and Ghanaian gospel',
+    title: 'Twi & English Worship Songs with Lyrics | Ghana List',
+    description: 'Free list of {count} Ghanaian Twi and English worship songs with lyrics, Pentecostal praise and gospel videos for church. Preview each video free.',
+    heading: 'Twi and English worship songs with lyrics',
+    schemaName: 'Twi and English worship songs with lyrics',
+    lead: 'Explore {count} playable Ghanaian Twi worship songs, Pentecostal praise and bilingual Twi-English gospel videos with words or English subtitles on screen.',
+    intentSection: '<section class="seo-section"><h2>Worship songs in Twi and English for Ghanaian churches</h2><p>Browse the complete list of {count} Twi worship and gospel lyric videos below — including Pentecostal praise, Ghanaian church worship and Twi songs with English subtitles or bilingual words so mixed congregations can sing together.</p><p>Use the uploader titles and presentation filters to compare Twi-only lyrics with English-subtitled recordings before previewing the exact video for your service.</p></section>',
+  },
+  Javanese: {
+    region: 'Java and Indonesia',
+    terms: ['christian'],
+    listIntent: true,
+    nativeTerms: 'lagu rohani Jawa, tembang rohani and KPJ',
+    title: 'Javanese Christian Worship Songs & Lirik Rohani Jawa',
+    description: 'Free list of {count} Javanese Christian worship songs (lagu rohani Jawa) with lyrics, including Natal Iki Berarti and KPJ hymns. Watch free for church.',
+    heading: 'Javanese Christian worship songs and lirik lagu rohani Jawa',
+    schemaName: 'Javanese Christian worship songs with lyrics',
+    lead: 'Browse {count} playable Javanese Christian worship songs (lagu rohani Kristen bahasa Jawa), KPJ hymns and Christmas lyric videos with words on screen.',
+    intentSection: '<section class="seo-section"><h2>Lagu rohani Jawa, KPJ hymns and Christmas lyrics</h2><p>This collection brings together Javanese Christian praise, <em>Kidung Pasamuwan Jawi</em> (KPJ) hymns, karaoke lyric videos and seasonal worship such as <em>Natal Iki Berarti</em>. Many uploads carry Javanese or Indonesian lyrics on screen for congregational singing.</p></section>',
+  },
+  Indonesian: {
+    region: 'Indonesia',
+    terms: ['praise', 'christian'],
+    listIntent: true,
+    nativeTerms: 'lagu rohani Kristen, pujian dan penyembahan',
+    title: 'Indonesian Worship Songs with Lyrics | Lagu Rohani Kristen',
+  },
+  'Tagalog / Filipino': { region: 'the Philippines', terms: ['praise'], listIntent: true, nativeTerms: 'papuri at pagsamba' },
+  Sinhala: { region: 'Sri Lanka', terms: ['christian'], listIntent: true, nativeTerms: 'geethika' },
   Kannada: { region: 'India', terms: ['christian'] },
   Telugu: { region: 'India', terms: ['christian'] },
-  Tamil: { region: 'India and Sri Lanka', terms: ['christian'] },
+  Tamil: { region: 'India and Sri Lanka', terms: ['christian'], nativeTerms: 'ஆராதனை பாடல்கள்' },
+  Hindi: { region: 'India', terms: ['masihi', 'christian'], nativeTerms: 'masihi geet and aradhana' },
+  Khasi: { region: 'Meghalaya, India', terms: ['gospel', 'christian'], listIntent: true, nativeTerms: 'Jingrwai Khasi' },
   Punjabi: {
     region: 'Punjab',
     terms: ['masihi', 'christian'],
     listIntent: true,
     nativeTerms: 'masih songs and masihi geet',
-    title: 'Punjabi Masih Song Lyrics | Masihi Geet & Christian Songs',
-    description: 'Free list of {count} Punjabi masih songs and masihi geet with lyrics: Christian worship videos for churches in Punjab. Preview each video before your service.',
+    title: 'Punjabi Masih Song Lyrics | Christian Worship & Masihi Geet',
+    description: 'Free list of {count} Punjabi masih songs, masihi geet and Christian worship videos with lyrics for churches in Punjab. Preview each video free.',
     heading: 'Punjabi masih songs with lyrics: masihi geet and Christian worship',
   },
-  Urdu: { region: 'Pakistan', terms: ['masihi', 'christian'] },
-  Khmer: { region: 'Cambodia', terms: ['christian'] },
-  Malay: { region: 'Malaysia', terms: ['christian'] },
+  Urdu: { region: 'Pakistan', terms: ['masihi', 'christian'], listIntent: true, nativeTerms: 'masihi geet and zaboor' },
+  Khmer: { region: 'Cambodia', terms: ['christian'], listIntent: true },
+  Malay: { region: 'Malaysia', terms: ['christian'], nativeTerms: 'lagu pujian dan penyembahan' },
   Hebrew: { region: 'Israel', terms: ['messianic'] },
-  Spanish: { terms: ['praise', 'christian'], listIntent: true },
+  Arabic: {
+    region: 'the Middle East and diaspora',
+    terms: ['christian'],
+    nativeTerms: 'ترانيم مسيحية بالكلمات',
+    title: 'Arabic Christian Worship Songs with Lyrics | ترانيم مسيحية',
+  },
+  Korean: { region: 'South Korea and the diaspora', terms: ['christian'], nativeTerms: '찬양 가사' },
+  Spanish: { terms: ['praise', 'christian'], listIntent: true, nativeTerms: 'alabanza y adoración con letra' },
   Portuguese: {
     region: 'Brazil and Portugal',
     terms: ['praise', 'gospel'],
-    nativeTerms: 'louvor, adoração and hinos',
+    listIntent: true,
+    nativeTerms: 'louvor, adoração, hinos e músicas gospel com letra',
     title: 'Portuguese Worship Songs with Lyrics | Louvor e Adoração',
-    description: 'Free Portuguese worship songs with lyrics: louvor, adoração and hinos. {count} videos for churches in Brazil and Portugal, ready to preview.',
+    description: 'Free list of {count} Portuguese worship songs with lyrics (louvor, adoração e hinos) for churches in Brazil and Portugal. Watch and preview free.',
   },
   Amharic: {
     region: 'Ethiopia',
     terms: ['christian'],
-    nativeTerms: 'mezmur',
-    title: 'Amharic Mezmur Lyrics | Ethiopian Worship Songs',
+    listIntent: true,
+    nativeTerms: 'mezmur (መዝሙር)',
+    title: 'Amharic Mezmur Lyrics | Ethiopian Worship Songs List',
+    description: 'Free list of {count} Amharic mezmur and Ethiopian Christian worship songs with lyrics and English subtitles. Preview each video before your service.',
     heading: 'Amharic mezmur and Christian worship songs with lyrics',
+  },
+  Oromo: {
+    region: 'Ethiopia (Oromia)',
+    terms: ['christian'],
+    listIntent: true,
+    nativeTerms: 'faarfannaa Afaan Oromoo',
+    title: 'Oromo Christian Worship Songs with Lyrics | Faarfannaa',
   },
   'Burmese / Myanmar': {
     region: 'Myanmar',
     terms: ['christian'],
+    listIntent: true,
     title: 'Myanmar Worship Song Lyrics | Burmese Christian Songs',
+    description: 'Free Myanmar worship song lyrics: {count} Burmese Christian worship and gospel lyric videos for church services. Preview each video before use.',
   },
-  French: { terms: ['praise', 'gospel'] },
-  Albanian: { region: 'Albania and Kosovo', terms: ['christian'] },
-  'Persian / Farsi': { region: 'Iran and the diaspora', terms: ['christian'] },
+  French: { terms: ['praise', 'gospel'], nativeTerms: 'louange et adoration avec paroles' },
+  Italian: { region: 'Italy', terms: ['christian'], nativeTerms: 'canti di lode e adorazione con testo' },
+  Ukrainian: { region: 'Ukraine and the diaspora', terms: ['christian'], nativeTerms: 'християнські пісні прославлення з текстом' },
+  Finnish: { region: 'Finland', terms: ['christian'], listIntent: true, nativeTerms: 'ylistyslaulut sanoilla ja virret' },
+  Afrikaans: {
+    region: 'South Africa',
+    terms: ['praise', 'gospel'],
+    listIntent: true,
+    nativeTerms: 'lofprysing, aanbidding en lirieke',
+    title: 'Afrikaans Worship & Lofprysing Songs with Lyrics | Lirieke',
+  },
+  Somali: { region: 'Somalia and the diaspora', terms: ['christian'], listIntent: true, nativeTerms: 'heeso Masiixi' },
+  Hmong: { region: 'South-East Asia and the diaspora', terms: ['christian'], listIntent: true, nativeTerms: 'nkauj qhuas Vajtswv' },
+  Samoan: { region: 'Samoa and the Pacific', terms: ['gospel'], listIntent: true, nativeTerms: 'pese lotu Samoa' },
+  Albanian: { region: 'Albania and Kosovo', terms: ['christian'], listIntent: true, nativeTerms: 'këngë adhurimi dhe lavdërimi me tekst' },
+  'Persian / Farsi': {
+    region: 'Iran and the diaspora',
+    terms: ['christian'],
+    listIntent: true,
+    nativeTerms: 'سرود پرستشی (sorood parastesh)',
+    title: 'Farsi & Persian Worship Songs with Lyrics | سرود پرستشی',
+  },
 };
 
 /**
@@ -632,7 +728,7 @@ function languageSeoCopy(
     ? ` Many uploads here are titled in ${escapeHtml(language)} itself, as ${escapeHtml(entry.nativeTerms)}, so those words are worth searching too.`
     : '';
   const generatedIntent = `<section class="seo-section"><h2>${escapeHtml(`${terms.includes('praise') ? 'Praise and worship' : 'Worship'} songs in ${language} with lyrics`)}</h2><p>Use this collection to find ${escapeHtml(language)} ${escapeHtml(termProse)} with words on screen.${mixLine}${listLine}${nativeLine}</p>${traditionLine}</section>`;
-  const baseIntent = entry.intentSection ?? generatedIntent;
+  const baseIntent = entry.intentSection ? fill(entry.intentSection) : generatedIntent;
   const intentSection = englishLine
     ? baseIntent.replace('</section>', `${englishLine}</section>`)
     : baseIntent;
@@ -746,22 +842,34 @@ function languagePage(language: string, songs: WorshipSong[], related: string[],
     .slice(0, 12);
   const languageIntentSection = languageSeoOverride?.intentSection ?? '';
 
-  // Every title in the collection, alphabetically, as plain text. Searchers often
-  // ask for a song by its own name, and a page can only rank for words it
-  // carries. Titles link only where a checked watch page exists, so the list
-  // does not add hundreds of links to finder URLs that robots.txt excludes.
+  // Every title in the collection up to LANGUAGE_FULL_LIST_LIMIT, alphabetically,
+  // as plain text. For collections above the cap, select the most useful/popular
+  // songs first (verified watch pages, CCLI rank, familiar families, views) before
+  // sorting alphabetically so G-Z songs are not cut off.
   const watchPagePaths = new Map(VIDEO_WATCH_PAGES.map((video) => [video.youtubeId, video.path]));
-  const listedSongs = [...songs]
-    .sort((left, right) => left.title.localeCompare(right.title, 'en', { sensitivity: 'base' }))
-    .slice(0, LANGUAGE_FULL_LIST_LIMIT);
+  const listPriority = (song: WorshipSong) => (
+    (watchPagePaths.has(song.youtubeId) ? 20_000 : 0)
+    + (song.ccliUkRank ? 10_000 - Math.min(song.ccliUkRank, 1000) * 5 : 0)
+    + (songFamilyForSong(song) ? 4_000 : 0)
+    + (song.metadataConfidence === 'Uploader-stated' ? 1_500 : 0)
+    + (song.wordsIndicated ? 1_000 : 0)
+    + (song.viewCountAtReview ? Math.min(2_000, Math.log10(song.viewCountAtReview + 1) * 300) : 0)
+  );
+  const selectedForList = count <= LANGUAGE_FULL_LIST_LIMIT
+    ? [...songs]
+    : [...songs]
+      .sort((left, right) => listPriority(right) - listPriority(left) || left.title.localeCompare(right.title, 'en', { sensitivity: 'base' }))
+      .slice(0, LANGUAGE_FULL_LIST_LIMIT);
+  const listedSongs = selectedForList
+    .sort((left, right) => left.title.localeCompare(right.title, 'en', { sensitivity: 'base' }));
   const listIsComplete = listedSongs.length === count;
   const listTerms = LANGUAGE_SEO[language]?.terms?.includes('praise') ? 'praise and worship songs' : 'worship songs';
   const fullListSection = `<section class="seo-section" id="song-list"><h2>${listIsComplete
     ? `Complete list of ${count.toLocaleString('en-GB')} ${escapeHtml(language)} ${listTerms} with lyrics`
-    : `List of ${escapeHtml(language)} ${listTerms} with lyrics: ${listedSongs.length.toLocaleString('en-GB')} of ${count.toLocaleString('en-GB')}`}</h2>
+    : `Featured list of ${listedSongs.length.toLocaleString('en-GB')} ${escapeHtml(language)} ${listTerms} with lyrics (of ${count.toLocaleString('en-GB')})`}</h2>
     <p>${listIsComplete
       ? `Every ${escapeHtml(language)} lyric video in the catalogue, in alphabetical order by its upload title, with the uploader alongside.`
-      : `The first ${listedSongs.length.toLocaleString('en-GB')} ${escapeHtml(language)} lyric videos in alphabetical order by upload title. <a class="seo-text-link" href="${finderUrl(appQuery)}">Search all ${count.toLocaleString('en-GB')} in the finder →</a>`}</p>
+      : `${listedSongs.length.toLocaleString('en-GB')} selected ${escapeHtml(language)} lyric videos across A–Z, in alphabetical order by upload title. <a class="seo-text-link" href="${finderUrl(appQuery)}">Search all ${count.toLocaleString('en-GB')} in the finder →</a>`}</p>
     <ol class="seo-title-list">${listedSongs.map((song) => {
       const path = watchPagePaths.get(song.youtubeId);
       const title = escapeHtml(song.title);
@@ -798,7 +906,7 @@ function languagePage(language: string, songs: WorshipSong[], related: string[],
   ${verifiedVideos.length ? `<section class="seo-section"><h2>Verified ${escapeHtml(language)} watch pages</h2><p>${verifiedVideos.length === 1 ? `One ${escapeHtml(language)} upload has` : `${verifiedVideos.length} ${escapeHtml(language)} uploads have`} a dedicated page with the YouTube title, uploader and publication date checked.</p><div class="seo-video-grid">${verifiedVideoCards(verifiedVideos)}</div></section>` : ''}
   <section class="seo-section">
     <h2>Example ${escapeHtml(language)} worship word videos</h2>
-    <ul class="seo-song-list">${songRows(examples, language)}</ul>
+    <ul class="seo-song-list">${songRows(examples, language, watchPagePaths)}</ul>
     <p><a class="seo-text-link" href="${finderUrl(appQuery)}">View the complete filtered catalogue →</a></p>
   </section>
   ${fullListSection}
@@ -854,18 +962,23 @@ function languagePage(language: string, songs: WorshipSong[], related: string[],
   };
 }
 
-function arrangementPage(arrangement: string, songs: WorshipSong[]): SeoPage {
+function arrangementPage(arrangement: string, songs: WorshipSong[], siblingArrangements: string[]): SeoPage {
   const slug = slugify(arrangement);
   const titleLabel = arrangement.replace(/\s+worship$/i, '');
   const languages = countBy(songs, (song) => song.language ?? 'English');
   const count = songs.length;
   const query = new URLSearchParams({ arrangement });
   const description = `Find ${count.toLocaleString('en-GB')} ${arrangement.toLowerCase()} worship and hymn videos with on-screen words or subtitles. Build and project a free church playlist.`;
+  const otherLinks = siblingArrangements
+    .filter((item) => item !== arrangement)
+    .map((item) => `<a href="/arrangements/${slugify(item)}/">${escapeHtml(item)}</a>`)
+    .join('');
   const body = `<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/arrangements/">Worship styles</a><span>›</span><span>${escapeHtml(arrangement)}</span></nav>
   <article class="seo-hero"><p class="seo-eyebrow">Worship style collection</p><h1>${escapeHtml(arrangement)} videos with words</h1><p class="seo-lead">Search ${count.toLocaleString('en-GB')} playable ${escapeHtml(arrangement.toLowerCase())} videos selected for church use, with lyrics, words or subtitles indicated by the uploader.</p><div class="seo-actions"><a class="seo-button" href="${finderUrl(query)}">Open this collection</a><a class="seo-button seo-button--quiet" href="/guides/church-youtube-lyric-videos/">Video selection guide</a></div></article>
   <section class="seo-stats"><div><strong>${count.toLocaleString('en-GB')}</strong><span>playable videos</span></div><div><strong>${languages.length}</strong><span>language labels</span></div><div><strong>Free</strong><span>playlist planning</span></div></section>
   <section class="seo-section"><h2>Languages represented</h2><p>${escapeHtml(formatList(languages, 8))}.</p><p>Arrangement labels are taken from uploader wording where possible and otherwise conservatively inferred from titles and catalogue metadata. Preview every video to confirm that the performance style suits your service.</p></section>
-  <section class="seo-section"><h2>Examples in this collection</h2><ul class="seo-song-list">${songRows(songs)}</ul><p><a class="seo-text-link" href="${finderUrl(query)}">Search the full ${escapeHtml(arrangement.toLowerCase())} collection →</a></p></section>`;
+  <section class="seo-section"><h2>Examples in this collection</h2><ul class="seo-song-list">${songRows(songs, undefined, WATCH_PAGE_PATHS)}</ul><p><a class="seo-text-link" href="${finderUrl(query)}">Search the full ${escapeHtml(arrangement.toLowerCase())} collection →</a></p></section>
+  <section class="seo-section"><h2>Explore other worship styles</h2><div class="seo-link-grid">${otherLinks}</div></section>`;
   return {
     path: `/arrangements/${slug}/`,
     title: `${titleLabel} Worship Videos with Lyrics | Churches`,
@@ -890,7 +1003,7 @@ function arrangementPage(arrangement: string, songs: WorshipSong[]): SeoPage {
   };
 }
 
-function seasonPage(season: WorshipSeason, songs: WorshipSong[]): SeoPage {
+function seasonPage(season: WorshipSeason, songs: WorshipSong[], siblingSeasons: WorshipSeason[]): SeoPage {
   const slug = slugify(season);
   const count = songs.length;
   const languages = countBy(songs, (song) => song.language ?? 'English');
@@ -899,12 +1012,17 @@ function seasonPage(season: WorshipSeason, songs: WorshipSong[]): SeoPage {
   const title = `${season} Worship Songs with Lyrics | Churches`;
   const description = `Find ${count.toLocaleString('en-GB')} ${season} worship songs and hymns with on-screen lyrics, words or subtitles for church services and projection.`;
   const examples = songs.slice(0, 18);
+  const otherSeasons = siblingSeasons
+    .filter((item) => item !== season)
+    .map((item) => `<a href="/seasons/${slugify(item)}/">${escapeHtml(item)} worship</a>`)
+    .join('');
   const body = `<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/seasons/">Church seasons</a><span>›</span><span>${escapeHtml(season)}</span></nav>
   <article class="seo-hero"><p class="seo-eyebrow">Seasonal church worship</p><h1>${escapeHtml(season)} worship songs with lyrics and words</h1><p class="seo-lead">Explore ${count.toLocaleString('en-GB')} playable worship and hymn videos associated with ${escapeHtml(season)}, with on-screen lyrics, words or subtitles indicated in the catalogue.</p><div class="seo-actions"><a class="seo-button" href="${finderUrl(query)}">Search ${escapeHtml(season)} videos</a><a class="seo-button seo-button--quiet" href="/guides/church-youtube-lyric-videos/">Preview checklist</a></div></article>
   <section class="seo-stats"><div><strong>${count.toLocaleString('en-GB')}</strong><span>playable videos</span></div><div><strong>${languages.length}</strong><span>language labels</span></div><div><strong>${arrangements.length}</strong><span>musical arrangements</span></div></section>
   <section class="seo-section"><h2>Plan ${escapeHtml(season)} worship</h2><p>Use this collection to begin a service plan, then preview the exact recording for theology, verse order, key, tempo, audio quality and readable word timing. Seasonal labels are inferred conservatively from song titles, familiar hymn names and public catalogue metadata.</p><p>The collection includes ${escapeHtml(formatList(arrangements, 5))}. Languages represented include ${escapeHtml(formatList(languages, 6))}.</p></section>
-  <section class="seo-section"><h2>Example ${escapeHtml(season)} worship lyric videos</h2><ul class="seo-song-list">${songRows(examples)}</ul><p><a class="seo-text-link" href="${finderUrl(query)}">Open the complete ${escapeHtml(season)} collection →</a></p></section>
-  <section class="seo-section seo-help"><h2>Prepare it for church</h2><ol><li>Preview the complete video and check the visible words.</li><li>Confirm that the arrangement and language suit your congregation.</li><li>Save the running order on this device and tidy any silent beginning or ending.</li><li>Rehearse the service using the same internet connection and projection screen.</li></ol></section>`;
+  <section class="seo-section"><h2>Example ${escapeHtml(season)} worship lyric videos</h2><ul class="seo-song-list">${songRows(examples, undefined, WATCH_PAGE_PATHS)}</ul><p><a class="seo-text-link" href="${finderUrl(query)}">Open the complete ${escapeHtml(season)} collection →</a></p></section>
+  <section class="seo-section seo-help"><h2>Prepare it for church</h2><ol><li>Preview the complete video and check the visible words.</li><li>Confirm that the arrangement and language suit your congregation.</li><li>Save the running order on this device and tidy any silent beginning or ending.</li><li>Rehearse the service using the same internet connection and projection screen.</li></ol></section>
+  <section class="seo-section"><h2>Explore other church seasons</h2><div class="seo-link-grid">${otherSeasons}</div></section>`;
   return {
     path: `/seasons/${slug}/`,
     title,
@@ -938,19 +1056,24 @@ function seasonPage(season: WorshipSeason, songs: WorshipSong[]): SeoPage {
   };
 }
 
-function presentationPage(presentation: LanguagePresentation, songs: WorshipSong[]): SeoPage {
+function presentationPage(presentation: LanguagePresentation, songs: WorshipSong[], siblingPresentations: LanguagePresentation[]): SeoPage {
   const details = PRESENTATION_PAGE_DETAILS[presentation];
   const count = songs.length;
   const languages = countBy(songs, (song) => song.language ?? 'English');
   const arrangements = countBy(songs, inferWorshipArrangement);
   const query = new URLSearchParams({ presentation });
   const examples = songs.slice(0, 18);
+  const otherFormats = siblingPresentations
+    .filter((item) => item !== presentation)
+    .map((item) => `<a href="/formats/${PRESENTATION_PAGE_DETAILS[item].slug}/">${escapeHtml(item)}</a>`)
+    .join('');
   const body = `<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/formats/">Lyrics & subtitle formats</a><span>›</span><span>${escapeHtml(presentation)}</span></nav>
   <article class="seo-hero"><p class="seo-eyebrow">Words and language format</p><h1>${escapeHtml(details.heading)}</h1><p class="seo-lead">${escapeHtml(details.explanation)} Search ${count.toLocaleString('en-GB')} playable catalogue entries in this format.</p><div class="seo-actions"><a class="seo-button" href="${finderUrl(query)}">Search this format</a><a class="seo-button seo-button--quiet" href="/guides/multilingual-worship/">Multilingual worship guide</a></div></article>
   <section class="seo-stats"><div><strong>${count.toLocaleString('en-GB')}</strong><span>playable videos</span></div><div><strong>${languages.length}</strong><span>language labels</span></div><div><strong>${arrangements.length}</strong><span>musical arrangements</span></div></section>
   <section class="seo-section"><h2>What this format label means</h2><p>${escapeHtml(details.explanation)} Labels are based on public uploader wording and conservative catalogue checks. Preview the exact video and ask a fluent speaker to review translated words before using it in public worship.</p><p>Languages represented include ${escapeHtml(formatList(languages, 8))}. Common arrangements include ${escapeHtml(formatList(arrangements, 5))}.</p></section>
-  <section class="seo-section"><h2>Example worship videos in this format</h2><ul class="seo-song-list">${songRows(examples)}</ul><p><a class="seo-text-link" href="${finderUrl(query)}">Search all ${count.toLocaleString('en-GB')} matching videos →</a></p></section>
-  <section class="seo-section seo-help"><h2>Check before your service</h2><p>Catalogue wording helps narrow a large YouTube search, but it is not a guarantee of translation accuracy, theology, video availability or permission for public use. Watch the complete upload and confirm the licences needed by your church.</p></section>`;
+  <section class="seo-section"><h2>Example worship videos in this format</h2><ul class="seo-song-list">${songRows(examples, undefined, WATCH_PAGE_PATHS)}</ul><p><a class="seo-text-link" href="${finderUrl(query)}">Search all ${count.toLocaleString('en-GB')} matching videos →</a></p></section>
+  <section class="seo-section seo-help"><h2>Check before your service</h2><p>Catalogue wording helps narrow a large YouTube search, but it is not a guarantee of translation accuracy, theology, video availability or permission for public use. Watch the complete upload and confirm the licences needed by your church.</p></section>
+  <section class="seo-section"><h2>Explore other lyrics and subtitle formats</h2><div class="seo-link-grid">${otherFormats}</div></section>`;
   return {
     path: `/formats/${details.slug}/`,
     title: details.title,
@@ -1119,7 +1242,7 @@ function songFamilyPage(family: SongFamilyDefinition, songs: WorshipSong[]): Seo
   ${hymnalSection}
   <section class="seo-section"><h2>Choose a language version</h2><div class="seo-card-grid">${languageCards}</div></section>
   ${verifiedVideos.length ? `<section class="seo-section"><h2>Watch verified ${escapeHtml(family.title)} videos</h2><p>Each of these ${verifiedVideos.length === 1 ? 'pages holds one' : `${verifiedVideos.length} pages holds a`} currently embeddable upload with its checked title, uploader and publication date.</p><div class="seo-video-grid">${verifiedVideoCards(verifiedVideos)}</div></section>` : ''}
-  <section class="seo-section"><h2>Example ${escapeHtml(family.title)} lyric and subtitle videos</h2><ul class="seo-song-list">${songRows(orderedSongs)}</ul><p><a class="seo-text-link" href="${finderUrl(query)}">Open all ${count.toLocaleString('en-GB')} matching videos in the finder →</a></p></section>
+  <section class="seo-section"><h2>Example ${escapeHtml(family.title)} lyric and subtitle videos</h2><ul class="seo-song-list">${songRows(orderedSongs, undefined, WATCH_PAGE_PATHS)}</ul><p><a class="seo-text-link" href="${finderUrl(query)}">Open all ${count.toLocaleString('en-GB')} matching videos in the finder →</a></p></section>
   <section class="seo-section seo-help"><h2>Before using ${escapeHtml(family.title)} in a service</h2><p>A familiar English title can front a translation, adaptation, cover or subtitled original, so preview the exact upload you intend to project.</p><p><a class="seo-text-link" href="/guides/church-youtube-lyric-videos/">Read the full selection, language-review and licensing checklist →</a></p></section>`;
   return {
     path: `/songs/${family.slug}/`,
@@ -1722,17 +1845,20 @@ async function generate(): Promise<void> {
   const arrangements = [...arrangementGroups.entries()]
     .filter(([arrangement]) => arrangement !== 'Arrangement not stated')
     .sort((left, right) => right[1].length - left[1].length || left[0].localeCompare(right[0]));
-  const arrangementPages = arrangements.map(([arrangement, songs]) => arrangementPage(arrangement, songs));
+  const arrangementNames = arrangements.map(([arrangement]) => arrangement);
+  const arrangementPages = arrangements.map(([arrangement, songs]) => arrangementPage(arrangement, songs, arrangementNames));
 
   const seasons = WORSHIP_SEASONS
     .map((season) => [season, playableSongs.filter((song) => inferWorshipSeasons(song).includes(season))] as const)
     .filter(([, songs]) => songs.length >= 3);
-  const seasonPages = seasons.map(([season, songs]) => seasonPage(season, songs));
+  const seasonNames = seasons.map(([season]) => season);
+  const seasonPages = seasons.map(([season, songs]) => seasonPage(season, songs, seasonNames));
 
   const presentations = LANGUAGE_PRESENTATIONS
     .map((presentation) => [presentation, playableSongs.filter((song) => inferLanguagePresentation(song) === presentation)] as const)
     .filter(([, songs]) => songs.length >= 3);
-  const presentationPages = presentations.map(([presentation, songs]) => presentationPage(presentation, songs));
+  const presentationNames = presentations.map(([presentation]) => presentation);
+  const presentationPages = presentations.map(([presentation, songs]) => presentationPage(presentation, songs, presentationNames));
 
   const songFamilyPages = songFamilies.map(([family, songs]) => songFamilyPage(family, songs));
   const videoPages = VIDEO_WATCH_PAGES.map((video) => videoWatchPage(video, VIDEO_WATCH_PAGES, publishedLanguageSlugs));
@@ -1927,7 +2053,7 @@ async function generate(): Promise<void> {
       <video:thumbnail_loc>${escapeHtml(video.thumbnailUrl)}</video:thumbnail_loc>
       <video:title>${escapeHtml(truncateAtWord(video.videoTitle, 100))}</video:title>
       <video:description>${escapeHtml(videoDescription(video))}</video:description>
-      <video:player_loc allow_embed="yes">${escapeHtml(`https://www.youtube-nocookie.com/embed/${video.youtubeId}`)}</video:player_loc>
+      <video:player_loc>${escapeHtml(`https://www.youtube-nocookie.com/embed/${video.youtubeId}`)}</video:player_loc>
       <video:duration>${video.durationSeconds}</video:duration>
       <video:publication_date>${escapeHtml(video.uploadDate)}</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
@@ -1944,7 +2070,11 @@ async function generate(): Promise<void> {
   await writeFile(resolve(PUBLIC_DIR, 'indexnow-key.txt'), `${INDEXNOW_KEY}\n`, 'utf8');
   await writeFile(resolve(PUBLIC_DIR, 'llms.txt'), `# Worship Word Video\n\n> A search and playlist-planning tool that saves churches time finding YouTube worship and hymn videos with on-screen words or subtitles. It is designed for English-speaking and multilingual churches, including congregations without musicians.\n\nThe catalogue contains ${playableSongs.length.toLocaleString('en-GB')} searchable entries and ${uniquePlayableVideos.toLocaleString('en-GB')} unique playable YouTube videos across ${namedLanguageCount} named languages. Public features include song, artist, language and hymn-number search; presentation and arrangement labels; church-season filters; reusable service playlists saved on the user's device; start and stop timing; and clean second-screen projection. No account is required.\n\n## Important public collections\n\n- [Worship word lyrics guide](${SITE}/guides/worship-word-lyrics/): How churches can find and review worship videos with words on screen.\n- [Churches without musicians guide](${SITE}/guides/worship-videos-for-churches-without-musicians/): Practical help for services using carefully prepared videos.\n- [Well-known songs across languages](${SITE}/songs/): Familiar worship songs with versions in multiple languages.\n- [Languages](${SITE}/languages/): Dedicated collections for languages with at least ${MIN_LANGUAGE_PAGE_VIDEOS} playable videos.\n- [Lyrics and subtitle formats](${SITE}/formats/): Native-language words, translated subtitles and bilingual formats.\n- [Church seasons](${SITE}/seasons/): Worship videos for Christmas, Easter and other church seasons.\n- [Worship arrangements](${SITE}/arrangements/): Contemporary, choral, acoustic and other musical treatments.\n- [Church guides](${SITE}/guides/): Planning, projection, copyright and multilingual-review guidance.\n- [About and catalogue method](${SITE}/about/): Creator, purpose, verification method, review boundaries and corrections.\n\n## Site information\n\n- [Worship Word Video](${SITE}/): Canonical homepage and public song finder.\n- [Verified video watch pages](${SITE}/videos/): Dedicated, current YouTube embeds with accurate video metadata.\n- [Terms, privacy and copyright guidance](${SITE}/?legal=1): Important guidance for churches using third-party YouTube videos.\n- [XML sitemap](${SITE}/sitemap.xml): Current index of canonical public pages.\n\nThe site is a directory and does not host recordings or reproduce lyrics. Videos remain on YouTube. Catalogue labels are based on public uploader metadata and must be previewed before church use. Contact: ${PUBLIC_CONTACT_EMAIL}.\n`, 'utf8');
 
-  const feedItems = GUIDE_PAGES.map((page) => `<item><title>${escapeHtml(page.title)}</title><link>${canonicalUrl(page.path)}</link><guid>${canonicalUrl(page.path)}</guid><description>${escapeHtml(page.description)}</description><pubDate>${FEED_DATE}</pubDate></item>`).join('');
+  const feedItems = GUIDE_PAGES.map((page) => {
+    const pageDate = lastModifiedByPath.get(page.path) ?? LAST_MODIFIED;
+    const pubDate = new Date(`${pageDate}T00:00:00Z`).toUTCString();
+    return `<item><title>${escapeHtml(page.title)}</title><link>${canonicalUrl(page.path)}</link><guid>${canonicalUrl(page.path)}</guid><description>${escapeHtml(page.description)}</description><pubDate>${pubDate}</pubDate></item>`;
+  }).join('');
   await writeFile(resolve(PUBLIC_DIR, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Worship Word Video Guides</title><link>${SITE}/guides/</link><description>Practical worship video guidance for churches.</description><language>en-gb</language>${feedItems}</channel></rss>`, 'utf8');
 
   console.log(JSON.stringify({ generatedPages: pages.length, languagePages: languagePages.length, arrangementPages: arrangementPages.length, seasonPages: seasonPages.length, presentationPages: presentationPages.length, songFamilyPages: songFamilyPages.length, videoPages: videoPages.length, videoLanguages: new Set(VIDEO_WATCH_PAGES.map((video) => video.language)).size, guidePages: GUIDE_PAGES.length, sitemapUrls: urls.length }, null, 2));
