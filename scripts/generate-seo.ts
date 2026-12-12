@@ -1,7 +1,7 @@
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
-import { getFullSongLibrary } from '../src/data/songLibraryStore';
+import { getFullSongLibrary, HYMNAL_COLLECTION_OPTIONS, songHymnalReferences } from '../src/data/songLibraryStore';
 import { inferWorshipSeasons, WORSHIP_SEASONS, type WorshipSeason } from '../src/data/songSeason';
 import { LANGUAGE_PRESENTATIONS, inferLanguagePresentation, inferWorshipArrangement } from '../src/data/songPresentation';
 import { videoTitleIndicatesWords } from '../src/data/videoApproval';
@@ -365,12 +365,13 @@ ${page.videoEmbedUrl ? `  <meta property="og:video" content="${page.videoEmbedUr
     <a class="seo-brand" href="/"><img src="/favicon.svg" width="42" height="42" alt=""><span>Worship Word Video</span></a>
     <a class="seo-button seo-button--quiet" href="/#main-content">Open the free finder</a>
   </header>
-  <main>${page.body}</main>
+  <main>${page.body}<p class="seo-print-source">Source: ${url} — Free church worship lyric video directory (Worship Word Video)</p></main>
   <footer class="seo-footer">
-    <nav aria-label="Useful links"><a href="/videos/">Featured videos</a><a href="/guides/worship-word-lyrics/">Worship word lyrics</a><a href="/songs/">Songs across languages</a><a href="/languages/">Languages</a><a href="/seasons/">Church seasons</a><a href="/formats/">Lyrics & subtitle formats</a><a href="/arrangements/">Worship styles</a><a href="/guides/">Church guides</a><a href="/about/">About & catalogue method</a><a href="/#main-content">Song finder</a></nav>
+    <nav aria-label="Useful links"><a href="/videos/">Featured videos</a><a href="/hymnals/">Hymn books</a><a href="/guides/worship-word-lyrics/">Worship word lyrics</a><a href="/songs/">Songs across languages</a><a href="/languages/">Languages</a><a href="/seasons/">Church seasons</a><a href="/formats/">Lyrics & subtitle formats</a><a href="/arrangements/">Worship styles</a><a href="/guides/">Church guides</a><a href="/embed-widget/">Embed on church site</a><a href="/about/">About & catalogue method</a><a href="/#main-content">Song finder</a></nav>
     <p>Worship Word Video is a free directory and playlist-planning tool. Videos remain hosted by YouTube and subject to the uploader's and YouTube's terms. Always preview a video and confirm church licensing before public use.</p>
     <p><a href="mailto:${PUBLIC_CONTACT_EMAIL}?subject=Worship%20Word%20Video%20enquiry">Contact: ${PUBLIC_CONTACT_EMAIL}</a> · <a href="mailto:${PUBLIC_CONTACT_EMAIL}?subject=Worship%20Word%20Video%20content%20report">Report a content concern</a></p>
   </footer>
+  <script>(function(){document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('[data-seo-print],[data-seo-share],[data-seo-copy]');if(!b)return;if(b.hasAttribute('data-seo-print')){window.print();return;}if(b.hasAttribute('data-seo-share')){var u=window.location.href,t=document.title;if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return;}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){var old=b.textContent;b.textContent='Link copied!';setTimeout(function(){b.textContent=old;},2200);}).catch(function(){});}return;}if(b.hasAttribute('data-seo-copy')){var id=b.getAttribute('data-seo-copy'),el=id&&document.getElementById(id);if(el&&navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(el.textContent||'').then(function(){var old=b.textContent;b.textContent='Embed code copied!';setTimeout(function(){b.textContent=old;},2200);}).catch(function(){});}}});})();</script>
 </body>
 </html>`;
 }
@@ -882,6 +883,7 @@ function languagePage(language: string, songs: WorshipSong[], related: string[],
     <h1>${languageSeoOverride?.heading ?? `${escapeHtml(language)} worship videos with words`}</h1>
     <p class="seo-lead">${languageSeoOverride?.lead ?? `Explore ${count.toLocaleString('en-GB')} playable Christian worship and hymn videos catalogued for ${escapeHtml(language)}-speaking churches, international congregations and services where English is a second language.`}</p>
     <div class="seo-actions"><a class="seo-button" href="${finderUrl(appQuery)}">Search all ${escapeHtml(language)} videos</a><a class="seo-button seo-button--quiet" href="/guides/multilingual-worship/">Plan multilingual worship</a></div>
+    <div class="seo-utility-actions"><button type="button" class="seo-utility-btn" data-seo-print>Print / Save PDF song list</button><button type="button" class="seo-utility-btn" data-seo-share>Share this collection</button></div>
   </article>
   <section class="seo-stats" aria-label="Catalogue summary">
     <div><strong>${count.toLocaleString('en-GB')}</strong><span>playable videos</span></div>
@@ -1340,6 +1342,7 @@ function videoWatchPage(video: VideoWatchPageRecord, allVideos: VideoWatchPageRe
       <iframe src="${embedUrl}" title="${escapeHtml(video.videoTitle)}" width="1280" height="720" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
     </div>
     <div class="seo-actions"><a class="seo-button" href="${finderUrl(finderQuery)}">Find related versions</a><a class="seo-button seo-button--quiet" href="${languagePath}">Explore ${escapeHtml(video.language)} worship</a><a class="seo-button seo-button--quiet" href="https://www.youtube.com/watch?v=${video.youtubeId}" rel="noopener noreferrer">Open on YouTube</a></div>
+    <div class="seo-utility-actions"><button type="button" class="seo-utility-btn" data-seo-share>Share this video page</button></div>
   </article>
   <section class="seo-video-facts" aria-label="Video details">
     <div><strong>Uploader</strong><span>${escapeHtml(video.channel)}</span></div>
@@ -1705,6 +1708,166 @@ const GUIDE_PAGES: SeoPage[] = GUIDE_PAGE_DEFINITIONS.map((page) => {
   };
 });
 
+function hymnNumberSortKey(number: string): [number, string] {
+  const numeric = Number.parseInt(number, 10);
+  return [Number.isFinite(numeric) ? numeric : 99_999, number.toLowerCase()];
+}
+
+interface HymnalEntryRow {
+  number: string;
+  tune?: string;
+  song: WorshipSong;
+}
+
+function hymnalPage(
+  hymnal: (typeof HYMNAL_COLLECTION_OPTIONS)[number],
+  rows: HymnalEntryRow[],
+  siblings: Array<(typeof HYMNAL_COLLECTION_OPTIONS)[number]>,
+): SeoPage {
+  const slug = slugify(hymnal.name);
+  const sorted = [...rows].sort((left, right) => {
+    const [leftNum, leftStr] = hymnNumberSortKey(left.number);
+    const [rightNum, rightStr] = hymnNumberSortKey(right.number);
+    return leftNum - rightNum || leftStr.localeCompare(rightStr);
+  });
+  const count = sorted.length;
+  const listed = sorted.slice(0, 350);
+  const listIsComplete = listed.length === count;
+  const baseTitle = `${hymnal.name} Hymn List & Lyric Videos`;
+  const title = baseTitle.length <= 65
+    ? baseTitle
+    : `${truncateAtWord(hymnal.name, 42)} | Hymn Lyric Videos`;
+  const description = truncateAtWord(
+    `Free index of ${count.toLocaleString('en-GB')} numbered hymns from ${hymnal.name} (${hymnal.shortName}) with playable YouTube lyric videos for churches without an organist.`,
+    164,
+  );
+  const exampleSongs = sorted.slice(0, 18).map((row) => row.song);
+  const otherBooks = siblings
+    .filter((item) => item.code !== hymnal.code)
+    .map((item) => `<a href="/hymnals/${slugify(item.name)}/">${escapeHtml(item.name)} (${escapeHtml(item.shortName)})</a>`)
+    .join('');
+  const sampleQuery = new URLSearchParams({ q: `${hymnal.shortName} ${sorted[0]?.number ?? '1'}` });
+  const body = `<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/hymnals/">Hymn books</a><span>›</span><span>${escapeHtml(hymnal.name)}</span></nav>
+  <article class="seo-hero">
+    <p class="seo-eyebrow">${escapeHtml(hymnal.tradition)} hymn book index</p>
+    <h1>${escapeHtml(hymnal.name)} hymn list with lyric videos</h1>
+    <p class="seo-lead">Search ${count.toLocaleString('en-GB')} numbered hymns from <strong>${escapeHtml(hymnal.name)}</strong> (short code <strong>${escapeHtml(hymnal.shortName)}</strong>) with playable YouTube videos showing words on screen — ideal for services without an organist or choir.</p>
+    <div class="seo-actions"><a class="seo-button" href="${finderUrl(sampleQuery)}">Try searching “${escapeHtml(hymnal.shortName)} ${escapeHtml(sorted[0]?.number ?? '1')}”</a><a class="seo-button seo-button--quiet" href="/#main-content">Open the free finder</a></div>
+    <div class="seo-utility-actions"><button type="button" class="seo-utility-btn" data-seo-print>Print / Save PDF hymn list</button><button type="button" class="seo-utility-btn" data-seo-share>Share this hymn book</button></div>
+  </article>
+  <section class="seo-stats" aria-label="Hymn book summary">
+    <div><strong>${count.toLocaleString('en-GB')}</strong><span>playable hymns</span></div>
+    <div><strong>${escapeHtml(hymnal.shortName)}</strong><span>search prefix</span></div>
+    <div><strong>${escapeHtml(hymnal.tradition)}</strong><span>church tradition</span></div>
+  </section>
+  <section class="seo-section">
+    <h2>How to look up a ${escapeHtml(hymnal.shortName)} hymn number</h2>
+    <p>Type the short code and hymn number straight into the Worship Word Video finder — for example <strong>${escapeHtml(hymnal.shortName)} ${escapeHtml(sorted[0]?.number ?? '1')}</strong>${sorted[1] ? ` or <strong>${escapeHtml(hymnal.shortName)} ${escapeHtml(sorted[1].number)}</strong>` : ''} — or filter by <strong>${escapeHtml(hymnal.name)}</strong> under Filters → Hymn book. Always preview the exact YouTube upload before a service to confirm tune, verse order and church licensing.</p>
+  </section>
+  <section class="seo-section" id="hymn-list">
+    <h2>${listIsComplete
+      ? `Complete list of ${count.toLocaleString('en-GB')} ${escapeHtml(hymnal.name)} hymns`
+      : `Numbered ${escapeHtml(hymnal.name)} hymns: first ${listed.length.toLocaleString('en-GB')} of ${count.toLocaleString('en-GB')}`}</h2>
+    <p>${listIsComplete
+      ? `Every playable ${escapeHtml(hymnal.name)} entry in numerical order, with tune name where recorded.`
+      : `The first ${listed.length.toLocaleString('en-GB')} playable hymns in numerical order. <a class="seo-text-link" href="/#main-content">Search all ${count.toLocaleString('en-GB')} numbers in the finder →</a>`}</p>
+    <ol class="seo-title-list">${listed.map((row) => {
+      const watchPath = WATCH_PAGE_PATHS.get(row.song.youtubeId);
+      const label = `#${escapeHtml(row.number)} ${escapeHtml(row.song.title)}`;
+      return `<li>${watchPath ? `<a href="${watchPath}">${label}</a>` : label}${row.tune ? `<span> · ${escapeHtml(row.tune)}</span>` : ''}</li>`;
+    }).join('')}</ol>
+  </section>
+  <section class="seo-section"><h2>Explore other indexed hymn books</h2><div class="seo-link-grid">${otherBooks}</div></section>`;
+
+  return {
+    path: `/hymnals/${slug}/`,
+    title,
+    description,
+    body,
+    schema: [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${SITE}/hymnals/${slug}/#page`,
+        url: `${SITE}/hymnals/${slug}/`,
+        name: `${hymnal.name} hymn list with lyric videos`,
+        description,
+        isPartOf: { '@id': `${SITE}/#website` },
+        inLanguage: 'en-GB',
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: count,
+          itemListElement: exampleSongs.map((song, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: song.title,
+            ...(WATCH_PAGE_PATHS.get(song.youtubeId) ? { url: canonicalUrl(WATCH_PAGE_PATHS.get(song.youtubeId)!) } : {}),
+          })),
+        },
+      },
+      breadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Hymn books', path: '/hymnals/' },
+        { name: hymnal.name, path: `/hymnals/${slug}/` },
+      ]),
+    ],
+  };
+}
+
+async function writeEmbedWidget(): Promise<void> {
+  const embedDir = resolve(PUBLIC_DIR, 'embed');
+  await mkdir(embedDir, { recursive: true });
+  const quickLangs = [
+    ['English', 'english'],
+    ['Luganda', 'luganda'],
+    ['Chichewa', 'chichewa'],
+    ['Fijian', 'fijian'],
+    ['Twi', 'twi'],
+    ['Igbo', 'igbo'],
+    ['Punjabi', 'punjabi'],
+    ['Persian / Farsi', 'persian-farsi'],
+    ['Spanish', 'spanish'],
+    ['Portuguese', 'portuguese'],
+  ] as const;
+  const html = `<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>Worship Word Video — Free Church Song Finder Widget</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f7fafc;color:#111c27}
+    .w{max-width:680px;margin:0 auto;padding:18px;border:1px solid #d5e2ec;border-radius:14px;background:#fff}
+    .w h1{margin:0 0 6px;font-size:1.05rem;color:#0039a6}
+    .w p{margin:0 0 12px;font-size:.84rem;color:#53657a;line-height:1.45}
+    .f{display:flex;gap:8px;flex-wrap:wrap}
+    .f input{flex:1 1 200px;min-height:40px;padding:8px 12px;border:1px solid #b9c8dc;border-radius:9px;font:inherit;font-size:.9rem}
+    .f button{min-height:40px;padding:8px 16px;border:0;border-radius:9px;background:#087f77;color:#fff;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+    .f button:hover{background:#066861}
+    .langs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+    .langs a{padding:4px 9px;border-radius:999px;background:#e8f6fc;color:#0039a6;font-size:.74rem;font-weight:700;text-decoration:none}
+    .langs a:hover{background:#d4eef9}
+    .foot{margin-top:12px;padding-top:10px;border-top:1px solid #e7eef4;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.76rem;color:#5f7186}
+    .foot a{color:#0039a6;font-weight:700;text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="w">
+    <h1>Find Free Worship Lyric Videos</h1>
+    <p>Search 73,000+ playable YouTube worship songs and hymns with words on screen in 110+ languages.</p>
+    <form class="f" id="wwv-embed-form">
+      <input type="search" id="wwv-q" placeholder="Search song, hymn number (e.g. AM 55) or language…" aria-label="Search worship lyric videos">
+      <button type="submit">Search free</button>
+    </form>
+    <div class="langs" aria-label="Popular worship languages">${quickLangs.map(([label, slug]) => `<a href="${SITE}/languages/${slug}/" target="_blank" rel="noopener">${escapeHtml(label)}</a>`).join('')}</div>
+    <div class="foot"><span>No account required · Free for churches</span><a href="${SITE}/" target="_blank" rel="noopener">Powered by Worship Word Video →</a></div>
+  </div>
+  <script>document.getElementById('wwv-embed-form').addEventListener('submit',function(e){e.preventDefault();var q=(document.getElementById('wwv-q').value||'').trim();var u='${SITE}/'+(q?'#q='+encodeURIComponent(q):'#main-content');window.open(u,'_blank','noopener');});</script>
+</body>
+</html>`;
+  await writeFile(resolve(embedDir, 'index.html'), html, 'utf8');
+}
+
 const LASTMOD_MANIFEST = resolve(process.cwd(), 'src', 'data', 'seoLastModified.json');
 
 interface LastModifiedRecord {
@@ -1863,6 +2026,62 @@ async function generate(): Promise<void> {
   const songFamilyPages = songFamilies.map(([family, songs]) => songFamilyPage(family, songs));
   const videoPages = VIDEO_WATCH_PAGES.map((video) => videoWatchPage(video, VIDEO_WATCH_PAGES, publishedLanguageSlugs));
 
+  // Build indexed hymn-book collections from the playable catalogue.
+  const hymnalGroups = new Map<string, HymnalEntryRow[]>();
+  for (const song of playableSongs) {
+    for (const ref of songHymnalReferences(song)) {
+      const list = hymnalGroups.get(ref.hymnal) ?? [];
+      list.push({ number: ref.number, tune: ref.tune, song });
+      hymnalGroups.set(ref.hymnal, list);
+    }
+  }
+  const activeHymnals = HYMNAL_COLLECTION_OPTIONS.filter((hymnal) => (hymnalGroups.get(hymnal.code)?.length ?? 0) >= 3);
+  const hymnalPages = activeHymnals.map((hymnal) => hymnalPage(hymnal, hymnalGroups.get(hymnal.code) ?? [], activeHymnals));
+  const hymnalIndex: SeoPage = {
+    path: '/hymnals/',
+    title: 'Indexed Church Hymn Books with Lyric Videos | Free Finder',
+    description: `Browse ${activeHymnals.length} indexed hymn books — including Ancient & Modern 2013, Songs of Fellowship, Redemption Songs, English Hymnal and Church Hymnary 4 — with lyric videos.`,
+    body: `<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><span>Hymn books</span></nav><article class="seo-hero"><p class="seo-eyebrow">Hymn book cross-reference</p><h1>Indexed church hymn books with lyric videos</h1><p class="seo-lead">Look up hymns by book and number across ${activeHymnals.length} classic and modern hymnals, then open a playable YouTube lyric video for churches without an organist or choir.</p><div class="seo-actions"><a class="seo-button" href="/#main-content">Search by hymn number</a><a class="seo-button seo-button--quiet" href="/guides/worship-videos-for-churches-without-musicians/">Churches without musicians guide</a></div></article><section class="seo-section"><div class="seo-card-grid">${activeHymnals.map((hymnal) => `<a class="seo-card" href="/hymnals/${slugify(hymnal.name)}/"><strong>${escapeHtml(hymnal.name)} (${escapeHtml(hymnal.shortName)})</strong><span>${(hymnalGroups.get(hymnal.code)?.length ?? 0).toLocaleString('en-GB')} playable hymns · ${escapeHtml(hymnal.tradition)}</span></a>`).join('')}</div></section><section class="seo-section seo-help"><h2>Check tune, verses and licensing</h2><p>Hymn-book numbers help you find matching titles quickly, but different editions and YouTube uploads can vary in tune or verse selection. Always watch the exact upload before your service and confirm your church's music and projection licences.</p></section>`,
+    schema: [
+      {
+        '@type': 'CollectionPage',
+        name: 'Indexed church hymn books with lyric videos',
+        url: `${SITE}/hymnals/`,
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: hymnalPages.length,
+          itemListElement: hymnalPages.map((page, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            url: canonicalUrl(page.path),
+            name: page.title,
+          })),
+        },
+      },
+      breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Hymn books', path: '/hymnals/' }]),
+    ],
+  };
+
+  const embedSnippet = `<iframe src="${SITE}/embed/" title="Worship Word Video — Free Church Song Finder" width="100%" height="260" style="border:0;border-radius:14px;max-width:680px;" loading="lazy"></iframe>\n<p><a href="${SITE}/">Free worship lyric videos powered by Worship Word Video</a></p>`;
+  const embedWidgetPage: SeoPage = {
+    path: '/embed-widget/',
+    title: 'Embed Free Worship Lyric Video Finder on Your Church Site',
+    description: 'Add a free, lightweight worship lyric video search box to your church or ministry website with three lines of HTML. No account, no tracking, no cost.',
+    body: `<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><span>Embed widget</span></nav><article class="seo-hero"><p class="seo-eyebrow">Free church website tool</p><h1>Embed the free worship lyric video finder on your church website</h1><p class="seo-lead">Help congregation members, small-group leaders and bilingual worshippers search 73,000+ YouTube worship songs and hymns directly from your parish or ministry website — free, lightweight and with no sign-up.</p><div class="seo-actions"><a class="seo-button" href="/#main-content">Open the full finder</a><a class="seo-button seo-button--quiet" href="/about/">How the catalogue is checked</a></div></article><section class="seo-section"><h2>Live preview</h2><p>Here is how the embedded finder looks on a church resource page. Searches open in a new tab on Worship Word Video so visitors never lose their place on your site.</p><div class="seo-embed-preview"><iframe src="/embed/" title="Live preview of the Worship Word Video embeddable finder" loading="lazy"></iframe></div></section><section class="seo-section"><h2>Copy and paste into your website</h2><p>Paste this HTML snippet into WordPress (Custom HTML block), Squarespace, Wix, ChurchSuite, or any plain HTML page:</p><pre class="seo-code-box" id="embed-snippet">${escapeHtml(embedSnippet)}</pre><div class="seo-utility-actions"><button type="button" class="seo-utility-btn" data-seo-copy="embed-snippet">Copy embed code</button><button type="button" class="seo-utility-btn" data-seo-share>Share this page</button></div></section><section class="seo-section seo-help"><h2>Privacy and independence</h2><p>The embed widget loads no third-party advertising or tracking cookies and requires no account. Worship Word Video links to public YouTube uploads and does not host recordings or grant church music licences.</p></section>`,
+    schema: [
+      {
+        '@type': 'WebPage',
+        '@id': `${SITE}/embed-widget/#page`,
+        url: `${SITE}/embed-widget/`,
+        name: 'Embed Free Worship Lyric Video Finder on Your Church Site',
+        description: 'Add a free worship lyric video search box to any church or ministry website.',
+        isPartOf: { '@id': `${SITE}/#website` },
+        inLanguage: 'en-GB',
+      },
+      breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Embed widget', path: '/embed-widget/' }]),
+    ],
+  };
+
   const languageIndex: SeoPage = {
     path: '/languages/',
     title: `Worship Songs with Lyrics in ${languagePages.length} Languages | Free Finder`,
@@ -1999,10 +2218,13 @@ async function generate(): Promise<void> {
     ...presentationPages,
     songFamilyIndex,
     ...songFamilyPages,
+    hymnalIndex,
+    ...hymnalPages,
     videoIndex,
     ...videoPages,
     guideIndex,
     ...GUIDE_PAGES,
+    embedWidgetPage,
     aboutPage,
   ];
   await Promise.all([
@@ -2011,6 +2233,7 @@ async function generate(): Promise<void> {
     removeStaleGeneratedDirectories('seasons', new Set(seasonPages.map((page) => page.path.split('/').filter(Boolean).at(-1)!))),
     removeStaleGeneratedDirectories('formats', new Set(presentationPages.map((page) => page.path.split('/').filter(Boolean).at(-1)!))),
     removeStaleGeneratedDirectories('songs', new Set(songFamilyPages.map((page) => page.path.split('/').filter(Boolean).at(-1)!))),
+    removeStaleGeneratedDirectories('hymnals', new Set(hymnalPages.map((page) => page.path.split('/').filter(Boolean).at(-1)!))),
     removeStaleGeneratedDirectories('videos', new Set(videoPages.map((page) => page.path.split('/').filter(Boolean).at(-1)!))),
     removeStaleGeneratedDirectories('guides', new Set(GUIDE_PAGES.map((page) => page.path.split('/').filter(Boolean).at(-1)!))),
     removeDuplicateIndexFiles('languages'),
@@ -2018,9 +2241,12 @@ async function generate(): Promise<void> {
     removeDuplicateIndexFiles('seasons'),
     removeDuplicateIndexFiles('formats'),
     removeDuplicateIndexFiles('songs'),
+    removeDuplicateIndexFiles('hymnals'),
     removeDuplicateIndexFiles('videos'),
     removeDuplicateIndexFiles('guides'),
+    removeDuplicateIndexFiles('embed-widget'),
     removeDuplicateIndexFiles('about'),
+    writeEmbedWidget(),
   ]);
   const urls = [`${SITE}/`, ...pages.map((page) => canonicalUrl(page.path))];
   const homepageSource = await Promise.all([
@@ -2068,7 +2294,7 @@ async function generate(): Promise<void> {
   await writeFile(resolve(PUBLIC_DIR, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /*?projection=1\nDisallow: /*?q=\nDisallow: /*&q=\nDisallow: /*?language=\nDisallow: /*&language=\nDisallow: /*?season=\nDisallow: /*&season=\nDisallow: /*?arrangement=\nDisallow: /*&arrangement=\nDisallow: /*?presentation=\nDisallow: /*&presentation=\nDisallow: /catalogue/worship-songs.json$\n\nSitemap: ${SITE}/sitemap.xml\nSitemap: ${SITE}/video-sitemap.xml\n`, 'utf8');
   await writeFile(resolve(PUBLIC_DIR, 'seo-urls.json'), `${JSON.stringify(urls, null, 2)}\n`, 'utf8');
   await writeFile(resolve(PUBLIC_DIR, 'indexnow-key.txt'), `${INDEXNOW_KEY}\n`, 'utf8');
-  await writeFile(resolve(PUBLIC_DIR, 'llms.txt'), `# Worship Word Video\n\n> A search and playlist-planning tool that saves churches time finding YouTube worship and hymn videos with on-screen words or subtitles. It is designed for English-speaking and multilingual churches, including congregations without musicians.\n\nThe catalogue contains ${playableSongs.length.toLocaleString('en-GB')} searchable entries and ${uniquePlayableVideos.toLocaleString('en-GB')} unique playable YouTube videos across ${namedLanguageCount} named languages. Public features include song, artist, language and hymn-number search; presentation and arrangement labels; church-season filters; reusable service playlists saved on the user's device; start and stop timing; and clean second-screen projection. No account is required.\n\n## Important public collections\n\n- [Worship word lyrics guide](${SITE}/guides/worship-word-lyrics/): How churches can find and review worship videos with words on screen.\n- [Churches without musicians guide](${SITE}/guides/worship-videos-for-churches-without-musicians/): Practical help for services using carefully prepared videos.\n- [Well-known songs across languages](${SITE}/songs/): Familiar worship songs with versions in multiple languages.\n- [Languages](${SITE}/languages/): Dedicated collections for languages with at least ${MIN_LANGUAGE_PAGE_VIDEOS} playable videos.\n- [Lyrics and subtitle formats](${SITE}/formats/): Native-language words, translated subtitles and bilingual formats.\n- [Church seasons](${SITE}/seasons/): Worship videos for Christmas, Easter and other church seasons.\n- [Worship arrangements](${SITE}/arrangements/): Contemporary, choral, acoustic and other musical treatments.\n- [Church guides](${SITE}/guides/): Planning, projection, copyright and multilingual-review guidance.\n- [About and catalogue method](${SITE}/about/): Creator, purpose, verification method, review boundaries and corrections.\n\n## Site information\n\n- [Worship Word Video](${SITE}/): Canonical homepage and public song finder.\n- [Verified video watch pages](${SITE}/videos/): Dedicated, current YouTube embeds with accurate video metadata.\n- [Terms, privacy and copyright guidance](${SITE}/?legal=1): Important guidance for churches using third-party YouTube videos.\n- [XML sitemap](${SITE}/sitemap.xml): Current index of canonical public pages.\n\nThe site is a directory and does not host recordings or reproduce lyrics. Videos remain on YouTube. Catalogue labels are based on public uploader metadata and must be previewed before church use. Contact: ${PUBLIC_CONTACT_EMAIL}.\n`, 'utf8');
+  await writeFile(resolve(PUBLIC_DIR, 'llms.txt'), `# Worship Word Video\n\n> A search and playlist-planning tool that saves churches time finding YouTube worship and hymn videos with on-screen words or subtitles. It is designed for English-speaking and multilingual churches, including congregations without musicians.\n\nThe catalogue contains ${playableSongs.length.toLocaleString('en-GB')} searchable entries and ${uniquePlayableVideos.toLocaleString('en-GB')} unique playable YouTube videos across ${namedLanguageCount} named languages. Public features include song, artist, language and hymn-number search; presentation and arrangement labels; church-season filters; reusable service playlists saved on the user's device; start and stop timing; and clean second-screen projection. No account is required.\n\n## Important public collections\n\n- [Worship word lyrics guide](${SITE}/guides/worship-word-lyrics/): How churches can find and review worship videos with words on screen.\n- [Churches without musicians guide](${SITE}/guides/worship-videos-for-churches-without-musicians/): Practical help for services using carefully prepared videos.\n- [Well-known songs across languages](${SITE}/songs/): Familiar worship songs with versions in multiple languages.\n- [Indexed church hymn books](${SITE}/hymnals/): Numbered hymn lists across ${activeHymnals.length} classic and modern hymnals with playable lyric videos.\n- [Languages](${SITE}/languages/): Dedicated collections for languages with at least ${MIN_LANGUAGE_PAGE_VIDEOS} playable videos.\n- [Lyrics and subtitle formats](${SITE}/formats/): Native-language words, translated subtitles and bilingual formats.\n- [Church seasons](${SITE}/seasons/): Worship videos for Christmas, Easter and other church seasons.\n- [Worship arrangements](${SITE}/arrangements/): Contemporary, choral, acoustic and other musical treatments.\n- [Church guides](${SITE}/guides/): Planning, projection, copyright and multilingual-review guidance.\n- [Embed on your church website](${SITE}/embed-widget/): Free copy-paste worship song search widget for parish and ministry websites.\n- [About and catalogue method](${SITE}/about/): Creator, purpose, verification method, review boundaries and corrections.\n\n## Site information\n\n- [Worship Word Video](${SITE}/): Canonical homepage and public song finder.\n- [Verified video watch pages](${SITE}/videos/): Dedicated, current YouTube embeds with accurate video metadata.\n- [Terms, privacy and copyright guidance](${SITE}/?legal=1): Important guidance for churches using third-party YouTube videos.\n- [XML sitemap](${SITE}/sitemap.xml): Current index of canonical public pages.\n\nThe site is a directory and does not host recordings or reproduce lyrics. Videos remain on YouTube. Catalogue labels are based on public uploader metadata and must be previewed before church use. Contact: ${PUBLIC_CONTACT_EMAIL}.\n`, 'utf8');
 
   const feedItems = GUIDE_PAGES.map((page) => {
     const pageDate = lastModifiedByPath.get(page.path) ?? LAST_MODIFIED;

@@ -302,12 +302,14 @@ function MainApp() {
           <p className="app-footer__kairos">Optional charity support: <a href="https://operations.kairoshousing.org.uk/donate" target="_blank" rel="noreferrer">Kairos Housing — Rebuilding lives with dignity</a></p>
           <div className="app-footer__legal-links">
             <a href="/videos/">Featured videos</a>
+            <a href="/hymnals/">Hymn books</a>
             <a href="/languages/">Languages</a>
             <a href="/formats/">Lyrics &amp; subtitles</a>
             <a href="/songs/">Songs across languages</a>
             <a href="/seasons/">Church seasons</a>
             <a href="/arrangements/">Worship styles</a>
             <a href="/guides/">Church guides</a>
+            <a href="/embed-widget/">Embed on church site</a>
             <a href="/about/">About &amp; catalogue method</a>
             <a href={contactMailto('enquiry')}>Contact: {PUBLIC_CONTACT_EMAIL}</a>
             <button type="button" onClick={() => setShowLegalModal(true)}>Terms, Privacy &amp; Copyright</button>

@@ -87,8 +87,10 @@ export function SeoDiscoverySection() {
       <nav className="discovery-section__languages" aria-label="Popular worship video languages">
         {popularLanguages.map(([label, slug]) => <a key={slug} href={`/languages/${slug}/`}>{label}</a>)}
         <a href="/languages/">All languages →</a>
+        <a href="/hymnals/">11 Hymn books →</a>
         <a href="/songs/">Well-known songs →</a>
         <a href="/videos/">Verified videos →</a>
+        <a href="/embed-widget/">Embed on church site →</a>
         <a href="/guides/multilingual-worship/">Multilingual worship guide →</a>
         <a href="/about/">How videos are checked →</a>
       </nav>

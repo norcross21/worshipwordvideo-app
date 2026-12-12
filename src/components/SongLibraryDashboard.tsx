@@ -13,6 +13,8 @@ import {
   SlidersHorizontal,
   MonitorUp,
   Flame,
+  Share2,
+  RefreshCw,
 } from 'lucide-react';
 import {
   loadRuntimeSongLibrary,
@@ -132,6 +134,7 @@ export function SongLibraryDashboard({
   const [popularItems, setPopularItems] = useState<PopularVideoCount[]>([]);
   const [popularWindowDays, setPopularWindowDays] = useState(30);
   const [popularTotalClicks, setPopularTotalClicks] = useState(0);
+  const [shareFeedback, setShareFeedback] = useState('');
   const mobileBackRef = useRef<HTMLButtonElement>(null);
   const mountedRef = useRef(false);
   const fullCatalogueRequestedRef = useRef(false);
@@ -368,6 +371,47 @@ export function SongLibraryDashboard({
     () => selectedSong ? songHymnalReferences(selectedSong) : [],
     [selectedSong],
   );
+
+  const alternativeVersion = useMemo(() => {
+    if (!selectedSong) return null;
+    const baseTitle = (selectedSong.englishTitle || selectedSong.title).toLowerCase().replace(/\([^)]*\)/g, '').trim();
+    const targetLang = selectedSong.language ?? 'English';
+    const sameTitle = songs.find((candidate) => (
+      candidate.youtubeId
+      && candidate.youtubeId !== selectedSong.youtubeId
+      && (candidate.language ?? 'English') === targetLang
+      && (candidate.englishTitle || candidate.title).toLowerCase().includes(baseTitle.slice(0, 18))
+    ));
+    return sameTitle ?? null;
+  }, [selectedSong, songs]);
+
+  const handleShareSong = async (song: WorshipSong) => {
+    const watchPath = WATCH_PATH_BY_ID.get(song.youtubeId);
+    const shareUrl = watchPath
+      ? `https://www.worshipwordvideo.org${watchPath}`
+      : `https://www.worshipwordvideo.org/#${new URLSearchParams({
+        q: song.englishTitle || song.title,
+        ...(song.language && song.language !== 'English' ? { language: song.language } : {}),
+      }).toString()}`;
+    const shareTitle = `${song.title} — Worship Word Video`;
+    const shareText = `Watch “${song.title}” (${song.language ?? 'English'} worship lyric video) on Worship Word Video:`;
+
+    try {
+      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+        await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+        setShareFeedback('Shared!');
+      } else if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(shareUrl);
+        setShareFeedback('Link copied!');
+      } else {
+        setShareFeedback(shareUrl);
+      }
+    } catch {
+      // User dismissed native share sheet; do nothing.
+      return;
+    }
+    window.setTimeout(() => setShareFeedback(''), 2_400);
+  };
 
   return (
     <div className="music-dashboard">
@@ -750,6 +794,25 @@ export function SongLibraryDashboard({
                       <a className="video-fallback-link" href={WATCH_PATH_BY_ID.get(selectedSong.youtubeId)}>
                         Open verified watch page →
                       </a>
+                    )}
+                    <button
+                      type="button"
+                      className="video-fallback-action"
+                      onClick={() => void handleShareSong(selectedSong)}
+                    >
+                      <Share2 size={13} aria-hidden="true" /> {shareFeedback || 'Share song'}
+                    </button>
+                    {alternativeVersion && (
+                      <button
+                        type="button"
+                        className="video-fallback-action"
+                        onClick={() => {
+                          requestFullCatalogue();
+                          showSong(alternativeVersion);
+                        }}
+                      >
+                        <RefreshCw size={13} aria-hidden="true" /> Video unavailable? Try another version
+                      </button>
                     )}
                   </div>
                 </>

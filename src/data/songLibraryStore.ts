@@ -16,6 +16,9 @@ import { INTERNATIONAL_WORSHIP_SONGS, LANGUAGE_FILTERS } from './internationalWo
 import { WORSHIP_WORD_VIDEO_REPLACEMENTS } from './worshipWordVideoReplacements';
 import { enrichSongPresentation, inferLanguagePresentation, inferWorshipArrangement } from './songPresentation';
 import { isUsableWorshipVideoListing } from './videoQuality';
+import REMOVED_VIDEO_IDS_DATA from './removedVideoIds.json';
+
+const REMOVED_VIDEO_IDS = new Set<string>(REMOVED_VIDEO_IDS_DATA as string[]);
 
 export { LANGUAGE_FILTERS };
 
@@ -493,6 +496,7 @@ export function getFullSongLibrary(): WorshipSong[] {
   });
 
   return [...mappedDefaults, ...custom]
+    .filter((song) => !song.youtubeId || !REMOVED_VIDEO_IDS.has(song.youtubeId))
     .map(enrichSongPresentation)
     .filter(isUsableWorshipVideoListing);
 }

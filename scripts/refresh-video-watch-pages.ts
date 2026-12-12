@@ -7,6 +7,7 @@ import { songFamilyForSong } from '../src/data/songFamilies';
 import { videoTitleIndicatesWords } from '../src/data/videoApproval';
 import { WORSHIP_VIDEO_AUDIT } from '../src/data/worshipVideoAudit';
 import type { WorshipSong } from '../src/data/worshipSongs';
+import REMOVED_VIDEO_IDS_DATA from '../src/data/removedVideoIds.json';
 
 const SITE = 'https://www.worshipwordvideo.org';
 const OUTPUT_PATH = resolve(process.cwd(), 'src', 'data', 'videoWatchPages.json');
@@ -56,6 +57,7 @@ const VIDEO_BLOCKLIST = new Set([
   '6qvAiqSjNgc',
   'UJzPhkzjqyI',
   'LzsVkJciwfw',
+  ...(REMOVED_VIDEO_IDS_DATA as string[]),
 ]);
 
 const LANGUAGE_ALIASES: Record<string, string[]> = {
