@@ -5869,3 +5869,112 @@ body.projection-body { margin: 0; overflow: hidden; background: #000; }
   .app-header__nav .nav-tab { padding-inline: 0.55rem; }
   .app-header__nav .nav-tab__label { font-size: 0.72rem; }
 }
+
+/* Subtle combined Google + Bing search-clicks corner pill */
+.search-clicks-badge {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.45rem;
+}
+
+.search-clicks-badge__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.78rem;
+  border: 1px solid #cddce8;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 94%);
+  backdrop-filter: blur(8px);
+  color: #163476;
+  font: inherit;
+  font-size: 0.76rem;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgb(15 23 42 / 11%);
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search-clicks-badge__pill:hover {
+  border-color: var(--color-brand-teal);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgb(15 23 42 / 15%);
+}
+
+.search-clicks-badge__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgb(16 185 129 / 18%);
+  flex-shrink: 0;
+}
+
+.search-clicks-badge__count {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #0f2557;
+}
+
+.search-clicks-badge__label {
+  color: #4b5d73;
+  font-weight: 600;
+}
+
+.search-clicks-badge__popover {
+  width: 240px;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid #cddce8;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #1c2e42;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  text-align: left;
+  box-shadow: 0 12px 30px rgb(15 23 42 / 16%);
+}
+
+.search-clicks-badge__popover > strong {
+  display: block;
+  color: #163476;
+  margin-bottom: 0.45rem;
+}
+
+.search-clicks-badge__rows {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 0.75rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid #e6eef5;
+  border-bottom: 1px solid #e6eef5;
+  font-variant-numeric: tabular-nums;
+}
+
+.search-clicks-badge__popover small {
+  display: block;
+  margin-top: 0.45rem;
+  color: #5b6b7d;
+  font-size: 0.7rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 900px) {
+  .search-clicks-badge {
+    position: static;
+    align-items: center;
+    margin-top: 0.85rem;
+  }
+
+  .search-clicks-badge__pill {
+    box-shadow: 0 2px 8px rgb(15 23 42 / 8%);
+  }
+
+  .search-clicks-badge__popover {
+    width: min(280px, 100%);
+  }
+}

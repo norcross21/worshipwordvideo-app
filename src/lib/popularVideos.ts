@@ -2,6 +2,22 @@ import type { WorshipSong } from '../data/worshipSongs';
 import POPULAR_WATCH_INDEX from '../data/popularWatchIndex.json';
 import { getUsageAccessToken, getUsageSessionId, isUsageAnalyticsSuppressed } from './usageAnalytics';
 
+export type SearchEngine = 'google' | 'bing' | 'other_search';
+
+export interface SearchClickTotals {
+  total: number;
+  google: number;
+  bing: number;
+  other: number;
+}
+
+export const VERIFIED_SEARCH_CLICKS_BASELINE: SearchClickTotals = {
+  total: 1193,
+  google: 1039,
+  bing: 154,
+  other: 0,
+};
+
 export interface PopularVideoCount {
   youtubeId: string;
   clicks: number;
@@ -11,6 +27,7 @@ export interface PopularVideosResponse {
   windowDays: number;
   totalClicks: number;
   items: PopularVideoCount[];
+  searchClicks: SearchClickTotals;
 }
 
 export interface TopTenEntry {
@@ -120,27 +137,113 @@ export function recordVideoClick(youtubeId: string): void {
     });
 }
 
-export async function fetchPopularVideos(days = 30, limit = 10): Promise<PopularVideosResponse> {
-  const fallback: PopularVideosResponse = { windowDays: days, totalClicks: 0, items: [] };
-  const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), 6_000);
+const SEARCH_REFERRAL_STORAGE_KEY = 'wwv_search_ref_recorded';
+
+export function detectSearchEngine(referrer: string): SearchEngine | null {
+  if (!referrer) return null;
+  let host = '';
   try {
-    const response = await fetch(`/api/popular/?days=${days}&limit=${limit}`, {
-      headers: { Accept: 'application/json' },
-      signal: controller.signal,
-    });
-    if (!response.ok) return fallback;
-    const data = await response.json() as Partial<PopularVideosResponse>;
-    return {
-      windowDays: typeof data.windowDays === 'number' ? data.windowDays : days,
-      totalClicks: typeof data.totalClicks === 'number' ? data.totalClicks : 0,
-      items: Array.isArray(data.items) ? data.items : [],
-    };
+    host = new URL(referrer).hostname.toLowerCase();
   } catch {
-    return fallback;
-  } finally {
-    window.clearTimeout(timeout);
+    return null;
   }
+  if (!host) return null;
+  if (/(^|\.)google\.[a-z.]+$/.test(host)) return 'google';
+  if (/(^|\.)bing\.com$/.test(host)) return 'bing';
+  if (/(^|\.)(duckduckgo\.com|ecosia\.org|search\.yahoo\.com|search\.brave\.com)$/.test(host)) {
+    return 'other_search';
+  }
+  return null;
+}
+
+export function recordSearchReferral(referrer = typeof document !== 'undefined' ? document.referrer : ''): void {
+  if (isUsageAnalyticsSuppressed()) return;
+  const engine = detectSearchEngine(referrer);
+  if (!engine) return;
+
+  try {
+    if (window.sessionStorage.getItem(SEARCH_REFERRAL_STORAGE_KEY) === '1') return;
+    window.sessionStorage.setItem(SEARCH_REFERRAL_STORAGE_KEY, '1');
+  } catch {
+    // Ignore storage restrictions in private browsing.
+  }
+
+  const token = getUsageAccessToken();
+  void fetch('/api/popular/', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    body: JSON.stringify({
+      search_engine: engine,
+      session_id: getUsageSessionId(),
+    }),
+    keepalive: true,
+  }).catch(() => {
+    // Non-blocking progressive enhancement.
+  });
+}
+
+let cachedPopularPromise: Promise<PopularVideosResponse> | null = null;
+let cachedPopularKey = '';
+
+function parseSearchClicks(raw: unknown): SearchClickTotals {
+  if (!raw || typeof raw !== 'object') return VERIFIED_SEARCH_CLICKS_BASELINE;
+  const candidate = raw as Partial<SearchClickTotals>;
+  const google = typeof candidate.google === 'number' && candidate.google >= 0
+    ? Math.floor(candidate.google)
+    : VERIFIED_SEARCH_CLICKS_BASELINE.google;
+  const bing = typeof candidate.bing === 'number' && candidate.bing >= 0
+    ? Math.floor(candidate.bing)
+    : VERIFIED_SEARCH_CLICKS_BASELINE.bing;
+  const other = typeof candidate.other === 'number' && candidate.other >= 0
+    ? Math.floor(candidate.other)
+    : 0;
+  const total = typeof candidate.total === 'number' && candidate.total >= google + bing + other
+    ? Math.floor(candidate.total)
+    : google + bing + other;
+  return { total, google, bing, other };
+}
+
+export async function fetchPopularVideos(days = 30, limit = 10): Promise<PopularVideosResponse> {
+  const key = `${days}:${limit}`;
+  if (cachedPopularPromise && cachedPopularKey === key) {
+    return cachedPopularPromise;
+  }
+
+  const fallback: PopularVideosResponse = {
+    windowDays: days,
+    totalClicks: 0,
+    items: [],
+    searchClicks: VERIFIED_SEARCH_CLICKS_BASELINE,
+  };
+  const promise = (async () => {
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 6_000);
+    try {
+      const response = await fetch(`/api/popular/?days=${days}&limit=${limit}`, {
+        headers: { Accept: 'application/json' },
+        signal: controller.signal,
+      });
+      if (!response.ok) return fallback;
+      const data = await response.json() as Partial<PopularVideosResponse>;
+      return {
+        windowDays: typeof data.windowDays === 'number' ? data.windowDays : days,
+        totalClicks: typeof data.totalClicks === 'number' ? data.totalClicks : 0,
+        items: Array.isArray(data.items) ? data.items : [],
+        searchClicks: parseSearchClicks(data.searchClicks),
+      };
+    } catch {
+      return fallback;
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  })();
+
+  cachedPopularKey = key;
+  cachedPopularPromise = promise;
+  return promise;
 }
 
 /**

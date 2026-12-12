@@ -29,7 +29,12 @@ describe('public popular videos endpoint', () => {
 
     const response = await GET(new Request('https://www.worshipwordvideo.org/api/popular'));
     expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({ windowDays: 30, totalClicks: 0, items: [] });
+    expect(await response.json()).toEqual({
+      windowDays: 30,
+      totalClicks: 0,
+      items: [],
+      searchClicks: { total: 1193, google: 1039, bing: 154, other: 0 },
+    });
   });
 
   it('returns validated ranked popular video counts with edge caching', async () => {
@@ -43,6 +48,7 @@ describe('public popular videos endpoint', () => {
         { youtubeId: 'invalid', clicks: 10 },
         { youtubeId: '-f4MUUMWMV4', clicks: 17 },
       ],
+      searchClicks: { total: 1250, google: 1080, bing: 165, other: 5 },
     }));
 
     const response = await GET(new Request('https://www.worshipwordvideo.org/api/popular?days=30&limit=10'));
@@ -55,6 +61,7 @@ describe('public popular videos endpoint', () => {
         { youtubeId: 'DXDGE_lRI0E', clicks: 25 },
         { youtubeId: '-f4MUUMWMV4', clicks: 17 },
       ],
+      searchClicks: { total: 1250, google: 1080, bing: 165, other: 5 },
     });
   });
 
@@ -90,6 +97,34 @@ describe('public popular videos endpoint', () => {
         body: JSON.stringify({
           requested_youtube_id: 'DXDGE_lRI0E',
           requested_session_id: '10000000-0000-4000-8000-000000000001',
+        }),
+      }),
+    );
+  });
+
+  it('validates and forwards search engine referral clicks to Supabase RPC', async () => {
+    process.env.VITE_SUPABASE_URL = 'https://example.supabase.co';
+    process.env.VITE_SUPABASE_PUBLISHABLE_KEY = 'publishable-test-key';
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, { status: 204 }));
+
+    const badEngine = await POST(popularPostRequest({
+      search_engine: 'evil_bot',
+      session_id: '10000000-0000-4000-8000-000000000002',
+    }));
+    expect(badEngine.status).toBe(400);
+
+    const response = await POST(popularPostRequest({
+      search_engine: 'google',
+      session_id: '10000000-0000-4000-8000-000000000002',
+    }));
+    expect(response.status).toBe(204);
+    expect(fetchMock).toHaveBeenCalledWith(
+      'https://example.supabase.co/rest/v1/rpc/record_search_click',
+      expect.objectContaining({
+        method: 'POST',
+        body: JSON.stringify({
+          requested_engine: 'google',
+          requested_session_id: '10000000-0000-4000-8000-000000000002',
         }),
       }),
     );

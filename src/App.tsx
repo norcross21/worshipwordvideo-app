@@ -21,7 +21,9 @@ import { ProjectionScreen } from './components/ProjectionScreen';
 import { ServiceWorkspaceBar } from './components/ServiceWorkspaceBar';
 import { ProjectionControllerDock } from './components/ProjectionControllerDock';
 import { SeoDiscoverySection } from './components/SeoDiscoverySection';
+import { SearchClicksBadge } from './components/SearchClicksBadge';
 import { configureUsageAnalytics, recordUsageEvent } from './lib/usageAnalytics';
+import { recordSearchReferral } from './lib/popularVideos';
 import { openProjectionWindow, publishProjectionState } from './data/projection';
 import { PUBLIC_CONTACT_EMAIL, contactMailto } from './data/contact';
 
@@ -73,6 +75,7 @@ function MainApp() {
   useEffect(() => {
     configureUsageAnalytics({ accessToken: null, suppressed: false });
     recordUsageEvent('visit', 'page');
+    recordSearchReferral();
   }, []);
 
   useEffect(() => {
@@ -318,6 +321,7 @@ function MainApp() {
             <button type="button" onClick={() => setShowLegalModal(true)}>Terms, Privacy &amp; Copyright</button>
             <a href={contactMailto('content report')}>Report a content concern</a>
           </div>
+          <SearchClicksBadge />
         </div>
       </footer>
     </div>

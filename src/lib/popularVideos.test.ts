@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildTopTenEntries, FEATURED_TOP_10_IDS } from './popularVideos';
+import { buildTopTenEntries, detectSearchEngine, FEATURED_TOP_10_IDS } from './popularVideos';
 import type { WorshipSong } from '../data/worshipSongs';
 
 const sampleSong = (youtubeId: string, title: string): WorshipSong => ({
@@ -38,5 +38,14 @@ describe('public Top 10 popular videos ranking', () => {
     expect(entries[0].song.youtubeId).toBe(FEATURED_TOP_10_IDS[0]);
     expect(entries[0].watchPath).toMatch(/^\/videos\//);
     expect(entries.every((entry) => entry.clicks === 0)).toBe(true);
+  });
+
+  it('identifies Google, Bing, and other search engine referrers accurately', () => {
+    expect(detectSearchEngine('https://www.google.co.uk/')).toBe('google');
+    expect(detectSearchEngine('https://www.google.com/search?q=worship')).toBe('google');
+    expect(detectSearchEngine('https://www.bing.com/')).toBe('bing');
+    expect(detectSearchEngine('https://duckduckgo.com/')).toBe('other_search');
+    expect(detectSearchEngine('https://www.worshipwordvideo.org/languages/twi/')).toBeNull();
+    expect(detectSearchEngine('')).toBeNull();
   });
 });
