@@ -1644,17 +1644,42 @@ const GUIDE_FAQS: Record<string, FaqEntry[]> = {
 
 const WALKTHROUGH_VIDEO_SECTION = `<section class="seo-section"><h2>2-minute walkthrough: Worship Word Video in action</h2><p>Watch how Pastor Stephen Norcross uses Worship Word Video to search 73,000+ lyric videos, build a Sunday queue, and project cleanly onto a second church screen with no musicians or paid software required.</p><div class="seo-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/UXrDVjIyy8k" title="Free Way to Project Worship Lyric Videos on a Second Screen in Church (No ProPresenter)" width="1280" height="720" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p style="margin-top:12px"><a class="seo-text-link" href="https://youtu.be/UXrDVjIyy8k" target="_blank" rel="noopener noreferrer">Watch on YouTube (@worshipwordvideo) →</a></p></section>`;
 
-function walkthroughVideoSchema(pagePath: string): Record<string, unknown> {
+const HYMNALS_VIDEO_SECTION = `<section class="seo-section"><h2>1-minute guide: 11 hymn books for churches without musicians</h2><p>See how churches without an organist, pianist, or worship band can browse 11 numbered hymn books and ready-made funeral, wedding, and communion collections completely free.</p><div class="seo-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/6JU8Xw1WAGI" title="Free Worship Lyric Videos for Churches Without Musicians (11 Numbered Hymn Books)" width="1280" height="720" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p style="margin-top:12px"><a class="seo-text-link" href="https://youtu.be/6JU8Xw1WAGI" target="_blank" rel="noopener noreferrer">Watch on YouTube (@worshipwordvideo) →</a></p></section>`;
+
+const MULTILINGUAL_VIDEO_SECTION = `<section class="seo-section"><h2>1-minute guide: worship songs with English subtitles in 105+ languages</h2><p>Watch how multicultural and international churches use Worship Word Video to sing together across 105+ languages with English subtitles right on screen.</p><div class="seo-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/M2FVnxAGwoc" title="Free Worship Songs with Lyrics &amp; English Subtitles in 105+ Languages (Multilingual Churches)" width="1280" height="720" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p style="margin-top:12px"><a class="seo-text-link" href="https://youtu.be/M2FVnxAGwoc" target="_blank" rel="noopener noreferrer">Watch on YouTube (@worshipwordvideo) →</a></p></section>`;
+
+function walkthroughVideoSchema(pagePath: string, videoId = 'UXrDVjIyy8k'): Record<string, unknown> {
+  const catalog: Record<string, { name: string; description: string; duration: string; uploadDate: string }> = {
+    UXrDVjIyy8k: {
+      name: 'Free Way to Project Worship Lyric Videos on a Second Screen in Church (No ProPresenter)',
+      description: '2-minute walkthrough showing how churches without musicians or paid projection software can search 73,000+ worship lyric videos across 105+ languages and 11 hymn books and project them cleanly onto a second screen.',
+      duration: 'PT1M59S',
+      uploadDate: '2026-12-12T18:58:00Z',
+    },
+    '6JU8Xw1WAGI': {
+      name: 'Free Worship Lyric Videos for Churches Without Musicians (11 Numbered Hymn Books)',
+      description: '1-minute guide to browsing 11 numbered church hymn books — including Ancient & Modern, Songs of Fellowship, and Mission Praise — plus funeral, wedding, and communion collections for churches without musicians.',
+      duration: 'PT1M17S',
+      uploadDate: '2026-12-12T20:31:00Z',
+    },
+    M2FVnxAGwoc: {
+      name: 'Free Worship Songs with Lyrics & English Subtitles in 105+ Languages (Multilingual Churches)',
+      description: '1-minute walkthrough showing how international and bilingual churches can find worship lyric videos with English subtitles across 105+ languages completely free.',
+      duration: 'PT1M19S',
+      uploadDate: '2026-12-12T20:34:00Z',
+    },
+  };
+  const meta = catalog[videoId] ?? catalog.UXrDVjIyy8k;
   return {
     '@type': 'VideoObject',
-    '@id': `${SITE}${pagePath}#walkthrough-video`,
-    name: 'Free Way to Project Worship Lyric Videos on a Second Screen in Church (No ProPresenter)',
-    description: '2-minute walkthrough showing how churches without musicians or paid projection software can search 73,000+ worship lyric videos across 105+ languages and 11 hymn books and project them cleanly onto a second screen.',
-    thumbnailUrl: 'https://i.ytimg.com/vi/UXrDVjIyy8k/hqdefault.jpg',
-    uploadDate: '2026-12-12T18:58:00Z',
-    duration: 'PT1M59S',
-    embedUrl: 'https://www.youtube-nocookie.com/embed/UXrDVjIyy8k',
-    contentUrl: 'https://www.youtube.com/watch?v=UXrDVjIyy8k',
+    '@id': `${SITE}${pagePath}#walkthrough-video-${videoId}`,
+    name: meta.name,
+    description: meta.description,
+    thumbnailUrl: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+    uploadDate: meta.uploadDate,
+    duration: meta.duration,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${videoId}`,
+    contentUrl: `https://www.youtube.com/watch?v=${videoId}`,
     publisher: { '@id': `${SITE}/#organization` },
   };
 }
@@ -1732,9 +1757,10 @@ const GUIDE_PAGE_DEFINITIONS: SeoPage[] = [
     title: 'Planning Multilingual Worship with Lyrics and Subtitles',
     description: 'Practical guidance for finding, checking and presenting worship songs in Farsi, Urdu, Portuguese, African and other languages.',
     openGraphType: 'article',
-    body: `<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/guides/">Guides</a><span>›</span><span>Multilingual worship</span></nav><article class="seo-hero"><p class="seo-eyebrow">Inclusive worship guide</p><h1>Planning multilingual worship with lyrics and subtitles</h1><p class="seo-lead">Multilingual worship is strongest when people can understand what they hear, read and sing—not simply when another language appears on screen.</p><a class="seo-button" href="/languages/">Explore language collections</a></article><section class="seo-section"><h2>Choose the right presentation format</h2><p>An English vocal with translated subtitles helps readers follow meaning while hearing a familiar recording. A native-language vocal with English subtitles helps an English-speaking congregation understand a local-language performance. Native vocals with native words support confident singing for fluent speakers. Bilingual videos can help a mixed congregation participate together.</p><p>Worship Word Video labels these formats separately where uploader metadata supports the distinction, so leaders can filter before previewing.</p></section><section class="seo-section"><h2>Review with people, not just software</h2><ol><li>Ask a fluent speaker to verify the visible words and natural phrasing.</li><li>Ask a trusted church leader to review theology and cultural context.</li><li>Check whether the song is a translation, adaptation or different composition with a similar title.</li><li>Rehearse transitions and explain unfamiliar language briefly and respectfully.</li></ol></section><section class="seo-section"><h2>Make participation easy</h2><p>Introduce one clear congregational response, chorus or repeated line rather than overwhelming people. Use readable subtitles, explain which language will be sung and make the English meaning available where helpful. Preview the exact video because public metadata can be incomplete or mistaken.</p></section>`,
+    body: `<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/guides/">Guides</a><span>›</span><span>Multilingual worship</span></nav><article class="seo-hero"><p class="seo-eyebrow">Inclusive worship guide</p><h1>Planning multilingual worship with lyrics and subtitles</h1><p class="seo-lead">Multilingual worship is strongest when people can understand what they hear, read and sing—not simply when another language appears on screen.</p><a class="seo-button" href="/languages/">Explore language collections</a></article>${MULTILINGUAL_VIDEO_SECTION}<section class="seo-section"><h2>Choose the right presentation format</h2><p>An English vocal with translated subtitles helps readers follow meaning while hearing a familiar recording. A native-language vocal with English subtitles helps an English-speaking congregation understand a local-language performance. Native vocals with native words support confident singing for fluent speakers. Bilingual videos can help a mixed congregation participate together.</p><p>Worship Word Video labels these formats separately where uploader metadata supports the distinction, so leaders can filter before previewing.</p></section><section class="seo-section"><h2>Review with people, not just software</h2><ol><li>Ask a fluent speaker to verify the visible words and natural phrasing.</li><li>Ask a trusted church leader to review theology and cultural context.</li><li>Check whether the song is a translation, adaptation or different composition with a similar title.</li><li>Rehearse transitions and explain unfamiliar language briefly and respectfully.</li></ol></section><section class="seo-section"><h2>Make participation easy</h2><p>Introduce one clear congregational response, chorus or repeated line rather than overwhelming people. Use readable subtitles, explain which language will be sung and make the English meaning available where helpful. Preview the exact video because public metadata can be incomplete or mistaken.</p></section>`,
     schema: [
       { '@type': 'Article', '@id': `${SITE}/guides/multilingual-worship/#article`, headline: 'Planning multilingual worship with lyrics and subtitles', mainEntityOfPage: `${SITE}/guides/multilingual-worship/`, datePublished: '2026-08-09', dateModified: LAST_MODIFIED, image: `${SITE}/og-cover.png`, author: { '@id': `${SITE}/#organization` }, publisher: { '@id': `${SITE}/#organization` } },
+      walkthroughVideoSchema('/guides/multilingual-worship/', 'M2FVnxAGwoc'),
       breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides/' }, { name: 'Multilingual worship', path: '/guides/multilingual-worship/' }]),
     ],
   },
@@ -2473,7 +2499,7 @@ async function generate(): Promise<void> {
     path: '/translations/',
     title: 'Multilingual Worship Songs with English Subtitles | Free',
     description: `Browse ${translationPages.length} major languages of Christian worship songs with English subtitles and bilingual lyrics — including Spanish, Twi, Yoruba, Arabic, Farsi and Tamil.`,
-    body: `<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><span>English subtitles</span></nav><article class="seo-hero"><p class="seo-eyebrow">Sing together across languages</p><h1>Multilingual worship songs with English subtitles and translations</h1><p class="seo-lead">Find native-language Christian worship videos carrying English subtitles or bilingual lyrics across ${translationPages.length} major collections so mixed-language churches can understand every verse together.</p><div class="seo-actions"><a class="seo-button" href="/formats/native-worship-english-subtitles/">Browse all English-subtitled videos</a><a class="seo-button seo-button--quiet" href="/guides/multilingual-worship/">Multilingual worship guide</a></div></article><section class="seo-section"><div class="seo-card-grid">${translationEntries.map(([language, songs]) => `<a class="seo-card" href="/translations/${slugify(language)}/"><strong>${escapeHtml(language)} + English</strong><span>${songs.length.toLocaleString('en-GB')} subtitled or bilingual videos</span></a>`).join('')}</div></section>`,
+    body: `<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><span>English subtitles</span></nav><article class="seo-hero"><p class="seo-eyebrow">Sing together across languages</p><h1>Multilingual worship songs with English subtitles and translations</h1><p class="seo-lead">Find native-language Christian worship videos carrying English subtitles or bilingual lyrics across ${translationPages.length} major collections so mixed-language churches can understand every verse together.</p><div class="seo-actions"><a class="seo-button" href="/formats/native-worship-english-subtitles/">Browse all English-subtitled videos</a><a class="seo-button seo-button--quiet" href="/guides/multilingual-worship/">Multilingual worship guide</a></div></article><section class="seo-section"><div class="seo-card-grid">${translationEntries.map(([language, songs]) => `<a class="seo-card" href="/translations/${slugify(language)}/"><strong>${escapeHtml(language)} + English</strong><span>${songs.length.toLocaleString('en-GB')} subtitled or bilingual videos</span></a>`).join('')}</div></section>${MULTILINGUAL_VIDEO_SECTION}`,
     schema: [
       {
         '@type': 'CollectionPage',
@@ -2490,6 +2516,7 @@ async function generate(): Promise<void> {
           })),
         },
       },
+      walkthroughVideoSchema('/translations/', 'M2FVnxAGwoc'),
       breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'English subtitles', path: '/translations/' }]),
     ],
   };
@@ -2497,7 +2524,7 @@ async function generate(): Promise<void> {
     path: '/hymnals/',
     title: 'Indexed Church Hymn Books with Lyric Videos | Free Finder',
     description: `Browse ${activeHymnals.length} indexed hymn books — including Ancient & Modern 2013, Songs of Fellowship, Redemption Songs, English Hymnal and Church Hymnary 4 — with lyric videos.`,
-    body: `<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><span>Hymn books</span></nav><article class="seo-hero"><p class="seo-eyebrow">Hymn book cross-reference</p><h1>Indexed church hymn books with lyric videos</h1><p class="seo-lead">Look up hymns by book and number across ${activeHymnals.length} classic and modern hymnals, then open a playable YouTube lyric video for churches without an organist or choir.</p><div class="seo-actions"><a class="seo-button" href="/#main-content">Search by hymn number</a><a class="seo-button seo-button--quiet" href="/guides/worship-videos-for-churches-without-musicians/">Churches without musicians guide</a></div></article><section class="seo-section"><div class="seo-card-grid">${activeHymnals.map((hymnal) => `<a class="seo-card" href="/hymnals/${slugify(hymnal.name)}/"><strong>${escapeHtml(hymnal.name)} (${escapeHtml(hymnal.shortName)})</strong><span>${(hymnalGroups.get(hymnal.code)?.length ?? 0).toLocaleString('en-GB')} playable hymns · ${escapeHtml(hymnal.tradition)}</span></a>`).join('')}</div></section><section class="seo-section seo-help"><h2>Check tune, verses and licensing</h2><p>Hymn-book numbers help you find matching titles quickly, but different editions and YouTube uploads can vary in tune or verse selection. Always watch the exact upload before your service and confirm your church's music and projection licences.</p></section>`,
+    body: `<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><span>Hymn books</span></nav><article class="seo-hero"><p class="seo-eyebrow">Hymn book cross-reference</p><h1>Indexed church hymn books with lyric videos</h1><p class="seo-lead">Look up hymns by book and number across ${activeHymnals.length} classic and modern hymnals, then open a playable YouTube lyric video for churches without an organist or choir.</p><div class="seo-actions"><a class="seo-button" href="/#main-content">Search by hymn number</a><a class="seo-button seo-button--quiet" href="/guides/worship-videos-for-churches-without-musicians/">Churches without musicians guide</a></div></article><section class="seo-section"><div class="seo-card-grid">${activeHymnals.map((hymnal) => `<a class="seo-card" href="/hymnals/${slugify(hymnal.name)}/"><strong>${escapeHtml(hymnal.name)} (${escapeHtml(hymnal.shortName)})</strong><span>${(hymnalGroups.get(hymnal.code)?.length ?? 0).toLocaleString('en-GB')} playable hymns · ${escapeHtml(hymnal.tradition)}</span></a>`).join('')}</div></section>${HYMNALS_VIDEO_SECTION}<section class="seo-section seo-help"><h2>Check tune, verses and licensing</h2><p>Hymn-book numbers help you find matching titles quickly, but different editions and YouTube uploads can vary in tune or verse selection. Always watch the exact upload before your service and confirm your church's music and projection licences.</p></section>`,
     schema: [
       {
         '@type': 'CollectionPage',
@@ -2514,6 +2541,7 @@ async function generate(): Promise<void> {
           })),
         },
       },
+      walkthroughVideoSchema('/hymnals/', '6JU8Xw1WAGI'),
       breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Hymn books', path: '/hymnals/' }]),
     ],
   };
