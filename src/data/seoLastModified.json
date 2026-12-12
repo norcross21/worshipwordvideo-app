@@ -1,6 +1,6 @@
 {
   "/": {
-    "hash": "415d723d807fa1cac907f815251084709c13a655",
+    "hash": "849b5f1a271dd14cce729c1571d7e3e53ad42211",
     "lastModified": "2026-12-12"
   },
   "/about/": {
@@ -88,12 +88,24 @@
     "lastModified": "2026-12-12"
   },
   "/guides/": {
-    "hash": "50d5cd16c29bccd2b9f268a56e0e3bd201ee7ee3",
-    "lastModified": "2026-08-19"
+    "hash": "d409932c35c440297605937f8ad5bef605905e4f",
+    "lastModified": "2026-12-12"
+  },
+  "/guides/christmas-carols-and-worship-lyric-videos/": {
+    "hash": "7d95979d3dfe279d4ea46a391b7654648d988146",
+    "lastModified": "2026-12-12"
   },
   "/guides/church-youtube-lyric-videos/": {
     "hash": "6f4719c6e89da9a7905f6025859111aeaf2541d7",
     "lastModified": "2026-08-19"
+  },
+  "/guides/easter-hymns-and-worship-lyric-videos/": {
+    "hash": "acdef7fa4bdcaab8a34e2683d7b1313786682213",
+    "lastModified": "2026-12-12"
+  },
+  "/guides/free-church-worship-playlist-maker/": {
+    "hash": "f8d1f94475ccbc38b35f24bdd95d249b42b22a44",
+    "lastModified": "2026-12-12"
   },
   "/guides/multilingual-worship/": {
     "hash": "33ae990f37f5d91fa0f4117e4fbe1ab4f5683e18",
@@ -512,7 +524,7 @@
     "lastModified": "2026-12-12"
   },
   "/languages/tagalog-filipino/": {
-    "hash": "b71670a03ed3a8e31978f87385eb5a3b8d39242d",
+    "hash": "030ef1f561f68ac10d953cd01ddc07e81fc8024d",
     "lastModified": "2026-12-12"
   },
   "/languages/tajik/": {
@@ -1018,6 +1030,10 @@
   "/songs/you-say/": {
     "hash": "4cb2b475a7459c1d1aeba29a994361402c2d97eb",
     "lastModified": "2026-08-20"
+  },
+  "/top-songs/": {
+    "hash": "2ce02a8c2fda0324b71b56a826484b1fd1b8ba35",
+    "lastModified": "2026-12-12"
   },
   "/videos/": {
     "hash": "006e3941358a41f49c93233a3de57b5af4da9c51",

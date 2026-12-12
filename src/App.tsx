@@ -301,6 +301,7 @@ function MainApp() {
           <p className="app-footer__sub">The catalogue is available without charge. Videos are provided by YouTube and remain subject to YouTube's own terms.</p>
           <p className="app-footer__kairos">Optional charity support: <a href="https://operations.kairoshousing.org.uk/donate" target="_blank" rel="noreferrer">Kairos Housing — Rebuilding lives with dignity</a></p>
           <div className="app-footer__legal-links">
+            <a href="/top-songs/">Top 10 chart</a>
             <a href="/videos/">Featured videos</a>
             <a href="/hymnals/">Hymn books</a>
             <a href="/languages/">Languages</a>

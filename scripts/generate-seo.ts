@@ -367,7 +367,7 @@ ${page.videoEmbedUrl ? `  <meta property="og:video" content="${page.videoEmbedUr
   </header>
   <main>${page.body}<p class="seo-print-source">Source: ${url} — Free church worship lyric video directory (Worship Word Video)</p></main>
   <footer class="seo-footer">
-    <nav aria-label="Useful links"><a href="/videos/">Featured videos</a><a href="/hymnals/">Hymn books</a><a href="/guides/worship-word-lyrics/">Worship word lyrics</a><a href="/songs/">Songs across languages</a><a href="/languages/">Languages</a><a href="/seasons/">Church seasons</a><a href="/formats/">Lyrics & subtitle formats</a><a href="/arrangements/">Worship styles</a><a href="/guides/">Church guides</a><a href="/embed-widget/">Embed on church site</a><a href="/about/">About & catalogue method</a><a href="/#main-content">Song finder</a></nav>
+    <nav aria-label="Useful links"><a href="/top-songs/">Top 10 chart</a><a href="/videos/">Featured videos</a><a href="/hymnals/">Hymn books</a><a href="/guides/worship-word-lyrics/">Worship word lyrics</a><a href="/songs/">Songs across languages</a><a href="/languages/">Languages</a><a href="/seasons/">Church seasons</a><a href="/formats/">Lyrics & subtitle formats</a><a href="/arrangements/">Worship styles</a><a href="/guides/">Church guides</a><a href="/embed-widget/">Embed on church site</a><a href="/about/">About & catalogue method</a><a href="/#main-content">Song finder</a></nav>
     <p>Worship Word Video is a free directory and playlist-planning tool. Videos remain hosted by YouTube and subject to the uploader's and YouTube's terms. Always preview a video and confirm church licensing before public use.</p>
     <p><a href="mailto:${PUBLIC_CONTACT_EMAIL}?subject=Worship%20Word%20Video%20enquiry">Contact: ${PUBLIC_CONTACT_EMAIL}</a> · <a href="mailto:${PUBLIC_CONTACT_EMAIL}?subject=Worship%20Word%20Video%20content%20report">Report a content concern</a></p>
   </footer>
@@ -551,7 +551,13 @@ const LANGUAGE_SEO: Record<string, LanguageSeoEntry> = {
     nativeTerms: 'lagu rohani Kristen, pujian dan penyembahan',
     title: 'Indonesian Worship Songs with Lyrics | Lagu Rohani Kristen',
   },
-  'Tagalog / Filipino': { region: 'the Philippines', terms: ['praise'], listIntent: true, nativeTerms: 'papuri at pagsamba' },
+  'Tagalog / Filipino': {
+    region: 'the Philippines',
+    terms: ['praise'],
+    listIntent: true,
+    nativeTerms: 'papuri at pagsamba',
+    intentSection: '<section class="seo-section"><h2>Tagalog and Filipino praise, worship and Scripture songs</h2><p>Use this collection to browse {count} playable Tagalog and Filipino praise and worship lyric videos (<em>papuri at pagsamba</em>) for churches in the Philippines and Filipino congregations worldwide. Filter by presentation format to compare Tagalog words on screen with bilingual or English-subtitled uploads.</p><p><strong>Related Filipino Scripture-song resource:</strong> For Bible lessons, youth nights or special numbers rather than congregational choruses, <a href="https://cbiblesongs.com/ph/watch" rel="noopener noreferrer">Cinematic Bible Songs (Filipino)</a> publishes Bible-story Scripture songs with Filipino lyrics on screen on its own website.</p></section>',
+  },
   Sinhala: { region: 'Sri Lanka', terms: ['christian'], listIntent: true, nativeTerms: 'geethika' },
   Kannada: { region: 'India', terms: ['christian'] },
   Telugu: { region: 'India', terms: ['christian'] },
@@ -1587,6 +1593,48 @@ const GUIDE_FAQS: Record<string, FaqEntry[]> = {
       answer: 'The format labels used in the Worship Word Video catalogue describe what is sung alongside what appears on screen. Native-language words means the on-screen text is in the same language as the singing, which suits a congregation reading and singing together. Translated subtitles means the sung language and the written text differ, so people follow the meaning rather than sing from it. Separate labels cover a native vocal with English subtitles and bilingual versions.',
     },
   ],
+  '/guides/christmas-carols-and-worship-lyric-videos/': [
+    {
+      question: 'Can we run a church Christmas carol service using YouTube lyric videos without an organist?',
+      answer: 'Yes. Many smaller churches, care-home services, schools and midweek carol gatherings sing traditional Christmas carols and modern nativity worship songs using YouTube videos that show the words on screen. Preview each upload from start to finish to confirm verse order, key, tempo and readable lettering, and confirm your church’s own music and projection licences.',
+    },
+    {
+      question: 'Which Christmas carols with lyrics are easiest for a mixed congregation to sing along with?',
+      answer: 'Steady choir, organ or clear acoustic lyric versions of well-known carols — such as O Come All Ye Faithful, Hark! The Herald Angels Sing, Silent Night, Joy to the World and O Little Town of Bethlehem — work well when verses match familiar hymn books. Check the verse order before printing orders of service or projecting words.',
+    },
+    {
+      question: 'How do we avoid YouTube sidebars or notifications showing on the church screen at Christmas?',
+      answer: 'Build your carol order in Worship Word Video’s free service planner, set tidy start and stop times to skip spoken intros or end screens, connect your projector in Extend mode, and open the clean second-screen presentation window so the congregation sees only the carol video.',
+    },
+  ],
+  '/guides/easter-hymns-and-worship-lyric-videos/': [
+    {
+      question: 'Where can churches without musicians find Easter hymns and Good Friday lyric videos?',
+      answer: 'Worship Word Video indexes playable Easter, Lent and Holy Week YouTube lyric videos across traditional hymns and contemporary worship songs — including In Christ Alone, Living Hope, When I Survey the Wondrous Cross, Christ the Lord Is Risen Today and Thine Be the Glory — with no account required.',
+    },
+    {
+      question: 'Should we choose different arrangements for Good Friday and Easter Sunday?',
+      answer: 'Usually yes. Reflective piano, acoustic or choral hymn settings tend to suit Palm Sunday, Maundy Thursday and Good Friday, while brighter congregational organ, choir or contemporary lyric videos fit Easter Sunday celebrations. Preview the audio level and pace on your church speakers in advance.',
+    },
+    {
+      question: 'Can we include Easter worship songs in other languages for an international congregation?',
+      answer: 'Yes. Use the Songs across languages hub to compare familiar Easter songs such as Living Hope, In Christ Alone and Amazing Grace in multiple languages, or filter by English subtitles and bilingual formats so everyone in the room can understand the words.',
+    },
+  ],
+  '/guides/free-church-worship-playlist-maker/': [
+    {
+      question: 'Do we need a paid subscription like ProPresenter or EasyWorship just to play worship lyric videos?',
+      answer: 'Not if your church mainly needs to search YouTube worship lyric videos, arrange a Sunday running order, trim start and stop times and project cleanly onto a second screen. Worship Word Video provides those tools free in any modern browser with no subscription or account.',
+    },
+    {
+      question: 'Where are our saved church service playlists stored?',
+      answer: 'Service playlists are saved directly in browser storage on the laptop or device you plan on, so no account or login is required. Keep a written note of your chosen song links as a backup in case you switch laptops or clear browser data.',
+    },
+    {
+      question: 'Does a free worship playlist tool replace a CCLI or PRS church licence?',
+      answer: 'No. Worship Word Video is a free search and playlist-planning directory pointing to public YouTube uploads. Confirming music, performance, projection, recording and streaming permissions (such as CCLI, PRS or PPL) always remains each church’s own responsibility.',
+    },
+  ],
 };
 
 const GUIDE_PAGE_DEFINITIONS: SeoPage[] = [
@@ -1687,6 +1735,48 @@ const GUIDE_PAGE_DEFINITIONS: SeoPage[] = [
     schema: [
       { '@type': 'Article', '@id': `${SITE}/guides/review-multilingual-worship-videos/#article`, headline: 'Help review multilingual worship videos', description: 'A practical review process for fluent speakers and church leaders checking multilingual worship videos.', mainEntityOfPage: `${SITE}/guides/review-multilingual-worship-videos/`, datePublished: '2026-08-19', dateModified: LAST_MODIFIED, image: `${SITE}/og-cover.png`, author: { '@id': `${SITE}/#organization` }, publisher: { '@id': `${SITE}/#organization` } },
       breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides/' }, { name: 'Language review', path: '/guides/review-multilingual-worship-videos/' }]),
+    ],
+  },
+  {
+    path: '/guides/christmas-carols-and-worship-lyric-videos/',
+    title: 'Christmas Carols & Worship Lyric Videos for Church Services',
+    description: 'Free Christmas carols and worship lyric videos with words on screen for church carol services, nativities and small congregations without musicians.',
+    openGraphType: 'article',
+    body: `<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/guides/">Guides</a><span>›</span><span>Christmas carols</span></nav>
+    <article class="seo-hero"><p class="seo-eyebrow">Seasonal church worship guide</p><h1>Christmas carols and worship lyric videos for church</h1><p class="seo-lead">Planning a carol service, nativity, Christingle or Christmas morning gathering without an organist or worship band? Use clear YouTube carol lyric videos with a clean second-screen playlist so everyone can sing together.</p><div class="seo-actions"><a class="seo-button" href="/seasons/christmas/">Browse Christmas lyric videos</a><a class="seo-button seo-button--quiet" href="/seasons/advent/">Browse Advent worship</a></div></article>
+    <section class="seo-section"><h2>Practical tips for Christmas carol services</h2><ol><li><strong>Match the hymn book verses:</strong> traditional carols often omit or reorder verses online. Watch the entire upload and check it matches your service sheet or <a href="/hymnals/">indexed hymn book</a>.</li><li><strong>Mix traditional carols and modern nativity songs:</strong> pair familiar congregational carols with one clear modern Christmas worship song so visitors and regulars can both join in.</li><li><strong>Trim spoken intros and end screens:</strong> set start and stop points in your free service plan so the carol begins promptly after each Bible reading.</li><li><strong>Welcome international visitors:</strong> include a multilingual or subtitled carol from the <a href="/languages/">language collections</a> if your community celebrates in more than one language.</li></ol></section>
+    <section class="seo-section"><h2>Prepare the projection screen before guests arrive</h2><p>Christmas services often bring extra visitors and volunteers. Connect the church projector in Extend mode, test every video on the venue Wi-Fi, keep the operator controls on the laptop via <a href="/guides/second-screen-church-projection/">second-screen projection</a>, and hold one backup upload per carol in case an uploader changes permissions.</p></section>`,
+    schema: [
+      { '@type': 'Article', '@id': `${SITE}/guides/christmas-carols-and-worship-lyric-videos/#article`, headline: 'Christmas carols and worship lyric videos for church', description: 'Practical guide for running church Christmas carol services with YouTube lyric videos without musicians.', mainEntityOfPage: `${SITE}/guides/christmas-carols-and-worship-lyric-videos/`, datePublished: '2026-12-12', dateModified: LAST_MODIFIED, image: `${SITE}/og-cover.png`, author: { '@id': `${SITE}/#organization` }, publisher: { '@id': `${SITE}/#organization` } },
+      breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides/' }, { name: 'Christmas carols', path: '/guides/christmas-carols-and-worship-lyric-videos/' }]),
+    ],
+  },
+  {
+    path: '/guides/easter-hymns-and-worship-lyric-videos/',
+    title: 'Easter Hymns & Worship Lyric Videos for Church Services',
+    description: 'Find free Easter hymns and worship lyric videos with words on screen for Palm Sunday, Good Friday and Easter Day services without an organist or band.',
+    openGraphType: 'article',
+    body: `<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/guides/">Guides</a><span>›</span><span>Easter hymns & worship</span></nav>
+    <article class="seo-hero"><p class="seo-eyebrow">Holy Week & Easter guide</p><h1>Easter hymns and worship lyric videos for church</h1><p class="seo-lead">From reflective Good Friday hymns to joyful Easter Sunday praise, a well-chosen lyric video supplies steady accompaniment and readable words for churches without live musicians.</p><div class="seo-actions"><a class="seo-button" href="/seasons/easter/">Browse Easter lyric videos</a><a class="seo-button seo-button--quiet" href="/seasons/lent-and-holy-week/">Browse Lent & Holy Week</a></div></article>
+    <section class="seo-section"><h2>Choosing songs across Holy Week and Easter</h2><ul><li><strong>Palm Sunday &amp; Good Friday:</strong> look for unhurried choir, piano or traditional hymn settings of cross-centred hymns such as <em>When I Survey the Wondrous Cross</em> and <em>There Is a Green Hill Far Away</em>, checking <a href="/hymnals/">hymnal numbers</a> where helpful.</li><li><strong>Easter Sunday celebration:</strong> combine timeless resurrection hymns like <em>Thine Be the Glory</em> and <em>Christ the Lord Is Risen Today</em> with accessible contemporary anthems such as <a href="/songs/living-hope/">Living Hope</a> and <a href="/songs/in-christ-alone/">In Christ Alone</a>.</li><li><strong>Preview every detail:</strong> watch the full recording to check theology, key, tempo, readable contrast and any trailing announcements before saving it to your Easter service plan.</li></ul></section>
+    <section class="seo-section"><h2>Rehearse transitions and confirm permissions</h2><p>Set start and stop points so reflective pauses are not broken by abrupt YouTube endings, project cleanly using the <a href="/guides/second-screen-church-projection/">second-screen window</a>, and confirm your church’s CCLI, PRS or local licensing cover for both in-room projection and any livestream.</p></section>`,
+    schema: [
+      { '@type': 'Article', '@id': `${SITE}/guides/easter-hymns-and-worship-lyric-videos/#article`, headline: 'Easter hymns and worship lyric videos for church', description: 'Practical guide for finding and projecting Holy Week and Easter worship lyric videos in churches without musicians.', mainEntityOfPage: `${SITE}/guides/easter-hymns-and-worship-lyric-videos/`, datePublished: '2026-12-12', dateModified: LAST_MODIFIED, image: `${SITE}/og-cover.png`, author: { '@id': `${SITE}/#organization` }, publisher: { '@id': `${SITE}/#organization` } },
+      breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides/' }, { name: 'Easter hymns & worship', path: '/guides/easter-hymns-and-worship-lyric-videos/' }]),
+    ],
+  },
+  {
+    path: '/guides/free-church-worship-playlist-maker/',
+    title: 'Free Church Worship Playlist Maker & Lyric Video Projector',
+    description: 'Build reusable church worship playlists with YouTube lyric videos, start and stop timing, and clean second-screen projection — free with no account.',
+    openGraphType: 'article',
+    body: `<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/guides/">Guides</a><span>›</span><span>Free playlist maker</span></nav>
+    <article class="seo-hero"><p class="seo-eyebrow">Free church worship software</p><h1>Free church worship playlist maker and lyric video projector</h1><p class="seo-lead">Small churches, midweek fellowships and volunteer AV teams do not always need complex paid presentation suites just to run a tidy worship set. Worship Word Video runs free in any modern browser with no subscription and no account.</p><div class="seo-actions"><a class="seo-button" href="/#main-content">Build a free service playlist</a><a class="seo-button seo-button--quiet" href="/top-songs/">See Top 10 most clicked videos</a></div></article>
+    <section class="seo-section"><h2>What you can do for free in one browser tab</h2><ol><li><strong>Search 73,000+ worship lyric videos:</strong> find songs by title, artist, <a href="/languages/">105+ languages</a>, <a href="/hymnals/">11 indexed hymn books</a>, church season or subtitle format.</li><li><strong>Save named service plans locally:</strong> create Sunday morning, evening or midweek playlists saved directly on your laptop with no login required.</li><li><strong>Trim intros and endings:</strong> set custom start and stop times on each video to skip long spoken intros, applause or unrelated end screens.</li><li><strong>Project cleanly on a second screen:</strong> send only the video player to your church projector while keeping your playlist queue and Next button private on your laptop.</li></ol></section>
+    <section class="seo-section"><h2>Honest boundaries to keep in mind</h2><p>Because videos play through YouTube’s official embedded player, an internet connection is required and YouTube controls advert behaviour and upload availability. Always preview each song before Sunday, keep a backup option, and confirm your church’s own music and projection licences. Running a church website? You can also <a href="/embed-widget/">embed the free song finder widget</a> for your congregation.</p></section>`,
+    schema: [
+      { '@type': 'Article', '@id': `${SITE}/guides/free-church-worship-playlist-maker/#article`, headline: 'Free church worship playlist maker and lyric video projector', description: 'How small churches and volunteer AV teams can plan reusable YouTube worship playlists and project cleanly for free with no subscription.', mainEntityOfPage: `${SITE}/guides/free-church-worship-playlist-maker/`, datePublished: '2026-12-12', dateModified: LAST_MODIFIED, image: `${SITE}/og-cover.png`, author: { '@id': `${SITE}/#organization` }, publisher: { '@id': `${SITE}/#organization` } },
+      breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides/' }, { name: 'Free playlist maker', path: '/guides/free-church-worship-playlist-maker/' }]),
     ],
   },
 ];
@@ -2207,6 +2297,46 @@ async function generate(): Promise<void> {
     ],
   };
 
+  const featuredTopIds = [
+    '-f4MUUMWMV4', 'DXDGE_lRI0E', 'DFGDU3XZmms', '7PPJMrjXEJY', 'FC9X1YNvN9Q',
+    'n1pYR5jjF5Q', '8Jy04FBDacM', '5P4TAOvqTwU', '90Yk0RjGV7g', 'gvotZJGCbRc',
+  ];
+  const watchById = new Map(VIDEO_WATCH_PAGES.map((video) => [video.youtubeId, video]));
+  const topChartVideos = featuredTopIds
+    .map((id) => watchById.get(id))
+    .filter((video): video is VideoWatchPageRecord => Boolean(video));
+  const topSongsPage: SeoPage = {
+    path: '/top-songs/',
+    title: 'Top Worship Lyric Videos for Churches | Most Clicked Chart',
+    description: 'See the most clicked English and multilingual worship lyric videos on Worship Word Video, ranked from anonymous 30-day church usage plus verified picks.',
+    body: `<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><span>Top worship songs</span></nav>
+    <article class="seo-hero"><p class="seo-eyebrow">Community usage &amp; verified picks</p><h1>Top worship lyric videos for churches</h1><p class="seo-lead">Explore the worship lyric videos churches are clicking and previewing most on Worship Word Video, combining anonymous 30-day click rankings with verified English and multilingual watch pages.</p><div class="seo-actions"><a class="seo-button" href="/#main-content">Open live Top 10 in the finder</a><a class="seo-button seo-button--quiet" href="/videos/">Browse all ${videoPages.length} verified watch pages</a></div><div class="seo-utility-actions"><button type="button" class="seo-utility-btn" data-seo-share>Share this chart</button></div></article>
+    <section class="seo-section"><h2>Featured &amp; most-clicked worship lyric videos</h2><p id="top-songs-live-note">Showing featured verified worship lyric videos across English and top church languages. Live 30-day click counts load automatically when available.</p><div class="seo-video-grid" id="top-songs-grid">${topChartVideos.map((video, index) => `<a class="seo-video-card" data-yt-id="${video.youtubeId}" href="${video.path}"><img src="${video.thumbnailUrl}" width="480" height="360" loading="lazy" alt=""><span><strong>#${index + 1} · ${escapeHtml(video.catalogueTitle)}</strong><small>${escapeHtml(video.language)} · ${escapeHtml(video.presentation)}</small><small class="seo-live-clicks">Uploaded by ${escapeHtml(video.channel)}</small></span></a>`).join('')}</div><script>(function(){fetch('/api/popular/?days=30&limit=20').then(function(r){return r.ok?r.json():null;}).then(function(d){if(!d||!d.totalClicks||!Array.isArray(d.items)||!d.items.length)return;var note=document.getElementById('top-songs-live-note');if(note)note.textContent='Live anonymous rankings updated from '+d.totalClicks.toLocaleString()+' church video clicks across the last '+d.windowDays+' days.';var map={};d.items.forEach(function(it){map[it.youtubeId]=it.clicks;});document.querySelectorAll('#top-songs-grid [data-yt-id]').forEach(function(el){var c=map[el.getAttribute('data-yt-id')];if(c){var s=el.querySelector('.seo-live-clicks');if(s)s.textContent=c.toLocaleString()+' clicks in last '+d.windowDays+' days';}});}).catch(function(){});})();</script></section>
+    <section class="seo-section seo-help"><h2>How the Top 10 chart works</h2><p>Every time a church previews a video in the finder, an anonymous click count is recorded (at most once per video per browser session, with zero personal data, accounts or IP addresses stored). Want to explore beyond the Top 10? Browse by <a href="/languages/">language</a>, <a href="/hymnals/">hymn book</a>, <a href="/seasons/">church season</a> or <a href="/songs/">well-known songs across languages</a>.</p></section>`,
+    schema: [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${SITE}/top-songs/#page`,
+        url: `${SITE}/top-songs/`,
+        name: 'Top worship lyric videos for churches',
+        description: 'Most clicked English and multilingual worship lyric videos on Worship Word Video.',
+        isPartOf: { '@id': `${SITE}/#website` },
+        inLanguage: 'en-GB',
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: topChartVideos.length,
+          itemListElement: topChartVideos.map((video, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: video.catalogueTitle,
+            url: canonicalUrl(video.path),
+          })),
+        },
+      },
+      breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Top worship songs', path: '/top-songs/' }]),
+    ],
+  };
+
   const pages = [
     languageIndex,
     ...languagePages,
@@ -2220,6 +2350,7 @@ async function generate(): Promise<void> {
     ...songFamilyPages,
     hymnalIndex,
     ...hymnalPages,
+    topSongsPage,
     videoIndex,
     ...videoPages,
     guideIndex,
@@ -2242,6 +2373,7 @@ async function generate(): Promise<void> {
     removeDuplicateIndexFiles('formats'),
     removeDuplicateIndexFiles('songs'),
     removeDuplicateIndexFiles('hymnals'),
+    removeDuplicateIndexFiles('top-songs'),
     removeDuplicateIndexFiles('videos'),
     removeDuplicateIndexFiles('guides'),
     removeDuplicateIndexFiles('embed-widget'),
@@ -2294,7 +2426,7 @@ async function generate(): Promise<void> {
   await writeFile(resolve(PUBLIC_DIR, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /*?projection=1\nDisallow: /*?q=\nDisallow: /*&q=\nDisallow: /*?language=\nDisallow: /*&language=\nDisallow: /*?season=\nDisallow: /*&season=\nDisallow: /*?arrangement=\nDisallow: /*&arrangement=\nDisallow: /*?presentation=\nDisallow: /*&presentation=\nDisallow: /catalogue/worship-songs.json$\n\nSitemap: ${SITE}/sitemap.xml\nSitemap: ${SITE}/video-sitemap.xml\n`, 'utf8');
   await writeFile(resolve(PUBLIC_DIR, 'seo-urls.json'), `${JSON.stringify(urls, null, 2)}\n`, 'utf8');
   await writeFile(resolve(PUBLIC_DIR, 'indexnow-key.txt'), `${INDEXNOW_KEY}\n`, 'utf8');
-  await writeFile(resolve(PUBLIC_DIR, 'llms.txt'), `# Worship Word Video\n\n> A search and playlist-planning tool that saves churches time finding YouTube worship and hymn videos with on-screen words or subtitles. It is designed for English-speaking and multilingual churches, including congregations without musicians.\n\nThe catalogue contains ${playableSongs.length.toLocaleString('en-GB')} searchable entries and ${uniquePlayableVideos.toLocaleString('en-GB')} unique playable YouTube videos across ${namedLanguageCount} named languages. Public features include song, artist, language and hymn-number search; presentation and arrangement labels; church-season filters; reusable service playlists saved on the user's device; start and stop timing; and clean second-screen projection. No account is required.\n\n## Important public collections\n\n- [Worship word lyrics guide](${SITE}/guides/worship-word-lyrics/): How churches can find and review worship videos with words on screen.\n- [Churches without musicians guide](${SITE}/guides/worship-videos-for-churches-without-musicians/): Practical help for services using carefully prepared videos.\n- [Well-known songs across languages](${SITE}/songs/): Familiar worship songs with versions in multiple languages.\n- [Indexed church hymn books](${SITE}/hymnals/): Numbered hymn lists across ${activeHymnals.length} classic and modern hymnals with playable lyric videos.\n- [Languages](${SITE}/languages/): Dedicated collections for languages with at least ${MIN_LANGUAGE_PAGE_VIDEOS} playable videos.\n- [Lyrics and subtitle formats](${SITE}/formats/): Native-language words, translated subtitles and bilingual formats.\n- [Church seasons](${SITE}/seasons/): Worship videos for Christmas, Easter and other church seasons.\n- [Worship arrangements](${SITE}/arrangements/): Contemporary, choral, acoustic and other musical treatments.\n- [Church guides](${SITE}/guides/): Planning, projection, copyright and multilingual-review guidance.\n- [Embed on your church website](${SITE}/embed-widget/): Free copy-paste worship song search widget for parish and ministry websites.\n- [About and catalogue method](${SITE}/about/): Creator, purpose, verification method, review boundaries and corrections.\n\n## Site information\n\n- [Worship Word Video](${SITE}/): Canonical homepage and public song finder.\n- [Verified video watch pages](${SITE}/videos/): Dedicated, current YouTube embeds with accurate video metadata.\n- [Terms, privacy and copyright guidance](${SITE}/?legal=1): Important guidance for churches using third-party YouTube videos.\n- [XML sitemap](${SITE}/sitemap.xml): Current index of canonical public pages.\n\nThe site is a directory and does not host recordings or reproduce lyrics. Videos remain on YouTube. Catalogue labels are based on public uploader metadata and must be previewed before church use. Contact: ${PUBLIC_CONTACT_EMAIL}.\n`, 'utf8');
+  await writeFile(resolve(PUBLIC_DIR, 'llms.txt'), `# Worship Word Video\n\n> A search and playlist-planning tool that saves churches time finding YouTube worship and hymn videos with on-screen words or subtitles. It is designed for English-speaking and multilingual churches, including congregations without musicians.\n\nThe catalogue contains ${playableSongs.length.toLocaleString('en-GB')} searchable entries and ${uniquePlayableVideos.toLocaleString('en-GB')} unique playable YouTube videos across ${namedLanguageCount} named languages. Public features include song, artist, language and hymn-number search; presentation and arrangement labels; church-season filters; reusable service playlists saved on the user's device; start and stop timing; and clean second-screen projection. No account is required.\n\n## Important public collections\n\n- [Worship word lyrics guide](${SITE}/guides/worship-word-lyrics/): How churches can find and review worship videos with words on screen.\n- [Churches without musicians guide](${SITE}/guides/worship-videos-for-churches-without-musicians/): Practical help for services using carefully prepared videos.\n- [Top worship lyric videos chart](${SITE}/top-songs/): Most clicked English and multilingual worship lyric videos on Worship Word Video.\n- [Well-known songs across languages](${SITE}/songs/): Familiar worship songs with versions in multiple languages.\n- [Indexed church hymn books](${SITE}/hymnals/): Numbered hymn lists across ${activeHymnals.length} classic and modern hymnals with playable lyric videos.\n- [Languages](${SITE}/languages/): Dedicated collections for languages with at least ${MIN_LANGUAGE_PAGE_VIDEOS} playable videos.\n- [Lyrics and subtitle formats](${SITE}/formats/): Native-language words, translated subtitles and bilingual formats.\n- [Church seasons](${SITE}/seasons/): Worship videos for Christmas, Easter and other church seasons.\n- [Worship arrangements](${SITE}/arrangements/): Contemporary, choral, acoustic and other musical treatments.\n- [Church guides](${SITE}/guides/): Planning, projection, copyright and multilingual-review guidance.\n- [Embed on your church website](${SITE}/embed-widget/): Free copy-paste worship song search widget for parish and ministry websites.\n- [About and catalogue method](${SITE}/about/): Creator, purpose, verification method, review boundaries and corrections.\n\n## Site information\n\n- [Worship Word Video](${SITE}/): Canonical homepage and public song finder.\n- [Verified video watch pages](${SITE}/videos/): Dedicated, current YouTube embeds with accurate video metadata.\n- [Terms, privacy and copyright guidance](${SITE}/?legal=1): Important guidance for churches using third-party YouTube videos.\n- [XML sitemap](${SITE}/sitemap.xml): Current index of canonical public pages.\n\nThe site is a directory and does not host recordings or reproduce lyrics. Videos remain on YouTube. Catalogue labels are based on public uploader metadata and must be previewed before church use. Contact: ${PUBLIC_CONTACT_EMAIL}.\n`, 'utf8');
 
   const feedItems = GUIDE_PAGES.map((page) => {
     const pageDate = lastModifiedByPath.get(page.path) ?? LAST_MODIFIED;
