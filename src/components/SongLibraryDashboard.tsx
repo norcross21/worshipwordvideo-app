@@ -561,7 +561,11 @@ export function SongLibraryDashboard({
                 recordUsageEvent('language_filter');
               }
             }} aria-label="Filter by language">
-              <option value="all">All languages ({songsMatchingOtherFilters.length.toLocaleString()}{catalogueComplete ? '' : '+'})</option>
+              <option value="all">
+                {catalogueLoading && songs.length === 0
+                  ? 'All languages'
+                  : `All languages (${songsMatchingOtherFilters.length.toLocaleString()}${catalogueComplete ? '' : '+'})`}
+              </option>
               {languageFilters.map((language) => (
                 <option key={language} value={language}>
                   {language} ({(languageCounts.get(language) ?? 0).toLocaleString()}{catalogueComplete ? '' : '+'})

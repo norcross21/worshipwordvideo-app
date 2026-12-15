@@ -458,7 +458,7 @@ const LANGUAGE_SEO: Record<string, LanguageSeoEntry> = {
     title: 'Fijian Gospel & Worship Songs with Lyrics | Fiji List',
     // The titles named here are the Fijian songs searchers ask for by name;
     // all three are in the catalogue. Revisit if any upload is ever removed.
-    description: 'Free list of {count} Fijian gospel songs with lyrics, including Sa Ka Talei, Sau Levu Dina Na Loloma and Jisu Au Sa Lako Mai, with words or English subtitles.',
+    description: 'Free printable list of {count} Fijian gospel songs with lyrics, including Sa Ka Talei, Sau Levu Dina Na Loloma and Jisu Au Sa Lako Mai. Watch free for church.',
     heading: 'Fijian gospel and worship songs with lyrics',
     schemaName: 'Fijian gospel and worship songs with lyrics',
     lead: 'Browse {count} Fijian gospel songs, Fijian Methodist hymns (FMHB) and worship videos with words on screen or English translation.',
@@ -477,7 +477,7 @@ const LANGUAGE_SEO: Record<string, LanguageSeoEntry> = {
     terms: ['praise', 'gospel'],
     listIntent: true,
     nativeTerms: 'ennyimba z’okutendereza and Tukutendereza',
-    description: 'Free list of {count} praise and worship songs in Luganda with lyrics, including Church of Uganda Anglican hymns and gospel videos. Preview free, no sign-up.',
+    description: 'Free printable PDF list of {count} Luganda praise & worship songs with lyrics, Church of Uganda hymns and gospel videos. Preview free, no sign-up.',
     traditions: 'Anglican / Church of Uganda hymns, Catholic and SDA songbook videos, contemporary praise and Luganda gospel songs',
   },
   Chichewa: {
@@ -486,13 +486,14 @@ const LANGUAGE_SEO: Record<string, LanguageSeoEntry> = {
     listIntent: true,
     nativeTerms: 'Chewa and nyimbo za Mulungu',
     title: 'Chichewa Praise & Worship Songs | Malawi Gospel Lyrics List',
-    description: 'Free list of {count} Malawi praise and worship songs in Chichewa (Chewa) with lyrics on screen: watch church gospel videos free with no sign-up.',
+    description: 'Free printable PDF list of {count} Malawi praise and worship songs in Chichewa (Chewa) with lyrics on screen. Watch church gospel videos free, no sign-up.',
     traditions: 'Malawian gospel choirs, CCAP and RCZ hymns, Chewa praise and contemporary Chichewa worship',
   },
   Igbo: {
     region: 'Nigeria',
     terms: ['praise', 'christian'],
     listIntent: true,
+    description: 'Free printable PDF list of {count} Igbo praise and worship songs with lyrics, Nigerian gospel hymns and Igbo-English church videos. Watch free, no sign-up.',
     traditions: 'powerful Igbo worship songs, Nigerian gospel praise, Igbo hymns and Igbo-English lyric videos',
   },
   Yoruba: {
@@ -505,6 +506,7 @@ const LANGUAGE_SEO: Record<string, LanguageSeoEntry> = {
     region: 'Northern Nigeria and West Africa',
     terms: ['praise', 'gospel'],
     listIntent: true,
+    description: 'Free printable PDF list of {count} Hausa praise and worship songs with lyrics, Northern Nigerian gospel and English-subtitled videos. Watch free, no sign-up.',
     traditions: 'Hausa praise and worship songs, Northern Nigerian Christian gospel and English-subtitled worship videos',
   },
   Kinyarwanda: {
@@ -525,7 +527,7 @@ const LANGUAGE_SEO: Record<string, LanguageSeoEntry> = {
     listIntent: true,
     nativeTerms: 'Akan Twi and Ghanaian gospel',
     title: 'Twi & English Worship Songs with Lyrics | Ghana List',
-    description: 'Free list of {count} Ghanaian Twi and English worship songs with lyrics, Pentecostal praise and gospel videos for church. Preview each video free.',
+    description: 'Free printable list of {count} Ghanaian Twi & English worship songs with lyrics, Pentecostal praise and gospel videos for church. Watch free, no sign-up.',
     heading: 'Twi and English worship songs with lyrics',
     schemaName: 'Twi and English worship songs with lyrics',
     lead: 'Explore {count} playable Ghanaian Twi worship songs, Pentecostal praise and bilingual Twi-English gospel videos with words or English subtitles on screen.',

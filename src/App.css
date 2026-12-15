@@ -444,6 +444,11 @@ body:has(.modal-backdrop) {
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
+.search-box__input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 .search-box__input:focus {
   border-color: var(--color-brand-teal);
   box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
@@ -3950,6 +3955,11 @@ body.projection-body { margin: 0; overflow: hidden; background: #000; }
 .music-dashboard__toolbar { gap: 0.7rem; padding: 0.65rem; }
 .search-box__input,
 .language-select { background: #f4fafd; }
+.search-box__input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 .search-box__input:focus { border-color: var(--color-brand-navy); box-shadow: 0 0 0 3px rgb(0 57 166 / 12%); }
 
 .toolbar-actions { gap: 0.5rem; }
