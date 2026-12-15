@@ -338,6 +338,9 @@ function pageShell(page: SeoPage, lastModified: string): string {
   <link rel="canonical" href="${url}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/seo-pages.css">
   <meta property="og:site_name" content="Worship Word Video">
   <meta property="og:type" content="${page.openGraphType ?? 'website'}">

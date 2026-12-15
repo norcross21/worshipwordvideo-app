@@ -1,4 +1,4 @@
-import { Check, Library, Plus } from 'lucide-react';
+import { ArrowRight, Check, Library, Plus } from 'lucide-react';
 import type { SavedService } from '../data/localServices';
 
 interface ServiceWorkspaceBarProps {
@@ -6,6 +6,8 @@ interface ServiceWorkspaceBarProps {
   activeService: SavedService | null;
   loading?: boolean;
   saveState?: 'idle' | 'saving' | 'saved' | 'error';
+  showViewPlan?: boolean;
+  onViewPlan?: () => void;
   onSelectService: (service: SavedService) => Promise<void> | void;
   onCreateService: () => void;
   onManageServices: () => void;
@@ -16,6 +18,8 @@ export function ServiceWorkspaceBar({
   activeService,
   loading = false,
   saveState = 'idle',
+  showViewPlan = false,
+  onViewPlan,
   onSelectService,
   onCreateService,
   onManageServices,
@@ -23,6 +27,11 @@ export function ServiceWorkspaceBar({
   const choices = activeService && !services.some((service) => service.id === activeService.id)
     ? [activeService, ...services]
     : services;
+
+  // Keep the initial finder screen completely uncluttered until the user has a service.
+  if (!activeService && choices.length === 0 && !loading) {
+    return null;
+  }
 
   const selectService = (serviceId: string) => {
     const service = choices.find((candidate) => candidate.id === serviceId);
@@ -35,7 +44,7 @@ export function ServiceWorkspaceBar({
       ? 'Not saved'
       : activeService
         ? `${activeService.items?.length ?? 0} video${activeService.items?.length === 1 ? '' : 's'}`
-        : 'Choose one before adding videos';
+        : `${choices.length} saved service${choices.length === 1 ? '' : 's'}`;
 
   return (
     <section className={`service-workspace ${activeService ? 'has-service' : ''}`} aria-label="Current worship service">
@@ -59,12 +68,17 @@ export function ServiceWorkspaceBar({
         </>
       ) : (
         <div className="service-workspace__empty">
-          <strong>{loading ? 'Loading your services…' : 'Planning a service?'}</strong>
-          <span>{loading ? 'Please wait a moment.' : 'Create one to save songs on this device and project them.'}</span>
+          <strong>{loading ? 'Loading your services…' : 'Saved services ready'}</strong>
+          <span>{loading ? 'Please wait a moment.' : 'Click + on any song to add it, or resume a previous service.'}</span>
         </div>
       )}
       <div className="service-workspace__actions">
-        <button type="button" className="service-workspace__new" onClick={onCreateService}><Plus size={15} /> {activeService ? 'New' : 'Create service'}</button>
+        {activeService && showViewPlan && onViewPlan && (
+          <button type="button" className="service-workspace__open" onClick={onViewPlan}>
+            Open plan <ArrowRight size={14} aria-hidden="true" />
+          </button>
+        )}
+        <button type="button" className="service-workspace__new" onClick={onCreateService}><Plus size={15} /> {activeService ? 'New' : 'New service'}</button>
         {(activeService || choices.length > 0) && <button type="button" className="service-workspace__manage" onClick={onManageServices} aria-label="Manage saved services" title="Manage saved services"><Library size={16} /><span>Manage</span></button>}
       </div>
     </section>

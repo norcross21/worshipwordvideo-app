@@ -12,12 +12,14 @@ import {
   type WorshipQueueItem,
 } from './data/worshipQueue';
 import {
+  createSavedService,
   loadSavedServices,
   upsertSavedService,
   type SavedService,
 } from './data/localServices';
 import type { WorshipSong } from './data/worshipSongs';
 import './App.css';
+import './styles/sanctuary.css';
 import { ProjectionScreen } from './components/ProjectionScreen';
 import { ServiceWorkspaceBar } from './components/ServiceWorkspaceBar';
 import { ProjectionControllerDock } from './components/ProjectionControllerDock';
@@ -54,6 +56,15 @@ function restorePlanningState(): PlanningState {
   };
 }
 
+function defaultSundayServiceInput(): { title: string; serviceDate: string } {
+  const now = new Date();
+  const daysUntilSunday = (7 - now.getDay()) % 7;
+  const sunday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysUntilSunday);
+  const label = sunday.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  const iso = `${sunday.getFullYear()}-${String(sunday.getMonth() + 1).padStart(2, '0')}-${String(sunday.getDate()).padStart(2, '0')}`;
+  return { title: `Sunday Service (${label})`, serviceDate: iso };
+}
+
 function LoadingPanel({ label = 'Loading Worship Word Video…' }: { label?: string }) {
   return <div className="app-loading" role="status">{label}</div>;
 }
@@ -70,11 +81,13 @@ function MainApp() {
   const [serviceSaveState, setServiceSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
   const [pendingPlaylistItem, setPendingPlaylistItem] = useState<WorshipQueueItem | null>(null);
   const [toastMessage, setToastMessage] = useState('');
+  const [toastShowPlanAction, setToastShowPlanAction] = useState(false);
   const [showSavedPlaylistsModal, setShowSavedPlaylistsModal] = useState(false);
   const [serviceModalMode, setServiceModalMode] = useState<'create' | 'manage'>('manage');
   const [showLegalModal, setShowLegalModal] = useState(() => new URLSearchParams(window.location.search).get('legal') === '1');
   const activeServiceRef = useRef(activeService);
   const savedStateTimerRef = useRef<number | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     configureUsageAnalytics({ accessToken: null, suppressed: false });
@@ -106,6 +119,7 @@ function MainApp() {
 
   useEffect(() => () => {
     if (savedStateTimerRef.current) window.clearTimeout(savedStateTimerRef.current);
+    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
   }, []);
 
   useEffect(() => {
@@ -131,9 +145,14 @@ function MainApp() {
     savedStateTimerRef.current = window.setTimeout(() => setServiceSaveState('idle'), 1_800);
   }, [queue]);
 
-  const showToast = (message: string, duration = 3_000) => {
+  const showToast = (message: string, duration = 3_200, showPlanAction = false) => {
+    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
     setToastMessage(message);
-    window.setTimeout(() => setToastMessage(''), duration);
+    setToastShowPlanAction(showPlanAction);
+    toastTimerRef.current = window.setTimeout(() => {
+      setToastMessage('');
+      setToastShowPlanAction(false);
+    }, duration);
   };
 
   const handleAddToPlaylist = (song: WorshipSong) => {
@@ -144,10 +163,44 @@ function MainApp() {
 
     const item = worshipQueueItem(song);
     if (!activeService) {
-      setPendingPlaylistItem(item);
-      setServiceModalMode(availableServices.length ? 'manage' : 'create');
-      setShowSavedPlaylistsModal(true);
-      showToast('Choose a saved service or create a new one for this video.');
+      // One-click simplicity: automatically use the latest saved service or start this Sunday's service immediately.
+      const baseService = availableServices[0] ?? createSavedService(defaultSundayServiceInput());
+      let items = Array.isArray(baseService.items) ? [...baseService.items] : [];
+      const alreadyIn = items.some((entry) => entry.youtubeId === item.youtubeId);
+      if (!alreadyIn && items.length >= WORSHIP_QUEUE_LIMIT) {
+        showToast('Your latest service is full. Create a new service to add more videos.');
+        setPendingPlaylistItem(item);
+        setServiceModalMode('create');
+        setShowSavedPlaylistsModal(true);
+        return;
+      }
+      items = addToWorshipQueue(items, item);
+      const nextService: SavedService = {
+        ...baseService,
+        items,
+        updated_at: new Date().toISOString(),
+      };
+      try {
+        const stored = upsertSavedService(nextService);
+        activeServiceRef.current = nextService;
+        setActiveService(nextService);
+        setAvailableServices(currentServices(stored));
+        setQueue(items);
+        saveWorshipQueue(items);
+        saveActiveServiceId(nextService.id);
+        setServiceSaveState('saved');
+        if (!alreadyIn) recordUsageEvent('playlist_add');
+        showToast(
+          alreadyIn
+            ? `“${song.title}” is already in ${nextService.title}`
+            : `✓ Added “${song.title}” to ${nextService.title}`,
+          3_800,
+          true,
+        );
+      } catch {
+        setServiceSaveState('error');
+        showToast('Could not save your service on this device. Check browser storage.');
+      }
       return;
     }
 
@@ -158,9 +211,20 @@ function MainApp() {
     const nextQueue = addToWorshipQueue(queue, item);
     setQueue(nextQueue);
     if (nextQueue.length > queue.length) recordUsageEvent('playlist_add');
-    showToast(nextQueue.length === queue.length
-      ? `“${song.title}” is already in ${activeService.title}.`
-      : `✓ Added “${song.title}” to ${activeService.title}`);
+    showToast(
+      nextQueue.length === queue.length
+        ? `“${song.title}” is already in ${activeService.title}`
+        : `✓ Added “${song.title}” to ${activeService.title}`,
+      3_600,
+      true,
+    );
+  };
+
+  const handleRemoveFromPlaylist = (youtubeId: string, title: string) => {
+    const nextQueue = queue.filter((entry) => entry.youtubeId !== youtubeId);
+    if (nextQueue.length === queue.length) return;
+    setQueue(nextQueue);
+    showToast(`Removed “${title}” from ${activeService?.title ?? 'service plan'}`);
   };
 
   const handleActivateService = async (playlist: SavedService) => {
@@ -260,13 +324,32 @@ function MainApp() {
 
       <ProjectionControllerDock showTest={activeTab === 'playlist'} />
 
-      {toastMessage && <div className="toast-notification" role="status">{toastMessage}</div>}
+      {toastMessage && (
+        <div className="toast-notification" role="status">
+          <span>{toastMessage}</span>
+          {toastShowPlanAction && activeTab !== 'playlist' && (
+            <button
+              type="button"
+              className="toast-notification__action"
+              onClick={() => {
+                setActiveTab('playlist');
+                setToastMessage('');
+                setToastShowPlanAction(false);
+              }}
+            >
+              View plan →
+            </button>
+          )}
+        </div>
+      )}
 
       <main className="app-main" id="main-content">
         <ServiceWorkspaceBar
           services={availableServices}
           activeService={activeService}
           saveState={serviceSaveState}
+          showViewPlan={activeTab !== 'playlist'}
+          onViewPlan={() => setActiveTab('playlist')}
           onSelectService={(service) => handleActivateService(service).catch(() => showToast('Could not switch service. Check browser storage.'))}
           onCreateService={() => {
             if (serviceSaveState === 'error') return showToast('Retry saving your changes before creating a service.');
@@ -308,6 +391,7 @@ function MainApp() {
                 onViewPlan={() => setActiveTab('playlist')}
                 initialFilter="all"
                 onAddToPlaylist={handleAddToPlaylist}
+                onRemoveFromPlaylist={handleRemoveFromPlaylist}
                 activeServiceTitle={activeService?.title ?? null}
                 onPresentVideo={handlePresentSingleVideo}
               />

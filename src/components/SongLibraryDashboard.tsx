@@ -17,6 +17,9 @@ import {
   Flame,
   Share2,
   RefreshCw,
+  Play,
+  Plus,
+  Check,
 } from 'lucide-react';
 import {
   loadRuntimeSongLibrary,
@@ -63,6 +66,7 @@ interface SongLibraryDashboardProps {
   onViewPlan: () => void;
   initialFilter?: 'all' | 'ccli' | 'hymnals' | 'verified';
   onAddToPlaylist: (song: WorshipSong) => void;
+  onRemoveFromPlaylist?: (youtubeId: string, title: string) => void;
   activeServiceTitle?: string | null;
   onPresentVideo?: (song: WorshipSong) => Promise<boolean>;
   onVisitorEngaged?: () => void;
@@ -111,6 +115,7 @@ export function SongLibraryDashboard({
   visible, plannedVideos, onViewPlan,
   initialFilter = 'all',
   onAddToPlaylist,
+  onRemoveFromPlaylist,
   activeServiceTitle = null,
   onPresentVideo,
   onVisitorEngaged,
@@ -147,6 +152,20 @@ export function SongLibraryDashboard({
   const [popularTotalClicks, setPopularTotalClicks] = useState(0);
   const [shareFeedback, setShareFeedback] = useState('');
   const mobileBackRef = useRef<HTMLButtonElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!visible || event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      window.setTimeout(() => searchInputRef.current?.focus(), 0);
+    };
+    window.addEventListener('keydown', onKeyDown, true);
+    return () => window.removeEventListener('keydown', onKeyDown, true);
+  }, [visible]);
   const [compact, setCompact] = useState(() => window.matchMedia(MOBILE_CATALOGUE_QUERY).matches);
   useEffect(() => {
     const query = window.matchMedia(MOBILE_CATALOGUE_QUERY);
@@ -513,8 +532,12 @@ export function SongLibraryDashboard({
     <div className={`music-dashboard${compact && mobileDetailOpen ? ' viewing-recording' : ''}`}>
       <section className="library-intro">
         <div>
+          <span className="library-intro__eyebrow">
+            <span className="library-intro__dot" aria-hidden="true" />
+            73,000+ lyric videos · 120+ languages · Free for churches
+          </span>
           <h1>Find worship lyric videos for church services</h1>
-          <p>Search by song, artist, language or hymn number.</p>
+          <p>Search by song, artist, language or hymn number — preview instantly and project cleanly to your congregation.</p>
         </div>
       </section>
 
@@ -523,6 +546,7 @@ export function SongLibraryDashboard({
         <div className="search-box">
           <Search size={18} className="search-box__icon" />
           <input
+            ref={searchInputRef}
             type="search"
             onKeyDown={event => {
               if (event.key === 'Enter' && !event.nativeEvent.isComposing && !isSearchPending && activeSongList[0]) {
@@ -545,9 +569,11 @@ export function SongLibraryDashboard({
               }
             }}
           />
-          {searchQuery && (
+          {searchQuery ? (
             <button type="button" className="search-box__clear" onClick={() => setSearchQuery('')} aria-label="Clear search">✕</button>
-          )}
+          ) : !compact ? (
+            <kbd className="search-box__kbd" aria-hidden="true">/</kbd>
+          ) : null}
         </div>
 
         <div className="toolbar-actions">
@@ -597,6 +623,140 @@ export function SongLibraryDashboard({
             <SlidersHorizontal size={15} /> Filters {advancedFilterCount > 0 ? <span className="filter-count">{advancedFilterCount}</span> : null}
           </button>
         </div>
+      </div>
+
+      {/* One-Click Quick-Pick Chips */}
+      <div className="quick-picks" role="group" aria-label="One-click worship filters">
+        {(searchQuery.trim() || selectedLanguage !== 'all' || advancedFilterCount > 0 || browseAllCatalogue) && (
+          <button
+            type="button"
+            className="quick-pick quick-pick--reset"
+            onClick={() => {
+              setSearchQuery('');
+              setSelectedLanguage('all');
+              setBrowseAllCatalogue(false);
+              clearFilters();
+            }}
+          >
+            Reset ✕
+          </button>
+        )}
+        <button
+          type="button"
+          className={`quick-pick ${isTopTenView ? 'is-active' : ''}`}
+          aria-pressed={isTopTenView}
+          onClick={() => {
+            setSearchQuery('');
+            setSelectedLanguage('all');
+            setBrowseAllCatalogue(false);
+            clearFilters();
+          }}
+        >
+          <Flame size={13} aria-hidden="true" /> Top 10
+        </button>
+        <button
+          type="button"
+          className={`quick-pick ${onlyVerifiedWords ? 'is-active' : ''}`}
+          aria-pressed={onlyVerifiedWords}
+          onClick={() => {
+            requestFullCatalogue();
+            setOnlyVerifiedWords((value) => !value);
+            onVisitorEngaged?.();
+          }}
+        >
+          <BadgeCheck size={13} aria-hidden="true" /> Words on screen
+        </button>
+        <button
+          type="button"
+          className={`quick-pick ${onlyCcliTop100 ? 'is-active' : ''}`}
+          aria-pressed={onlyCcliTop100}
+          onClick={() => {
+            requestFullCatalogue();
+            setOnlyCcliTop100((value) => !value);
+            onVisitorEngaged?.();
+          }}
+        >
+          <Sparkles size={13} aria-hidden="true" /> CCLI Top 100
+        </button>
+        <button
+          type="button"
+          className={`quick-pick ${selectedCategory === 'Traditional hymn' ? 'is-active' : ''}`}
+          aria-pressed={selectedCategory === 'Traditional hymn'}
+          onClick={() => {
+            requestFullCatalogue();
+            setSelectedCategory((value) => value === 'Traditional hymn' ? 'All' : 'Traditional hymn');
+            onVisitorEngaged?.();
+          }}
+        >
+          Hymns
+        </button>
+        <button
+          type="button"
+          className={`quick-pick ${selectedCategory === 'Contemporary worship' ? 'is-active' : ''}`}
+          aria-pressed={selectedCategory === 'Contemporary worship'}
+          onClick={() => {
+            requestFullCatalogue();
+            setSelectedCategory((value) => value === 'Contemporary worship' ? 'All' : 'Contemporary worship');
+            onVisitorEngaged?.();
+          }}
+        >
+          Contemporary
+        </button>
+        <button
+          type="button"
+          className={`quick-pick ${selectedCategory === 'Children and family' ? 'is-active' : ''}`}
+          aria-pressed={selectedCategory === 'Children and family'}
+          onClick={() => {
+            requestFullCatalogue();
+            setSelectedCategory((value) => value === 'Children and family' ? 'All' : 'Children and family');
+            onVisitorEngaged?.();
+          }}
+        >
+          Kids
+        </button>
+        <button
+          type="button"
+          className={`quick-pick ${selectedSeason === 'Christmas' ? 'is-active' : ''}`}
+          aria-pressed={selectedSeason === 'Christmas'}
+          onClick={() => {
+            requestFullCatalogue();
+            setSelectedSeason((value) => value === 'Christmas' ? 'all' : 'Christmas');
+            onVisitorEngaged?.();
+          }}
+        >
+          Christmas
+        </button>
+        <button
+          type="button"
+          className={`quick-pick ${selectedSeason === 'Easter' ? 'is-active' : ''}`}
+          aria-pressed={selectedSeason === 'Easter'}
+          onClick={() => {
+            requestFullCatalogue();
+            setSelectedSeason((value) => value === 'Easter' ? 'all' : 'Easter');
+            onVisitorEngaged?.();
+          }}
+        >
+          Easter
+        </button>
+        {(['English', 'Luganda', 'Spanish', 'Swahili', 'Twi'] as const).map((lang) => (
+          <button
+            key={lang}
+            type="button"
+            className={`quick-pick ${selectedLanguage === lang ? 'is-active' : ''}`}
+            aria-pressed={selectedLanguage === lang}
+            onClick={() => {
+              requestFullCatalogue();
+              const next = selectedLanguage === lang ? 'all' : lang;
+              setSelectedLanguage(next);
+              if (next !== 'all') {
+                onVisitorEngaged?.();
+                recordUsageEvent('language_filter');
+              }
+            }}
+          >
+            {lang}
+          </button>
+        ))}
       </div>
 
       {advancedFilterCount > 0 && <div className="finder-refine">
@@ -709,37 +869,82 @@ export function SongLibraryDashboard({
                 {topTenEntries.map((entry) => {
                   const { song, rank, clicks } = entry;
                   const isSelected = selectedSong?.id === song.id;
+                  const isPlanned = Boolean(song.youtubeId && plannedVideos.includes(song.youtubeId));
                   const hymnalRefs = songHymnalReferences(song);
                   return (
-                    <button
-                      type="button"
-                      key={song.id}
-                      className={`song-card song-card--ranked ${isSelected ? 'is-selected' : ''}`}
-                      aria-pressed={isSelected}
-                      onClick={() => showSong(song)}
-                    >
-                      <div className="song-card__top-row">
-                        <span className="song-card__rank" aria-label={`Rank ${rank}`}>#{rank}</span>
-                        <div className="song-card__main">
-                          <span className="song-card__title">{song.title}</span>
-                          {song.englishTitle && song.englishTitle !== song.title && <p className="song-card__translation">{song.englishTitle}</p>}
-                          <p className="song-card__artist">{song.artist}</p>
+                    <div key={song.id} className={`song-card-row ${isSelected ? 'is-selected' : ''}`}>
+                      <button
+                        type="button"
+                        className={`song-card song-card--ranked ${isSelected ? 'is-selected' : ''}`}
+                        aria-pressed={isSelected}
+                        onClick={() => showSong(song)}
+                      >
+                        <div className="song-card__top-row">
+                          {song.youtubeId ? (
+                            <div className="song-card__thumb" aria-hidden="true">
+                              <img
+                                src={`https://i.ytimg.com/vi/${song.youtubeId}/mqdefault.jpg`}
+                                alt=""
+                                loading="lazy"
+                                decoding="async"
+                                width={96}
+                                height={54}
+                              />
+                              <span className={`song-card__rank ${rank <= 3 ? 'is-podium' : ''}`}>#{rank}</span>
+                              <span className="song-card__play-badge">
+                                {isSelected ? (
+                                  <span className="song-card__eq">
+                                    <i /><i /><i />
+                                  </span>
+                                ) : (
+                                  <Play size={12} fill="currentColor" />
+                                )}
+                              </span>
+                            </div>
+                          ) : (
+                            <span className={`song-card__rank ${rank <= 3 ? 'is-podium' : ''}`} aria-label={`Rank ${rank}`}>#{rank}</span>
+                          )}
+                          <div className="song-card__main">
+                            <span className="song-card__title">{song.title}</span>
+                            {song.englishTitle && song.englishTitle !== song.title && <p className="song-card__translation">{song.englishTitle}</p>}
+                            <p className="song-card__artist">{song.artist}</p>
+                          </div>
                         </div>
-                      </div>
 
-                      <div className="song-card__meta">
-                        <span className={`badge-popularity ${clicks > 0 ? 'is-live' : ''}`}>
-                          {clicks > 0 ? `${clicks.toLocaleString()} ${clicks === 1 ? 'click' : 'clicks'}` : 'Featured pick'}
-                        </span>
-                        {song.language && <span className="badge-language"><Globe2 size={11} /> {song.language}</span>}
-                        <span className="badge-presentation">{shortPresentationLabel(inferLanguagePresentation(song))}</span>
-                        {hymnalRefs.length > 0 && (
-                          <span className="badge-hymnal">
-                            {hymnalRefs[0].shortName || hymnalRefs[0].hymnal} #{hymnalRefs[0].number}
+                        <div className="song-card__meta">
+                          <span className={`badge-popularity ${clicks > 0 ? 'is-live' : ''}`}>
+                            {clicks > 0 ? `${clicks.toLocaleString()} ${clicks === 1 ? 'click' : 'clicks'}` : 'Featured pick'}
                           </span>
-                        )}
-                      </div>
-                    </button>
+                          {song.language && <span className="badge-language"><Globe2 size={11} /> {song.language}</span>}
+                          <span className="badge-presentation">{shortPresentationLabel(inferLanguagePresentation(song))}</span>
+                          {hymnalRefs.length > 0 && (
+                            <span className="badge-hymnal">
+                              {hymnalRefs[0].shortName || hymnalRefs[0].hymnal} #{hymnalRefs[0].number}
+                            </span>
+                          )}
+                        </div>
+                      </button>
+                      {song.youtubeId && (
+                        <button
+                          type="button"
+                          className={`song-card__quick-add ${isPlanned ? 'is-added' : ''}`}
+                          aria-label={isPlanned ? `Remove ${song.title} from service plan` : `Add ${song.title} to service plan`}
+                          title={isPlanned ? 'In service plan (click to remove)' : 'Quick-add to service plan'}
+                          onClick={() => {
+                            if (isPlanned && onRemoveFromPlaylist) {
+                              onRemoveFromPlaylist(song.youtubeId, song.title);
+                            } else {
+                              onAddToPlaylist({
+                                ...song,
+                                wordsIndicated: song.wordsIndicated || approvedVideoIds.has(song.youtubeId),
+                              });
+                            }
+                          }}
+                        >
+                          {isPlanned ? <Check size={15} aria-hidden="true" /> : <Plus size={15} aria-hidden="true" />}
+                        </button>
+                      )}
+                    </div>
                   );
                 })}
                 <button
@@ -782,32 +987,77 @@ export function SongLibraryDashboard({
               )}
               {activeSongList.slice(0, visibleSongCount).map((song) => {
                 const isSelected = selectedSong?.id === song.id;
+                const isPlanned = Boolean(song.youtubeId && plannedVideos.includes(song.youtubeId));
                 const hymnalRefs = songHymnalReferences(song);
                 return (
-                  <button
-                    type="button"
-                    key={song.id}
-                    className={`song-card ${isSelected ? 'is-selected' : ''}`}
-                    aria-pressed={isSelected}
-                    onClick={() => showSong(song)}
-                  >
-                    <div className="song-card__main">
-                      <span className="song-card__title">{song.title}</span>
-                      {song.englishTitle && song.englishTitle !== song.title && <p className="song-card__translation">{song.englishTitle}</p>}
-                      <p className="song-card__artist">{song.artist}</p>
-                    </div>
+                  <div key={song.id} className={`song-card-row ${isSelected ? 'is-selected' : ''}`}>
+                    <button
+                      type="button"
+                      className={`song-card ${isSelected ? 'is-selected' : ''}`}
+                      aria-pressed={isSelected}
+                      onClick={() => showSong(song)}
+                    >
+                      <div className="song-card__top-row">
+                        {song.youtubeId && (
+                          <div className="song-card__thumb" aria-hidden="true">
+                            <img
+                              src={`https://i.ytimg.com/vi/${song.youtubeId}/mqdefault.jpg`}
+                              alt=""
+                              loading="lazy"
+                              decoding="async"
+                              width={96}
+                              height={54}
+                            />
+                            <span className="song-card__play-badge">
+                              {isSelected ? (
+                                <span className="song-card__eq">
+                                  <i /><i /><i />
+                                </span>
+                              ) : (
+                                <Play size={12} fill="currentColor" />
+                              )}
+                            </span>
+                          </div>
+                        )}
+                        <div className="song-card__main">
+                          <span className="song-card__title">{song.title}</span>
+                          {song.englishTitle && song.englishTitle !== song.title && <p className="song-card__translation">{song.englishTitle}</p>}
+                          <p className="song-card__artist">{song.artist}</p>
+                        </div>
+                      </div>
 
-                    <div className="song-card__meta">
-                      {song.language && <span className="badge-language"><Globe2 size={11} /> {song.language}</span>}
-                      <span className="badge-arrangement">{inferWorshipArrangement(song)}</span>
-                      <span className="badge-presentation">{shortPresentationLabel(inferLanguagePresentation(song))}</span>
-                      {hymnalRefs.length > 0 && (
-                        <span className="badge-hymnal">
-                          {hymnalRefs[0].shortName || hymnalRefs[0].hymnal} #{hymnalRefs[0].number}
-                        </span>
-                      )}
-                    </div>
-                  </button>
+                      <div className="song-card__meta">
+                        {song.language && <span className="badge-language"><Globe2 size={11} /> {song.language}</span>}
+                        <span className="badge-arrangement">{inferWorshipArrangement(song)}</span>
+                        <span className="badge-presentation">{shortPresentationLabel(inferLanguagePresentation(song))}</span>
+                        {hymnalRefs.length > 0 && (
+                          <span className="badge-hymnal">
+                            {hymnalRefs[0].shortName || hymnalRefs[0].hymnal} #{hymnalRefs[0].number}
+                          </span>
+                        )}
+                      </div>
+                    </button>
+                    {song.youtubeId && (
+                      <button
+                        type="button"
+                        className={`song-card__quick-add ${isPlanned ? 'is-added' : ''}`}
+                        aria-label={isPlanned ? `Remove ${song.title} from service plan` : `Add ${song.title} to service plan`}
+                        title={isPlanned ? 'In service plan (click to remove)' : 'Quick-add to service plan'}
+                        onClick={() => {
+                          if (isPlanned && onRemoveFromPlaylist) {
+                            onRemoveFromPlaylist(song.youtubeId, song.title);
+                          } else {
+                            onAddToPlaylist({
+                              ...song,
+                              wordsIndicated: song.wordsIndicated || approvedVideoIds.has(song.youtubeId),
+                            });
+                          }
+                        }}
+                      >
+                        {isPlanned ? <Check size={15} aria-hidden="true" /> : <Plus size={15} aria-hidden="true" />}
+                      </button>
+                    )}
+                  </div>
                 );
               })}
               {filteredSongs.length > visibleSongCount && (
@@ -829,6 +1079,13 @@ export function SongLibraryDashboard({
 
         {/* Right Side: Detail & Embedded Player */}
         <div className="song-detail-panel">
+          {selectedSong?.youtubeId && (
+            <div
+              className="song-detail-panel__ambient"
+              aria-hidden="true"
+              style={{ backgroundImage: `url(https://i.ytimg.com/vi/${selectedSong.youtubeId}/hqdefault.jpg)` }}
+            />
+          )}
           {selectedSong ? (
             <>
               {compact && <div className="mobile-result-navigation">
@@ -890,8 +1147,8 @@ export function SongLibraryDashboard({
                     </button>
                   )}
                   {activeServiceTitle && plannedVideos.includes(selectedSong.youtubeId) ? (
-                    <button type="button" className="btn-add-playlist" onClick={onViewPlan}>
-                      <ListPlus size={16} /> In service · View plan
+                    <button type="button" className="btn-add-playlist is-in-plan" onClick={onViewPlan}>
+                      <Check size={16} /> In service · View plan
                     </button>
                   ) : <button
                     type="button"
@@ -901,7 +1158,7 @@ export function SongLibraryDashboard({
                       wordsIndicated: selectedSong.wordsIndicated || approvedVideoIds.has(selectedSong.youtubeId),
                     })}
                   >
-                    <ListPlus size={16} /> {activeServiceTitle ? 'Add to service' : 'Choose or create service'}
+                    <ListPlus size={16} /> Add to service
                   </button>}
                 </div>
               </div>

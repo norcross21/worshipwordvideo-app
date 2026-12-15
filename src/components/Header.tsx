@@ -1,4 +1,5 @@
-import { ListMusic, Search } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ListMusic, Moon, Search, Sun } from 'lucide-react';
 
 interface HeaderProps {
   activeTab: 'all' | 'playlist';
@@ -7,7 +8,30 @@ interface HeaderProps {
   activeServiceTitle: string | null;
 }
 
+function readInitialTheme(): 'dark' | 'light' {
+  try {
+    return localStorage.getItem('wwv-theme') === 'light' ? 'light' : 'dark';
+  } catch {
+    return 'dark';
+  }
+}
+
 export function Header({ activeTab, onSelectTab, playlistCount, activeServiceTitle }: HeaderProps) {
+  const [theme, setTheme] = useState<'dark' | 'light'>(readInitialTheme);
+
+  useEffect(() => {
+    if (theme === 'light') {
+      document.documentElement.dataset.theme = 'light';
+    } else {
+      delete document.documentElement.dataset.theme;
+    }
+    try {
+      localStorage.setItem('wwv-theme', theme);
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
+  }, [theme]);
+
   return (
     <header className="app-header">
       <div className="app-header__container">
@@ -22,6 +46,15 @@ export function Header({ activeTab, onSelectTab, playlistCount, activeServiceTit
         </button>
 
         <nav className="app-header__nav" aria-label="Main navigation">
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={() => setTheme((value) => (value === 'dark' ? 'light' : 'dark'))}
+            aria-label={theme === 'dark' ? 'Switch to daylight mode' : 'Switch to studio dark mode'}
+            title={theme === 'dark' ? 'Switch to daylight mode' : 'Switch to studio dark mode'}
+          >
+            {theme === 'dark' ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+          </button>
           <button
             type="button"
             className={`nav-tab nav-tab--playlist ${activeTab === 'playlist' ? 'is-active' : ''}`}
