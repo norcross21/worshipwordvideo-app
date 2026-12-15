@@ -61,8 +61,17 @@ jobs:
           git push origin main
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
-      - name: Notify IndexNow after Vercel deploys
+      - name: Wait for Vercel deploy and notify IndexNow
         if: steps.commit.outputs.changed == 'true'
         run: |
-          sleep 80
+          TODAY=$(date -u +%Y-%m-%d)
+          sleep 30
+          for attempt in $(seq 1 8); do
+            if curl -fsSL https://www.worshipwordvideo.org/sitemap.xml | grep -q "$TODAY"; then
+              echo "Live sitemap updated for $TODAY on attempt $attempt."
+              break
+            fi
+            echo "Waiting for Vercel deployment to publish $TODAY (attempt $attempt/8)..."
+            sleep 15
+          done
           npm run seo:submit:indexnow

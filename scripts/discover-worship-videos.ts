@@ -47,8 +47,8 @@ const DISCOVERY_TARGETS: DiscoveryTarget[] = [
   { query: 'traditional christian hymn with lyrics organ choir', language: 'English', languageCode: 'en', region: 'United Kingdom & International', defaultArrangement: 'Traditional hymn', defaultPresentation: 'English vocal with English words', languageSignal: /\b(hymn|organ|choir|choral|traditional)\b/i },
   { query: 'church funeral hymn with lyrics on screen', language: 'English', languageCode: 'en', region: 'United Kingdom & International', defaultArrangement: 'Traditional hymn', defaultPresentation: 'English vocal with English words', languageSignal: /\b(hymn|funeral|memorial|shepherd|grace|abide)\b/i },
   { query: 'christian communion worship song with lyrics', language: 'English', languageCode: 'en', region: 'United Kingdom & International', defaultArrangement: 'Contemporary worship', defaultPresentation: 'English vocal with English words', languageSignal: /\b(communion|cross|blood|lamb|worthy|calvary|worship)\b/i },
-  { query: 'acoustic christian worship song with lyrics', language: 'English', languageCode: 'en', region: 'United Kingdom & International', defaultArrangement: 'Acoustic', defaultPresentation: 'English vocal with English words', languageSignal: /\b(acoustic|worship|jesus|lord|praise)\b/i },
-  { query: 'kids sunday school christian worship song with lyrics', language: 'English', languageCode: 'en', region: 'United Kingdom & International', defaultArrangement: 'Children and all-age', defaultPresentation: 'English vocal with English words', languageSignal: /\b(kids|children|sunday\s+school|junior|vbs)\b/i },
+  { query: 'acoustic christian worship song with lyrics', language: 'English', languageCode: 'en', region: 'United Kingdom & International', defaultArrangement: 'Acoustic / unplugged', defaultPresentation: 'English vocal with English words', languageSignal: /\b(acoustic|worship|jesus|lord|praise)\b/i },
+  { query: 'kids sunday school christian worship song with lyrics', language: 'English', languageCode: 'en', region: 'United Kingdom & International', defaultArrangement: 'Children / family', defaultPresentation: 'English vocal with English words', languageSignal: /\b(kids|children|sunday\s+school|junior|vbs)\b/i },
 
   // Bilingual / English-subtitled high-growth hubs
   { query: 'alabanza adoracion letra spanish worship song english subtitles', language: 'Spanish', languageCode: 'es', region: 'Latin America & Spain', defaultArrangement: 'Contemporary worship', defaultPresentation: 'Native-language vocal with English subtitles', languageSignal: /\b(spanish|espa[ñn]ol|alabanza|adoraci[oó]n|letra|dios|jes[uú]s|se[ñn]or)\b/i },
@@ -233,16 +233,16 @@ function inferPresentation(title: string, target: DiscoveryTarget): LanguagePres
     return 'Native-language vocal with English subtitles';
   }
   if (/\bbilingual\b/i.test(title)) {
-    return 'Bilingual or mixed-language';
+    return 'Bilingual vocal or subtitles';
   }
   return target.defaultPresentation;
 }
 
 function inferArrangement(title: string, target: DiscoveryTarget): WorshipArrangement {
-  if (/\b(kids|children|sunday\s+school|all[- ]age)\b/i.test(title)) return 'Children and all-age';
-  if (/\b(organ|choir|choral|cathedral)\b/i.test(title)) return 'Choir and organ';
-  if (/\b(acoustic|unplugged)\b/i.test(title)) return 'Acoustic';
-  if (/\b(piano|instrumental)\b/i.test(title)) return 'Piano or instrumental';
+  if (/\b(kids|children|sunday\s+school|all[- ]age)\b/i.test(title)) return 'Children / family';
+  if (/\b(organ|choir|choral|cathedral)\b/i.test(title)) return 'Choir / choral';
+  if (/\b(acoustic|unplugged)\b/i.test(title)) return 'Acoustic / unplugged';
+  if (/\b(piano|instrumental)\b/i.test(title)) return 'Orchestral / instrumental';
   if (/\bhymn\b/i.test(title)) return 'Traditional hymn';
   return target.defaultArrangement;
 }
@@ -275,14 +275,20 @@ async function main() {
   }
 
   const researchedRows = JSON.parse(await readFile(RESEARCHED_PATH, 'utf8')) as ResearchedWordVideoRow[];
-  const removedRaw = existsSync(REMOVED_PATH)
-    ? JSON.parse(await readFile(REMOVED_PATH, 'utf8')) as { removed?: Array<{ youtubeId?: string }> }
-    : { removed: [] };
+  const removedRaw: unknown = existsSync(REMOVED_PATH)
+    ? JSON.parse(await readFile(REMOVED_PATH, 'utf8'))
+    : [];
 
   const existingIds = new Set<string>();
   for (const row of researchedRows) existingIds.add(row[0]);
-  for (const entry of removedRaw.removed ?? []) {
-    if (entry.youtubeId) existingIds.add(entry.youtubeId);
+  if (Array.isArray(removedRaw)) {
+    for (const entry of removedRaw) {
+      if (typeof entry === 'string' && YOUTUBE_ID_RE.test(entry)) existingIds.add(entry);
+    }
+  } else if (removedRaw && typeof removedRaw === 'object' && Array.isArray((removedRaw as { removed?: unknown[] }).removed)) {
+    for (const entry of (removedRaw as { removed: Array<{ youtubeId?: string }> }).removed) {
+      if (entry?.youtubeId && YOUTUBE_ID_RE.test(entry.youtubeId)) existingIds.add(entry.youtubeId);
+    }
   }
   if (existsSync(CATALOGUE_PATH)) {
     const catalogue = JSON.parse(await readFile(CATALOGUE_PATH, 'utf8')) as { songs?: unknown[][] };
@@ -350,20 +356,35 @@ async function main() {
       const arrangement = inferArrangement(verified.title, target);
       const presentation = inferPresentation(verified.title, target);
 
-      const row: ResearchedWordVideoRow = [
-        candidate.youtubeId,
-        verified.title,
-        verified.author,
-        target.language,
-        target.languageCode,
-        target.region,
-        arrangement,
-        presentation,
-        canonicalWordEvidence,
-        candidate.durationSeconds,
-        today,
-        ...(candidate.views ? [undefined, candidate.views] as [undefined, number] : []),
-      ];
+      const row: ResearchedWordVideoRow = candidate.views
+        ? [
+          candidate.youtubeId,
+          verified.title,
+          verified.author,
+          target.language,
+          target.languageCode,
+          target.region,
+          arrangement,
+          presentation,
+          canonicalWordEvidence,
+          candidate.durationSeconds,
+          today,
+          undefined,
+          candidate.views,
+        ]
+        : [
+          candidate.youtubeId,
+          verified.title,
+          verified.author,
+          target.language,
+          target.languageCode,
+          target.region,
+          arrangement,
+          presentation,
+          canonicalWordEvidence,
+          candidate.durationSeconds,
+          today,
+        ];
 
       existingIds.add(candidate.youtubeId);
       additions.push(row);

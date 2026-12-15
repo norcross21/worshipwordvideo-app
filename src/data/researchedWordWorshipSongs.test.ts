@@ -13,17 +13,23 @@ describe('researched worship word videos', () => {
   });
 
   it('retains exact source evidence and clear format labels', () => {
+    const now = Date.now();
+    const invalid: string[] = [];
     for (const song of RESEARCHED_WORD_WORSHIP_SONGS) {
-      expect(song.youtubeId).toMatch(/^[A-Za-z0-9_-]{11}$/);
-      expect(song.title.trim().length).toBeGreaterThan(3);
-      expect(song.sourceChannel?.trim().length).toBeGreaterThan(0);
-      expect(song.wordEvidence?.trim().length).toBeGreaterThan(2);
-      expect(song.qualityCheckedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      const reviewedAt = Date.parse(`${song.qualityCheckedOn}T00:00:00Z`);
-      expect(Number.isNaN(reviewedAt)).toBe(false);
-      expect(reviewedAt).toBeLessThanOrEqual(Date.now());
-      expect(song.arrangement).toBeTruthy();
-      expect(song.languagePresentation).toBeTruthy();
+      if (!/^[A-Za-z0-9_-]{11}$/.test(song.youtubeId)) invalid.push(`${song.id}: invalid youtubeId`);
+      if (song.title.trim().length <= 3) invalid.push(`${song.id}: short title`);
+      if (!song.sourceChannel?.trim()) invalid.push(`${song.id}: missing sourceChannel`);
+      if ((song.wordEvidence?.trim().length ?? 0) <= 2) invalid.push(`${song.id}: missing wordEvidence`);
+      if (!song.qualityCheckedOn || !/^\d{4}-\d{2}-\d{2}$/.test(song.qualityCheckedOn)) {
+        invalid.push(`${song.id}: invalid qualityCheckedOn`);
+      } else {
+        const reviewedAt = Date.parse(`${song.qualityCheckedOn}T00:00:00Z`);
+        if (Number.isNaN(reviewedAt) || reviewedAt > now) invalid.push(`${song.id}: future/invalid reviewedAt`);
+      }
+      if (!song.arrangement) invalid.push(`${song.id}: missing arrangement`);
+      if (!song.languagePresentation) invalid.push(`${song.id}: missing languagePresentation`);
+      if (invalid.length >= 10) break;
     }
+    expect(invalid).toEqual([]);
   });
 });

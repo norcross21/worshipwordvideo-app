@@ -4,7 +4,7 @@ import { relative, resolve, sep } from 'node:path';
 const SITE = 'https://www.worshipwordvideo.org';
 const ROOT = process.cwd();
 const PUBLIC_DIR = resolve(ROOT, 'public');
-const GENERATED_SECTIONS = ['languages', 'arrangements', 'seasons', 'formats', 'songs', 'hymnals', 'occasions', 'translations', 'top-songs', 'videos', 'guides', 'about', 'embed-widget'];
+const GENERATED_SECTIONS = ['languages', 'arrangements', 'seasons', 'formats', 'songs', 'hymnals', 'occasions', 'translations', 'top-songs', 'videos', 'guides', 'about', 'legal', 'embed-widget'];
 
 async function findIndexPages(directory: string): Promise<string[]> {
   const pages: string[] = [];
@@ -204,7 +204,7 @@ for (const requiredTag of ['thumbnail_loc', 'title', 'description', 'player_loc'
   if (count !== videoSitemapUrls.size) errors.push(`video sitemap: every entry must contain video:${requiredTag}`);
 }
 if (!robots.includes(`Sitemap: ${SITE}/video-sitemap.xml`)) errors.push('robots.txt: video sitemap declaration is missing');
-for (const parameter of ['q', 'language', 'season', 'arrangement', 'presentation']) {
+for (const parameter of ['q', 'language', 'season', 'arrangement', 'presentation', 'legal', 'controller', 'stats']) {
   for (const separator of ['?', '&']) {
     const rule = `Disallow: /*${separator}${parameter}=`;
     if (!robots.includes(rule)) errors.push(`robots.txt: legacy finder rule is missing: ${rule}`);

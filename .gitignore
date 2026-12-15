@@ -13,6 +13,7 @@ node_modules
 public/catalogue/worship-songs.json
 public/catalogue/worship-songs-starter.json
 public/catalogue/familiar-song-families.json
+public/catalogue/languages/
 dist
 dist-ssr
 *.tsbuildinfo
@@ -26,6 +27,7 @@ public/formats/
 public/songs/
 public/videos/
 public/about/
+public/legal/
 public/guides/
 public/hymnals/
 public/occasions/

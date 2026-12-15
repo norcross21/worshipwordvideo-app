@@ -35,7 +35,6 @@
     "catalogue:song-families": "tsx scripts/report-song-families.ts"
   },
   "dependencies": {
-    "@supabase/supabase-js": "2.112.3",
     "lucide-react": "^0.469.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

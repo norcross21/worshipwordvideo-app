@@ -21,6 +21,7 @@ import {
 import {
   loadRuntimeSongLibrary,
   loadRuntimeStarterLibrary,
+  loadRuntimeLanguageLibrary,
   languageFilterOptionsForSongs,
   languageFiltersForSongs,
   getApprovedRuntimeVideos,
@@ -236,17 +237,31 @@ export function SongLibraryDashboard({
     setCatalogueLoading(true);
     setCatalogueHydrating(false);
     setCatalogueError('');
-    void loadRuntimeStarterLibrary()
-      .then((starter) => {
+    const starterRequest = loadRuntimeStarterLibrary();
+    const languageShardRequest = initialLanguage !== 'all'
+      ? loadRuntimeLanguageLibrary(initialLanguage).catch(() => null)
+      : Promise.resolve(null);
+    void Promise.all([starterRequest, languageShardRequest])
+      .then(([starter, shard]) => {
         if (!active) return;
+        let combined = starter;
+        if (shard && shard.length > 0) {
+          const seen = new Set(shard.map((song) => song.id));
+          combined = [...shard, ...starter.filter((song) => !seen.has(song.id))];
+        }
         if (!fullCatalogueLoadedRef.current) {
           startTransition(() => {
-            setSongs(starter);
+            setSongs(combined);
             setCatalogueLoading(false);
             setCatalogueComplete(false);
           });
         }
-        if (hasInitialFinderRequest || initialFilter !== 'all') requestFullCatalogue();
+        const linkedVideoInLoaded = !requestedVideo || combined.some((song) => song.youtubeId === requestedVideo);
+        const needsFullImmediately = (
+          initialFilter !== 'all'
+          || (hasInitialFinderRequest && (!shard || !linkedVideoInLoaded || Boolean(initialSearchQuery)))
+        );
+        if (needsFullImmediately) requestFullCatalogue();
       })
       .catch(() => {
         if (!active || fullCatalogueLoadedRef.current) return;

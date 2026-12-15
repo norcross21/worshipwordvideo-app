@@ -60,7 +60,9 @@ function LoadingPanel({ label = 'Loading Worship Word Video…' }: { label?: str
 
 function MainApp() {
   const [initialPlanning] = useState(restorePlanningState);
-  const controller = new URLSearchParams(window.location.search).get('controller');
+  const initialParams = new URLSearchParams(window.location.search);
+  const controller = initialParams.get('controller');
+  const showSearchStats = initialParams.get('stats') === '1';
   const [activeTab, setActiveTab] = useState<'all' | 'playlist'>(controller === 'plan' ? 'playlist' : 'all');
   const [queue, setQueue] = useState<WorshipQueueItem[]>(initialPlanning.queue);
   const [activeService, setActiveService] = useState<SavedService | null>(initialPlanning.activeService);
@@ -336,7 +338,7 @@ function MainApp() {
 
       <footer className="app-footer">
         <div className="app-footer__container">
-          <p>© {new Date().getFullYear()} Worship Word Video (<a href="https://worshipwordvideo.org" target="_blank" rel="noreferrer">worshipwordvideo.org</a>) — UK Hymn &amp; Worship Lyric Video Finder for Churches.</p>
+          <p>© {new Date().getFullYear()} Worship Word Video (<a href="https://www.worshipwordvideo.org/">worshipwordvideo.org</a>) — UK Hymn &amp; Worship Lyric Video Finder for Churches.</p>
           <p className="app-footer__sub">The catalogue is available without charge. Videos are provided by YouTube and remain subject to YouTube's own terms.</p>
           <p className="app-footer__kairos">Optional charity support: <a href="https://operations.kairoshousing.org.uk/donate" target="_blank" rel="noreferrer">Kairos Housing — Rebuilding lives with dignity</a></p>
           <div className="app-footer__legal-links">
@@ -353,12 +355,13 @@ function MainApp() {
             <a href="/guides/">Church guides</a>
             <a href="/embed-widget/">Embed on church site</a>
             <a href="/about/">About &amp; catalogue method</a>
+            <a href="/legal/">Legal &amp; copyright</a>
             <a href="https://www.youtube.com/@worshipwordvideo" target="_blank" rel="noreferrer">YouTube channel</a>
             <a href={contactMailto('enquiry')}>Contact: {PUBLIC_CONTACT_EMAIL}</a>
             <button type="button" onClick={() => setShowLegalModal(true)}>Terms, Privacy &amp; Copyright</button>
             <a href={contactMailto('content report')}>Report a content concern</a>
           </div>
-          <SearchClicksBadge />
+          {showSearchStats && <SearchClicksBadge />}
         </div>
       </footer>
     </div>

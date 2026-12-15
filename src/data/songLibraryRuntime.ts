@@ -76,6 +76,16 @@ interface CompactRuntimeCatalogue {
 
 let cataloguePromise: Promise<WorshipSong[]> | null = null;
 let starterCataloguePromise: Promise<WorshipSong[]> | null = null;
+const languageShardPromises = new Map<string, Promise<WorshipSong[]>>();
+
+export function languageShardSlug(language: string): string {
+  return canonicalLanguageName(language)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
 
 function readStoredValue<T>(key: string, fallback: T): T {
   try {
@@ -169,6 +179,21 @@ export function loadRuntimeStarterLibrary(): Promise<WorshipSong[]> {
       throw error;
     });
   return starterCataloguePromise;
+}
+
+/** Load a compact single-language shard so deep links from language pages stay fast on mobile. */
+export function loadRuntimeLanguageLibrary(language: string): Promise<WorshipSong[]> {
+  const slug = languageShardSlug(language);
+  if (!slug) return Promise.resolve([]);
+  const cached = languageShardPromises.get(slug);
+  if (cached) return cached;
+  const promise = fetchCatalogue(`/catalogue/languages/${slug}.json`)
+    .catch((error: unknown) => {
+      languageShardPromises.delete(slug);
+      throw error;
+    });
+  languageShardPromises.set(slug, promise);
+  return promise;
 }
 
 /** Load the complete catalogue once, then retain the decoded search index for this visit. */

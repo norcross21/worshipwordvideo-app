@@ -80,32 +80,3 @@ export function recordUsageEvent(eventName: UsageEventName, oncePerSessionKey?: 
   if (dedupeKey && (sessionEvents.has(dedupeKey) || pendingEvents.has(dedupeKey))) return;
   void sendUsageEvent(eventName, dedupeKey);
 }
-
-export interface UsageMetrics {
-  days: number;
-  totals: {
-    visits: number;
-    browser_sessions: number;
-    signed_in_sessions: number;
-    searches: number;
-    language_filters: number;
-    video_previews: number;
-    playlist_adds: number;
-    projection_opens: number;
-    services_created: number;
-  };
-  daily: Array<{
-    date: string;
-    browser_sessions: number;
-    visits: number;
-    video_previews: number;
-  }>;
-}
-
-export async function loadAdminUsageMetrics(days: number): Promise<UsageMetrics> {
-  const { supabase } = await import('./supabase');
-  if (!supabase) throw new Error('Usage metrics are unavailable.');
-  const { data, error } = await supabase.rpc('get_admin_usage_metrics', { days_back: days });
-  if (error) throw error;
-  return data as UsageMetrics;
-}
