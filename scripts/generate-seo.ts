@@ -458,12 +458,12 @@ const LANGUAGE_SEO: Record<string, LanguageSeoEntry> = {
     terms: ['gospel'],
     listIntent: true,
     nativeTerms: 'sere ni lotu and Viti gospel',
-    title: 'Fijian Gospel & Worship Songs with Lyrics | Fiji List',
+    title: 'Fijian Gospel Songs & Worship Lyrics | Free Videos & List',
     // The titles named here are the Fijian songs searchers ask for by name;
     // all three are in the catalogue. Revisit if any upload is ever removed.
-    description: 'Free printable list of {count} Fijian gospel songs with lyrics, including Sa Ka Talei, Sau Levu Dina Na Loloma and Jisu Au Sa Lako Mai. Watch free for church.',
-    heading: 'Fijian gospel and worship songs with lyrics',
-    schemaName: 'Fijian gospel and worship songs with lyrics',
+    description: 'Watch {count} Fijian gospel songs & worship videos with lyrics — including Sa Ka Talei, Sau Levu Dina Na Loloma & Jisu Au Sa Lako Mai. Free printable church list.',
+    heading: 'Fijian gospel songs and worship videos with lyrics',
+    schemaName: 'Fijian gospel songs and worship videos with lyrics',
     lead: 'Browse {count} Fijian gospel songs, Fijian Methodist hymns (FMHB) and worship videos with words on screen or English translation.',
     intentSection: '<section class="seo-section"><h2>Choosing a Fijian gospel lyric video</h2><p>Find Fijian gospel songs with lyrics, Fijian hymns (sere ni lotu) and sing-along karaoke videos — including popular searches such as <em>Sa Ka Talei</em>, <em>Sau Levu Dina Na Loloma</em> and <em>Jisu Au Sa Lako Mai</em>. For congregational singing, look for Fijian vocals with Fijian words; for a service shared with English speakers, compare the English-subtitle and bilingual options below.</p><p>Preview the lettering, pace and arrangement on your church screen. A choir performance may suit listening or reflection, while a clear lyric recording may be easier for everyone to sing along with.</p></section>',
   },
@@ -480,7 +480,8 @@ const LANGUAGE_SEO: Record<string, LanguageSeoEntry> = {
     terms: ['praise', 'gospel'],
     listIntent: true,
     nativeTerms: 'ennyimba z’okutendereza and Tukutendereza',
-    description: 'Free printable PDF list of {count} Luganda praise & worship songs with lyrics, Church of Uganda hymns and gospel videos. Preview free, no sign-up.',
+    title: 'List of Luganda Praise & Worship Songs with Lyrics (Free)',
+    description: 'Complete list of {count} Luganda praise & worship songs with lyrics, Church of Uganda hymns and gospel videos. Watch & print free for church, no sign-up.',
     traditions: 'Anglican / Church of Uganda hymns, Catholic and SDA songbook videos, contemporary praise and Luganda gospel songs',
   },
   Chichewa: {
@@ -529,10 +530,10 @@ const LANGUAGE_SEO: Record<string, LanguageSeoEntry> = {
     terms: ['praise', 'gospel'],
     listIntent: true,
     nativeTerms: 'Akan Twi and Ghanaian gospel',
-    title: 'Twi & English Worship Songs with Lyrics | Ghana List',
-    description: 'Free printable list of {count} Ghanaian Twi & English worship songs with lyrics, Pentecostal praise and gospel videos for church. Watch free, no sign-up.',
-    heading: 'Twi and English worship songs with lyrics',
-    schemaName: 'Twi and English worship songs with lyrics',
+    title: 'Twi Worship Songs List & Lyrics (Twi & English Videos)',
+    description: 'Complete list of {count} Ghanaian Twi & English worship songs with lyrics, Pentecostal praise and gospel videos for church. Watch & print free, no sign-up.',
+    heading: 'Twi worship songs list with Twi and English lyrics',
+    schemaName: 'Twi worship songs list with Twi and English lyrics',
     lead: 'Explore {count} playable Ghanaian Twi worship songs, Pentecostal praise and bilingual Twi-English gospel videos with words or English subtitles on screen.',
     intentSection: '<section class="seo-section"><h2>Worship songs in Twi and English for Ghanaian churches</h2><p>Browse the complete list of {count} Twi worship and gospel lyric videos below — including Pentecostal praise, Ghanaian church worship and Twi songs with English subtitles or bilingual words so mixed congregations can sing together.</p><p>Use the uploader titles and presentation filters to compare Twi-only lyrics with English-subtitled recordings before previewing the exact video for your service.</p></section>',
   },
@@ -1703,6 +1704,48 @@ const GUIDE_FAQS: Record<string, FaqEntry[]> = {
       answer: 'No. Worship Word Video is a free search and playlist-planning directory pointing to public YouTube uploads. Confirming music, performance, projection, recording and streaming permissions (such as CCLI, PRS or PPL) always remains each church’s own responsibility.',
     },
   ],
+  '/guides/free-propresenter-alternative-for-small-churches/': [
+    {
+      question: 'Can Worship Word Video replace ProPresenter or EasyWorship in a small church?',
+      answer: 'If your church has no live band and mainly needs to search playable worship lyric videos, arrange a Sunday running order, trim intros/outros and project cleanly onto a second screen without YouTube clutter, yes — Worship Word Video does that free in any browser with no installation or subscription. Churches with live worship bands who need custom multi-layer slides, stage confidence monitors or Scripture-slide decks may still prefer ProPresenter, EasyWorship or FreeShow.',
+    },
+    {
+      question: 'Does Worship Word Video require installing software or creating a church account?',
+      answer: 'No. Everything runs directly in Chrome, Edge, Safari or Firefox on your church laptop. Service plans and start/stop trim times are saved locally in your browser so volunteers can start immediately with zero login.',
+    },
+    {
+      question: 'How does second-screen projection work without paid church presentation software?',
+      answer: 'Plug your church projector or TV into your laptop in Extend mode, add songs to your service plan in one click, and press Present from start or Send to screen. Your congregation sees only the clean full-screen video while your running order and Next button stay private on your laptop.',
+    },
+  ],
+  '/guides/hymn-videos-for-care-homes-and-dementia-friendly-services/': [
+    {
+      question: 'What kind of hymn videos work best for care homes and dementia-friendly worship?',
+      answer: 'Traditional, unhurried hymns with large, high-contrast lyrics on a calm background work best — especially familiar classics like Abide with Me, Amazing Grace, The Lord’s My Shepherd, All Things Bright and Beautiful and How Great Thou Art. Avoid fast camera cuts, flashing backgrounds or busy modern concert lighting.',
+    },
+    {
+      question: 'Can care-home chaplains and activity coordinators save a reusable hymn playlist?',
+      answer: 'Yes. Tap + on any hymn in Worship Word Video to build a named service playlist (for example, "Tuesday Care Home Hymns") saved on your laptop or tablet with no account needed, and trim any long spoken intros so singing starts smoothly.',
+    },
+    {
+      question: 'Do care-home services still need to check music permissions?',
+      answer: 'Yes. Worship Word Video is a free search and planning directory pointing to public YouTube uploads. Care homes and visiting chaplains should check any local PRS/PPL, CCLI or venue licensing requirements for public playback.',
+    },
+  ],
+  '/guides/lent-and-holy-week-worship-lyric-videos/': [
+    {
+      question: 'Which worship lyric videos fit Ash Wednesday, Lent and Good Friday services?',
+      answer: 'Reflective, unhurried hymns and cross-centred songs work especially well across Lent and Holy Week — including When I Survey the Wondrous Cross, There Is a Green Hill Far Away, My Song Is Love Unknown, Before the Throne of God Above and In Christ Alone.',
+    },
+    {
+      question: 'How can small churches without an organist plan all of Holy Week in advance?',
+      answer: 'Create separate named service plans in Worship Word Video for Palm Sunday, Maundy Thursday, Good Friday and Easter Sunday. Each plan saves locally on your laptop so volunteers can preview every verse, set tidy start/stop times and rehearse transitions days ahead.',
+    },
+    {
+      question: 'Can we find Lent and Holy Week hymns by hymn-book number?',
+      answer: 'Yes. Browse Worship Word Video’s 11 indexed church hymn books — including Ancient & Modern, Singing the Faith, Mission Praise and Songs of Fellowship — or search by hymn number directly from the homepage.',
+    },
+  ],
 };
 
 const WALKTHROUGH_VIDEO_SECTION = `<section class="seo-section"><h2>2-minute walkthrough: Worship Word Video in action</h2><p>Watch how Pastor Stephen Norcross uses Worship Word Video to search 73,000+ lyric videos, build a Sunday queue, and project cleanly onto a second church screen with no musicians or paid software required.</p><div class="seo-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/UXrDVjIyy8k" title="Free Way to Project Worship Lyric Videos on a Second Screen in Church (No ProPresenter)" width="1280" height="720" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p style="margin-top:12px"><a class="seo-text-link" href="https://youtu.be/UXrDVjIyy8k" target="_blank" rel="noopener noreferrer">Watch on YouTube (@worshipwordvideo) →</a></p></section>`;
@@ -1892,6 +1935,52 @@ const GUIDE_PAGE_DEFINITIONS: SeoPage[] = [
       { '@type': 'Article', '@id': `${SITE}/guides/free-church-worship-playlist-maker/#article`, headline: 'Free church worship playlist maker and lyric video projector', description: 'How small churches and volunteer AV teams can plan reusable YouTube worship playlists and project cleanly for free with no subscription.', mainEntityOfPage: `${SITE}/guides/free-church-worship-playlist-maker/`, datePublished: '2026-12-12', dateModified: LAST_MODIFIED, image: `${SITE}/og-cover.png`, author: { '@id': `${SITE}/#organization` }, publisher: { '@id': `${SITE}/#organization` } },
       walkthroughVideoSchema('/guides/free-church-worship-playlist-maker/'),
       breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides/' }, { name: 'Free playlist maker', path: '/guides/free-church-worship-playlist-maker/' }]),
+    ],
+  },
+  {
+    path: '/guides/free-propresenter-alternative-for-small-churches/',
+    title: 'Free ProPresenter Alternative for Small Churches (No Install)',
+    description: 'Looking for a free ProPresenter or EasyWorship alternative for a small church without a band? Search 73,000+ lyric videos and project on a second screen free.',
+    openGraphType: 'article',
+    body: `<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/guides/">Guides</a><span>›</span><span>Free ProPresenter alternative</span></nav>
+    <article class="seo-hero"><p class="seo-eyebrow">Small-church presentation guide</p><h1>Free ProPresenter alternative for small churches without a band</h1><p class="seo-lead">Full church presentation suites like ProPresenter and EasyWorship are built for multi-camera production teams and live bands — often costing hundreds of pounds a year and hours of volunteer training. If your congregation simply needs to sing hymns and worship songs with clear words on screen, you can run every Sunday free in one browser tab.</p><div class="seo-actions"><a class="seo-button" href="/#main-content">Open the free worship studio</a><a class="seo-button seo-button--quiet" href="/guides/second-screen-church-projection/">Second-screen setup guide</a></div></article>
+    ${WALKTHROUGH_VIDEO_SECTION}
+    <section class="seo-section"><h2>When Worship Word Video is the simplest free alternative</h2><ul><li><strong>No worship band or organist:</strong> every entry pairs singable music with readable on-screen words across <a href="/hymnals/">11 indexed church hymn books</a> and <a href="/languages/">105+ named languages</a>.</li><li><strong>Zero installation, zero login:</strong> volunteers open the website on any Windows, Mac or Chromebook laptop — no licence keys, dongles or software updates before Sunday morning.</li><li><strong>One-click Sunday queue &amp; trimming:</strong> click <strong>+</strong> on any song to build a service plan, trim long YouTube intros or trailing silence, and test the whole order in minutes.</li><li><strong>Clean second-screen church output:</strong> the projector displays only the clean full-screen video while your running order, Next button and Blank Screen control stay private on your laptop.</li></ul></section>
+    <section class="seo-section"><h2>Honest comparison: when you still need a slide presenter</h2><p>Worship Word Video focuses on playable YouTube lyric videos rather than building custom PowerPoint-style sermon slides or live-band chord/confidence monitors. If your church runs live musicians and needs custom announcement slides alongside YouTube playback, open-source tools like FreeShow or WorshipTools Presenter pair well alongside <a href="/#main-content">Worship Word Video</a>. As always, preview every video completely and maintain your church’s CCLI, PRS or local music licences.</p></section>`,
+    schema: [
+      { '@type': 'Article', '@id': `${SITE}/guides/free-propresenter-alternative-for-small-churches/#article`, headline: 'Free ProPresenter alternative for small churches without a band', description: 'How small churches without live musicians can search 73,000+ worship lyric videos and project cleanly on a second screen for free without ProPresenter or EasyWorship.', mainEntityOfPage: `${SITE}/guides/free-propresenter-alternative-for-small-churches/`, datePublished: '2026-12-22', dateModified: LAST_MODIFIED, image: `${SITE}/og-cover.png`, author: { '@id': `${SITE}/#organization` }, publisher: { '@id': `${SITE}/#organization` } },
+      walkthroughVideoSchema('/guides/free-propresenter-alternative-for-small-churches/'),
+      breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides/' }, { name: 'Free ProPresenter alternative', path: '/guides/free-propresenter-alternative-for-small-churches/' }]),
+    ],
+  },
+  {
+    path: '/guides/hymn-videos-for-care-homes-and-dementia-friendly-services/',
+    title: 'Hymn Videos with Large Lyrics for Care Homes & Dementia Worship',
+    description: 'Free traditional hymn lyric videos for care-home services, chaplains and dementia-friendly worship — calm pacing, readable words and 1-click playlists.',
+    openGraphType: 'article',
+    body: `<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/guides/">Guides</a><span>›</span><span>Care homes &amp; dementia worship</span></nav>
+    <article class="seo-hero"><p class="seo-eyebrow">Chaplaincy &amp; care-home worship</p><h1>Hymn videos with large lyrics for care homes and dementia-friendly services</h1><p class="seo-lead">Familiar hymns often unlock deep memory, comfort and joy for older residents and people living with dementia — even when a care home or visiting chaplain does not have a pianist available.</p><div class="seo-actions"><a class="seo-button" href="/arrangements/traditional-hymn/">Browse traditional hymns</a><a class="seo-button seo-button--quiet" href="/hymnals/">Browse 11 hymn books</a></div></article>
+    ${HYMNALS_VIDEO_SECTION}
+    <section class="seo-section"><h2>What makes a hymn video dementia-friendly?</h2><ol><li><strong>Large, high-contrast words:</strong> preview each upload on the lounge TV or projector first and pick calm backgrounds with clear white-on-dark or dark-on-light lettering.</li><li><strong>Unhurried, steady tempo:</strong> organ, piano or warm choral settings with a clear vocal lead are far easier for older voices to follow than fast concert arrangements.</li><li><strong>Timeless, well-loved hymns:</strong> start with deeply familiar songs such as <a href="/songs/amazing-grace/">Amazing Grace</a>, <em>Abide with Me</em>, <em>The Lord’s My Shepherd</em>, <em>All Things Bright and Beautiful</em>, <em>Love Divine, All Loves Excelling</em> and <a href="/songs/how-great-thou-art/">How Great Thou Art</a>.</li><li><strong>Tidy starts and calm endings:</strong> use Worship Word Video’s built-in trim controls to skip spoken YouTube introductions or loud promo endings before connecting to the lounge screen.</li></ol></section>
+    <section class="seo-section"><h2>Save a reusable care-home service playlist in one click</h2><p>Tap <strong>+</strong> on four or five favourite hymns to build a reusable 20-minute service plan saved right in your browser (no login required). Connect a laptop via HDMI to the care-home television in Extend mode and click <strong>Present from start</strong> so residents see only the calm full-screen hymn words while you control pauses and transitions privately.</p></section>`,
+    schema: [
+      { '@type': 'Article', '@id': `${SITE}/guides/hymn-videos-for-care-homes-and-dementia-friendly-services/#article`, headline: 'Hymn videos with large lyrics for care homes and dementia-friendly services', description: 'Practical guide for care-home chaplains and volunteers choosing calm, readable traditional hymn lyric videos and building 1-click playlists.', mainEntityOfPage: `${SITE}/guides/hymn-videos-for-care-homes-and-dementia-friendly-services/`, datePublished: '2026-12-22', dateModified: LAST_MODIFIED, image: `${SITE}/og-cover.png`, author: { '@id': `${SITE}/#organization` }, publisher: { '@id': `${SITE}/#organization` } },
+      walkthroughVideoSchema('/guides/hymn-videos-for-care-homes-and-dementia-friendly-services/', '6JU8Xw1WAGI'),
+      breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides/' }, { name: 'Care homes & dementia worship', path: '/guides/hymn-videos-for-care-homes-and-dementia-friendly-services/' }]),
+    ],
+  },
+  {
+    path: '/guides/lent-and-holy-week-worship-lyric-videos/',
+    title: 'Lent, Ash Wednesday & Holy Week Worship Lyric Videos for Churches',
+    description: 'Plan Ash Wednesday, Lent, Palm Sunday, Maundy Thursday and Good Friday services without musicians using free hymn and worship lyric videos.',
+    openGraphType: 'article',
+    body: `<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/guides/">Guides</a><span>›</span><span>Lent &amp; Holy Week</span></nav>
+    <article class="seo-hero"><p class="seo-eyebrow">Seasonal church worship guide</p><h1>Lent, Ash Wednesday and Holy Week worship lyric videos</h1><p class="seo-lead">Midweek Lent reflections, Ash Wednesday services and Good Friday meditations are often the hardest services to find an organist or worship band for. Prepare calm, reverent lyric videos in advance with one-click service playlists.</p><div class="seo-actions"><a class="seo-button" href="/seasons/lent-and-holy-week/">Browse Lent &amp; Holy Week videos</a><a class="seo-button seo-button--quiet" href="/guides/easter-hymns-and-worship-lyric-videos/">Easter hymns guide</a></div></article>
+    <section class="seo-section"><h2>Song ideas across the Lent and Holy Week journey</h2><ul><li><strong>Ash Wednesday &amp; Sundays in Lent:</strong> reflective hymns of penitence and trust such as <em>Forty Days and Forty Nights</em>, <em>Lord Jesus, Think on Me</em>, <em>Just As I Am</em> and <em>Before the Throne of God Above</em>.</li><li><strong>Palm Sunday:</strong> celebratory processional hymns like <em>All Glory, Laud and Honour</em> and <em>Ride On, Ride On in Majesty</em>, searchable across <a href="/hymnals/">11 indexed church hymn books</a>.</li><li><strong>Maundy Thursday &amp; Good Friday:</strong> cross-centred hymns and calm acoustic or choral versions of <em>When I Survey the Wondrous Cross</em>, <em>There Is a Green Hill Far Away</em>, <em>My Song Is Love Unknown</em> and <a href="/songs/in-christ-alone/">In Christ Alone</a>.</li><li><strong>Multilingual Holy Week gatherings:</strong> explore <a href="/translations/">worship videos with English subtitles</a> so visitors and sanctuary communities can pray and sing together in their heart language.</li></ul></section>
+    <section class="seo-section"><h2>Keep reflective moments distraction-free</h2><p>During quiet Holy Week services, nothing breaks the atmosphere faster than a loud YouTube end screen or visible browser tabs. Use the built-in trim editor to fade cleanly out at the end of the final amen, keep <strong>Auto-next</strong> switched off for space between readings, and project through the clean <a href="/guides/second-screen-church-projection/">second-screen window</a>.</p></section>`,
+    schema: [
+      { '@type': 'Article', '@id': `${SITE}/guides/lent-and-holy-week-worship-lyric-videos/#article`, headline: 'Lent, Ash Wednesday and Holy Week worship lyric videos', description: 'Practical guide for small churches planning Ash Wednesday, Lent, Palm Sunday and Good Friday services using free worship lyric videos.', mainEntityOfPage: `${SITE}/guides/lent-and-holy-week-worship-lyric-videos/`, datePublished: '2026-12-22', dateModified: LAST_MODIFIED, image: `${SITE}/og-cover.png`, author: { '@id': `${SITE}/#organization` }, publisher: { '@id': `${SITE}/#organization` } },
+      breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides/' }, { name: 'Lent & Holy Week', path: '/guides/lent-and-holy-week-worship-lyric-videos/' }]),
     ],
   },
 ];

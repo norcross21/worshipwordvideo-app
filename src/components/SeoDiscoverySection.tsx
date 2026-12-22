@@ -96,7 +96,10 @@ export function SeoDiscoverySection() {
           <a href="/top-songs/">Top 10 chart →</a>
           <a href="/languages/">All languages →</a>
           <a href="/hymnals/">11 Hymn books →</a>
-          <a href="/guides/christmas-carols-and-worship-lyric-videos/">Christmas carols guide →</a>
+          <a href="/guides/free-propresenter-alternative-for-small-churches/">Free ProPresenter alternative →</a>
+          <a href="/guides/hymn-videos-for-care-homes-and-dementia-friendly-services/">Care-home &amp; dementia hymns →</a>
+          <a href="/guides/lent-and-holy-week-worship-lyric-videos/">Lent &amp; Holy Week guide →</a>
+          <a href="/guides/easter-hymns-and-worship-lyric-videos/">Easter hymns guide →</a>
           <a href="/guides/free-church-worship-playlist-maker/">Free playlist maker →</a>
           <a href="/songs/">Well-known songs →</a>
           <a href="/videos/">Verified videos →</a>

@@ -1,7 +1,7 @@
 {
   "/": {
-    "hash": "b5988ad80edbe22f58f27c2692ada3f260a362bf",
-    "lastModified": "2026-12-15"
+    "hash": "5b8cfef74a812277b2345098e0a12c65086a872c",
+    "lastModified": "2026-12-22"
   },
   "/about/": {
     "hash": "c6ccf50d61354aefcb47565b2b1dd997598c6f8a",
@@ -88,8 +88,8 @@
     "lastModified": "2026-12-14"
   },
   "/guides/": {
-    "hash": "d409932c35c440297605937f8ad5bef605905e4f",
-    "lastModified": "2026-12-12"
+    "hash": "2f782b2cb43940ff193eeac1e9c6a562e3158bfd",
+    "lastModified": "2026-12-22"
   },
   "/guides/christmas-carols-and-worship-lyric-videos/": {
     "hash": "0042ad4c25e6dc37aaedc55ab3bbf8a0d94e3635",
@@ -106,6 +106,18 @@
   "/guides/free-church-worship-playlist-maker/": {
     "hash": "22a63f7b99fb4c18b90f0456924dd30ea8988db2",
     "lastModified": "2026-12-14"
+  },
+  "/guides/free-propresenter-alternative-for-small-churches/": {
+    "hash": "155c9017d189a184148312755a5e3433a5813571",
+    "lastModified": "2026-12-22"
+  },
+  "/guides/hymn-videos-for-care-homes-and-dementia-friendly-services/": {
+    "hash": "6c44ff2357c8c15f8d96165b8cd000249c64f1d3",
+    "lastModified": "2026-12-22"
+  },
+  "/guides/lent-and-holy-week-worship-lyric-videos/": {
+    "hash": "09ef1d0331b9d3b85a0b68828c01cda7bf716194",
+    "lastModified": "2026-12-22"
   },
   "/guides/multilingual-worship/": {
     "hash": "84c3f824cf33c5600ca6ff6c4164fef0fa486fa9",
@@ -268,8 +280,8 @@
     "lastModified": "2026-12-14"
   },
   "/languages/fijian/": {
-    "hash": "37c7029227dfc002f16c465e543c3c302228f236",
-    "lastModified": "2026-12-15"
+    "hash": "c4dc6b6b3ced768ac8ad1e522e2b0344f16f10a3",
+    "lastModified": "2026-12-22"
   },
   "/languages/finnish/": {
     "hash": "ffd4c64177519445043a797e332e6607e438ce4b",
@@ -396,8 +408,8 @@
     "lastModified": "2026-12-15"
   },
   "/languages/luganda/": {
-    "hash": "791b87ea03faab41e55bf71c5867afeccf3b7759",
-    "lastModified": "2026-12-15"
+    "hash": "d9a9220b8d5ba1719747f546ecf851c96733b07f",
+    "lastModified": "2026-12-22"
   },
   "/languages/malay/": {
     "hash": "51883c95b2bb1f76bb406c33f4e29108392ea9e5",
@@ -560,8 +572,8 @@
     "lastModified": "2026-12-15"
   },
   "/languages/twi/": {
-    "hash": "caa70d2bb14c157603d664f10ffd6e4b9281e947",
-    "lastModified": "2026-12-15"
+    "hash": "054a2399b18017a2487c847395ad671c0bd4fdf0",
+    "lastModified": "2026-12-22"
   },
   "/languages/ukrainian-and-russian-mixed/": {
     "hash": "49cf4d84b61b4a0853cc071bbb3dc9ddec231bae",

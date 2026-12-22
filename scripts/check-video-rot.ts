@@ -38,6 +38,13 @@ const STARTER_BATCH_LIMIT = Number(process.env.ROT_CHECK_STARTER_LIMIT ?? 400);
 const MAX_DEAD_RATIO = 0.15;
 
 async function checkWatchPageEmbed(youtubeId: string): Promise<CheckOutcome> {
+  // Use YouTube's official oEmbed endpoint first: it accurately returns 200 for public
+  // embeddable videos and 401/403/404 for deleted, private, or embed-disabled uploads,
+  // without triggering datacenter-IP "LOGIN_REQUIRED" bot gates on CI runners.
+  const oembedOutcome = await checkOembed(youtubeId);
+  if (oembedOutcome === 'dead') return 'dead';
+  if (oembedOutcome === 'ok' && process.env.ROT_DEEP_WATCH_CHECK !== '1') return 'ok';
+
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
@@ -49,21 +56,22 @@ async function checkWatchPageEmbed(youtubeId: string): Promise<CheckOutcome> {
       redirect: 'follow',
       signal: controller.signal,
     });
-    if (response.status === 429 || response.status >= 500) return 'transient';
-    if (!response.ok) return 'transient';
+    if (response.status === 429 || response.status >= 500) return oembedOutcome;
+    if (!response.ok) return oembedOutcome;
     const html = await response.text();
-    if (!html.includes('ytInitialPlayerResponse')) return 'transient';
+    if (!html.includes('ytInitialPlayerResponse')) return oembedOutcome;
     const isPlayable = /"playabilityStatus":\{"status":"OK"/.test(html);
     const isEmbeddable = /"playableInEmbed":true/.test(html);
     if (isPlayable && isEmbeddable) return 'ok';
-    // Only mark confirmed dead if YouTube returned an explicit playabilityStatus block.
-    if (/"playabilityStatus":\{"status":"(?:ERROR|UNPLAYABLE|LOGIN_REQUIRED)"/.test(html)
+    // Never treat LOGIN_REQUIRED as dead: YouTube returns LOGIN_REQUIRED to cloud/CI IPs.
+    if (/"playabilityStatus":\{"status":"LOGIN_REQUIRED"/.test(html)) return oembedOutcome;
+    if (/"playabilityStatus":\{"status":"(?:ERROR|UNPLAYABLE)"/.test(html)
       || /"playableInEmbed":false/.test(html)) {
       return 'dead';
     }
-    return 'transient';
+    return oembedOutcome;
   } catch {
-    return 'transient';
+    return oembedOutcome;
   } finally {
     clearTimeout(timeout);
   }
