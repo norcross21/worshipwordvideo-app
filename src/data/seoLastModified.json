@@ -4,12 +4,12 @@
     "lastModified": "2026-12-22"
   },
   "/about/": {
-    "hash": "16a7b36fb1a1e681e2ceba0f8e9685f0cc8b731f",
-    "lastModified": "2026-12-22"
+    "hash": "6616972ef32633ce10f33c6de6fb4be0ab6e0244",
+    "lastModified": "2026-12-24"
   },
   "/arrangements/": {
-    "hash": "bad5bc304b0f6b681cd35b9515f61146aea497be",
-    "lastModified": "2026-12-22"
+    "hash": "2321cfef960e903a59e0e44a95363169d14683ad",
+    "lastModified": "2026-12-24"
   },
   "/arrangements/a-cappella/": {
     "hash": "85465d0d10ab6b0bf637b79296bf08f37598aa96",
@@ -32,8 +32,8 @@
     "lastModified": "2026-12-14"
   },
   "/arrangements/contemporary-worship/": {
-    "hash": "a15f711786b674a004bdf780af2a2fb44c51fac2",
-    "lastModified": "2026-12-22"
+    "hash": "b7b36a57a6c17a0f826e3c2048ce805b70078a55",
+    "lastModified": "2026-12-24"
   },
   "/arrangements/country-bluegrass/": {
     "hash": "47e965ec1f7c27bbfd2b43e75f41d2287e8f246f",
@@ -60,8 +60,8 @@
     "lastModified": "2026-12-14"
   },
   "/formats/": {
-    "hash": "650334d9cd426770b44e02cbe969078f1e9c918b",
-    "lastModified": "2026-12-22"
+    "hash": "ebffc5b9dd390098891c553a8a784771b621528f",
+    "lastModified": "2026-12-24"
   },
   "/formats/bilingual-worship-videos/": {
     "hash": "c745d623882cdd737cb9a57fbc1641bae42a7601",
@@ -76,12 +76,12 @@
     "lastModified": "2026-12-17"
   },
   "/formats/native-language-worship-with-lyrics/": {
-    "hash": "4ae79ab737a4f11c2d1a2a1ed03f1eb742004c40",
-    "lastModified": "2026-12-22"
+    "hash": "806cb496d24c90f2f86243dfe0632011e9436c7f",
+    "lastModified": "2026-12-24"
   },
   "/formats/native-worship-english-subtitles/": {
-    "hash": "bcbf8ee28642a99f10120db82459ef0acfbd039d",
-    "lastModified": "2026-12-22"
+    "hash": "11b7a4c533229711854b9c33164f657a9b91ef02",
+    "lastModified": "2026-12-24"
   },
   "/formats/worship-videos-with-words-or-subtitles/": {
     "hash": "d9d106aaf114afd33db80edd241ab722d467dc81",
@@ -188,8 +188,8 @@
     "lastModified": "2026-12-14"
   },
   "/languages/": {
-    "hash": "cc4f56fba6ddbc1c1d6309d5c615756d694c1fb4",
-    "lastModified": "2026-12-22"
+    "hash": "a29760845d3123b3091bc14cbec3c0a3dbb7b399",
+    "lastModified": "2026-12-24"
   },
   "/languages/afrikaans/": {
     "hash": "a41c0925209409eef34bbdc71f3b5925ce78e083",
@@ -208,8 +208,8 @@
     "lastModified": "2026-12-15"
   },
   "/languages/arabic/": {
-    "hash": "36a327c527608cf5ab5637a901957c330c01734e",
-    "lastModified": "2026-12-22"
+    "hash": "0a51ba34eed797e192de3c9468187a32aa5ef180",
+    "lastModified": "2026-12-24"
   },
   "/languages/armenian/": {
     "hash": "1fe2c54b610b743a74a51317d8c3117108fec2d3",
@@ -328,8 +328,8 @@
     "lastModified": "2026-12-15"
   },
   "/languages/hindi/": {
-    "hash": "e29fa476b9734811f22b76ec6573977ab47c55c6",
-    "lastModified": "2026-12-22"
+    "hash": "55a094f1f0e2452d8214571895f151f2942758bb",
+    "lastModified": "2026-12-24"
   },
   "/languages/hmong/": {
     "hash": "8625145bd72b2429dda26fec67c0434a5f3ed263",
@@ -460,16 +460,16 @@
     "lastModified": "2026-12-15"
   },
   "/languages/persian-farsi/": {
-    "hash": "1b29f9ff196254cd6507189ac5717be40a6dfa6c",
-    "lastModified": "2026-12-22"
+    "hash": "6dc5238e1a18c1fda6fdbadf6e7acf04aafddb57",
+    "lastModified": "2026-12-24"
   },
   "/languages/polish/": {
     "hash": "9c95d88259802bcaae8ceda3a4cffb612115239d",
     "lastModified": "2026-12-22"
   },
   "/languages/portuguese/": {
-    "hash": "690d5f6ba4c21c9c99f81bd59726db2ca0a1a128",
-    "lastModified": "2026-12-22"
+    "hash": "f28af424ff14cefaefebbd258bf6a39739d24079",
+    "lastModified": "2026-12-24"
   },
   "/languages/punjabi/": {
     "hash": "94f7158f0024dd5b2a8165286842e5da4ea6cbde",
@@ -1072,20 +1072,20 @@
     "lastModified": "2026-12-22"
   },
   "/translations/": {
-    "hash": "e325d208a778fe44fbd6306ac1d85891a3905fb9",
-    "lastModified": "2026-12-17"
+    "hash": "301155b6b83183c4ce6d15775803c05e9f473f46",
+    "lastModified": "2026-12-24"
   },
   "/translations/arabic/": {
-    "hash": "ae1069e8b99e7684df09b4d364508c9618d2e9b0",
-    "lastModified": "2026-12-14"
+    "hash": "ff2e7972e84d306bf8fe96b7d682b043b5546886",
+    "lastModified": "2026-12-24"
   },
   "/translations/french/": {
     "hash": "aa6e184d4e582a9f344e3fbc5e9af54376300c9c",
     "lastModified": "2026-12-17"
   },
   "/translations/hindi/": {
-    "hash": "d71c7c0c45f0349684c9675b98d457d0bd5e7378",
-    "lastModified": "2026-12-17"
+    "hash": "a5f1835b6f01be41e377aa66180adaafccbc16c5",
+    "lastModified": "2026-12-24"
   },
   "/translations/korean/": {
     "hash": "d24e6c1224791ab6526052d40c764490c5a20f93",
@@ -1100,8 +1100,8 @@
     "lastModified": "2026-12-17"
   },
   "/translations/persian-farsi/": {
-    "hash": "5e07332662052cb5146e4a622eaaa97cec74ccf2",
-    "lastModified": "2026-12-17"
+    "hash": "bda5134cae39f3e9d4f71959221df8c564108c95",
+    "lastModified": "2026-12-24"
   },
   "/translations/portuguese/": {
     "hash": "76deb742b3514c3b3d62dc8c511499515de5d4c4",
@@ -1148,8 +1148,8 @@
     "lastModified": "2026-12-22"
   },
   "/videos/10-000-reasons-bless-the-lord-persian-farsi-xmynnbyi/": {
-    "hash": "24be6218a986f0cf0759ea405902bb66fa9ddffa",
-    "lastModified": "2026-12-22"
+    "hash": "660eaf0f5cc099b2bda11a81ab88101622e72abd",
+    "lastModified": "2026-12-24"
   },
   "/videos/10-000-reasons-bless-the-lord-swahili-9nbgggpw/": {
     "hash": "4d2bec43d9154d1f9fb327beda1e84f5e9c8d074",
@@ -1256,8 +1256,8 @@
     "lastModified": "2026-12-22"
   },
   "/videos/come-jesus-come-persian-farsi-ftrwtxhc/": {
-    "hash": "b29203c7f2b5e512203ad18dfce9b8411cec7714",
-    "lastModified": "2026-12-22"
+    "hash": "f489767890cd7ef11e98f1a1ad10514f47626aee",
+    "lastModified": "2026-12-24"
   },
   "/videos/cornerstone-english-xzeu02ui/": {
     "hash": "c5c344a4151d98d152fc1a4f1aa006c182e47ea7",
@@ -1696,8 +1696,8 @@
     "lastModified": "2026-12-22"
   },
   "/videos/o-come-to-the-altar-portuguese-mregc4ew/": {
-    "hash": "4a1d2fb168fc8c295f0c73cbd391be37043a9ca0",
-    "lastModified": "2026-12-22"
+    "hash": "f126f2f23f1efeb7048e9ce174cf10eadb2a8c6c",
+    "lastModified": "2026-12-24"
   },
   "/videos/o-praise-the-name-anastasis-english-pifdpnkc/": {
     "hash": "4ce40144c7547605b1454929d5f992195fcac217",
@@ -1788,20 +1788,20 @@
     "lastModified": "2026-12-22"
   },
   "/videos/shine-jesus-shine-persian-farsi-sgxmqedq/": {
-    "hash": "e05ae6adf7a9bb397b2767308c62880208b0965f",
-    "lastModified": "2026-12-22"
+    "hash": "9915a28f239f2d65df008aa549f5aff794c22634",
+    "lastModified": "2026-12-24"
   },
   "/videos/shout-to-the-lord-arabic-oaxwvqfe/": {
-    "hash": "5707220e352eda416a67afdb48cf57aedebe9935",
-    "lastModified": "2026-12-22"
+    "hash": "92ee4601b92f39f7c340b273e21d42e9bd043dfb",
+    "lastModified": "2026-12-24"
   },
   "/videos/shout-to-the-lord-english-5cmssaxc/": {
     "hash": "e248cf57fabfaed2985c4433e7a1e16cc8c6fe83",
     "lastModified": "2026-12-22"
   },
   "/videos/shout-to-the-lord-hindi-utlfo4gc/": {
-    "hash": "cf6ee997bc5b06edeb2270b64cd8987608ce076f",
-    "lastModified": "2026-12-22"
+    "hash": "74269ea38220ac12a34dd505ec4534d27e93e980",
+    "lastModified": "2026-12-24"
   },
   "/videos/siji-loro-telu-lagu-rohani-jawa-hosana-maharani-lirik-and-lyrics-javanese-qk3695ua/": {
     "hash": "7c7780d76ceef2d2a38fc16e900ec5ceed6d6b2a",
@@ -1840,8 +1840,8 @@
     "lastModified": "2026-12-22"
   },
   "/videos/the-blessing-hindi-5mhdxrla/": {
-    "hash": "d5079d0f16b46672822914cba4cb440577d4dc9e",
-    "lastModified": "2026-12-22"
+    "hash": "75769543d5eb764c3074481dfa925c87353a20e1",
+    "lastModified": "2026-12-24"
   },
   "/videos/the-blessing-nepali-tpk1dqlq/": {
     "hash": "40a9e8caeddca0e67bc9e1b9d3f6704d16031d9e",
@@ -1872,8 +1872,8 @@
     "lastModified": "2026-12-22"
   },
   "/videos/this-i-believe-the-creed-arabic-ljoe3rzm/": {
-    "hash": "b2b990bf477f9b15e2af78034566a76cd0917e9e",
-    "lastModified": "2026-12-22"
+    "hash": "deeac2ed0061bbd0b55391f39506589e44dac72e",
+    "lastModified": "2026-12-24"
   },
   "/videos/this-is-amazing-grace-english-jkbodrro/": {
     "hash": "cb80f8f75f50e569ac6f5a46ac98d14d898d22c0",
@@ -1944,12 +1944,12 @@
     "lastModified": "2026-12-22"
   },
   "/videos/what-a-beautiful-name-persian-farsi-iqp6tdqo/": {
-    "hash": "ec30a5c16fe49001a37e66f24eeb89b5798948bb",
-    "lastModified": "2026-12-22"
+    "hash": "821d25051e2ec562ad14e488c43d1984a01b4137",
+    "lastModified": "2026-12-24"
   },
   "/videos/what-a-beautiful-name-portuguese-emamfl3k/": {
-    "hash": "c9219a893130d55e6624ff09cd39b8067bc6cb58",
-    "lastModified": "2026-12-22"
+    "hash": "0d2afd994b2442107abd3e573c1d3f06150cddc7",
+    "lastModified": "2026-12-24"
   },
   "/videos/what-shall-i-return-to-yehovah-english-translation-chichewa-worship-song-inspired-by-psalm-116-chichewa-an0xpsf8/": {
     "hash": "0eafce96297bfcc291edc8a5fa02d3689ee4db09",
