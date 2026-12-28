@@ -330,6 +330,76 @@ h2 {
 .seo-song-list strong, .seo-song-list span { display: block; }
 .seo-song-list strong { font-size: 0.94rem; font-weight: 680; line-height: 1.38; }
 .seo-song-list span { margin-top: 4px; font-size: 0.84rem; color: var(--ink-muted); }
+
+.seo-top-list {
+  list-style: none;
+  counter-reset: top-rank;
+  padding: 0;
+  margin: 18px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.seo-top-list li {
+  counter-increment: top-rank;
+  margin: 0 !important;
+}
+
+.seo-top-list a {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 2px 12px;
+  align-items: start;
+  height: 100%;
+  padding: 15px 18px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: var(--specular);
+  transition: border-color 0.16s ease, transform 0.16s ease, background-color 0.16s ease;
+}
+
+.seo-top-list a::before {
+  content: '#' counter(top-rank);
+  grid-row: 1 / span 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--accent-wash);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-bright);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.seo-top-list a:hover {
+  border-color: var(--accent-border);
+  background: rgba(20, 30, 52, 0.9);
+  transform: translateY(-2px);
+}
+
+.seo-top-list strong {
+  display: block;
+  font-size: 0.93rem;
+  font-weight: 680;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.seo-top-list a:hover strong { color: var(--accent-bright); }
+
+.seo-top-list span {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
 .seo-translation { color: var(--accent-bright) !important; font-weight: 600; }
 .seo-text-link { font-weight: 700; text-decoration: none; }
 .seo-text-link:hover { text-decoration: underline; }
@@ -520,7 +590,7 @@ h2 {
   .seo-header .seo-button--quiet { min-height: 38px; padding: 7px 12px; font-size: 0.8rem; }
   .seo-brand { font-size: 1.02rem; }
   .seo-brand span { max-width: 140px; line-height: 1.15; }
-  .seo-stats, .seo-card-grid, .seo-link-grid, .seo-song-list, .seo-video-facts, .seo-video-grid, .seo-check-grid { grid-template-columns: 1fr; }
+  .seo-stats, .seo-card-grid, .seo-link-grid, .seo-song-list, .seo-top-list, .seo-video-facts, .seo-video-grid, .seo-check-grid { grid-template-columns: 1fr; }
   h1 { font-size: 2rem; }
   .seo-video-frame { margin-inline: -18px; width: calc(100% + 36px); border-radius: 0; }
 }

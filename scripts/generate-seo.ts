@@ -497,13 +497,26 @@ const LANGUAGE_SEO: Record<string, LanguageSeoEntry> = {
     region: 'Nigeria',
     terms: ['praise', 'christian'],
     listIntent: true,
-    description: 'Free printable PDF list of {count} Igbo praise and worship songs with lyrics, Nigerian gospel hymns and Igbo-English church videos. Watch free, no sign-up.',
+    nativeTerms: 'egwu otito na ofufe (Igbo gospel)',
+    title: 'Igbo Worship & Praise Songs with Lyrics | Nigerian Gospel List',
+    description: 'Complete list of {count} Igbo worship & praise songs with lyrics, Nigerian gospel hymns and bilingual Igbo-English videos. Watch & print free for church.',
+    heading: 'Igbo praise and worship songs with lyrics',
+    schemaName: 'Igbo praise and worship songs with lyrics',
+    lead: 'Explore {count} playable Igbo worship songs, Nigerian gospel praise and bilingual Igbo-English lyric videos with words or English subtitles on screen.',
+    intentSection: '<section class="seo-section"><h2>Igbo worship and praise songs for Nigerian &amp; diaspora churches</h2><p>Browse {count} Igbo Christian worship and praise lyric videos (<em>egwu otito na ofufe</em>) — spanning powerful Igbo congregational choruses, Nigerian gospel choirs and bilingual Igbo-English uploads with English subtitles so every generation can sing together.</p><p>Use the presentation filters below to compare Igbo-only lyrics with English-subtitled versions before previewing the exact video for your service.</p></section>',
     traditions: 'powerful Igbo worship songs, Nigerian gospel praise, Igbo hymns and Igbo-English lyric videos',
   },
   Yoruba: {
     region: 'Nigeria',
     terms: ['praise', 'christian'],
     listIntent: true,
+    nativeTerms: 'orin iyin ati ijosin (Yoruba gospel)',
+    title: 'Yoruba Praise & Worship Songs with Lyrics | Free Videos & List',
+    description: 'Complete list of {count} Yoruba praise & worship songs with lyrics, Nigerian gospel hymns and Yoruba-English church videos. Watch & print free, no sign-up.',
+    heading: 'Yoruba praise and worship songs with lyrics',
+    schemaName: 'Yoruba praise and worship songs with lyrics',
+    lead: 'Browse {count} playable Yoruba praise, worship and gospel lyric videos (<em>orin iyin ati ijosin</em>), including Yoruba songs with English subtitles for multicultural churches.',
+    intentSection: '<section class="seo-section"><h2>Yoruba worship songs and gospel lyrics for church</h2><p>This collection brings together {count} Yoruba Christian worship songs, Nigerian gospel praise medleys, classic Yoruba hymns and bilingual Yoruba-English lyric videos. Preview each upload to check clear lettering, key and tempo before adding it to your Sunday service plan.</p></section>',
     traditions: 'Yoruba praise and worship songs, Nigerian gospel hymns and bilingual Yoruba-English lyric videos',
   },
   Hausa: {
@@ -523,7 +536,18 @@ const LANGUAGE_SEO: Record<string, LanguageSeoEntry> = {
     traditions: 'indirimbo zo guhimbaza Imana hymnbook songs, Rwandan choirs and contemporary Kinyarwanda gospel worship',
   },
   Ndebele: { region: 'Zimbabwe', terms: ['gospel'], listIntent: true, nativeTerms: 'isiNdebele gospel' },
-  Lingala: { region: 'DR Congo', terms: ['praise', 'gospel'], listIntent: true, nativeTerms: 'chants d’adoration en lingala' },
+  Lingala: {
+    region: 'DR Congo',
+    terms: ['praise', 'gospel'],
+    listIntent: true,
+    nativeTerms: 'chants d’adoration en lingala',
+    title: 'Lingala Worship & Praise Songs with Lyrics | Congolese Gospel',
+    description: 'Complete list of {count} Lingala worship & praise songs with lyrics (chants d’adoration en lingala), Congolese gospel and English/French subtitles. Free for church.',
+    heading: 'Lingala worship and praise songs with lyrics',
+    schemaName: 'Lingala worship and praise songs with lyrics',
+    lead: 'Discover {count} playable Lingala Christian praise, Congolese gospel and worship videos with Lingala words, French translations or English subtitles on screen.',
+    intentSection: '<section class="seo-section"><h2>Congolese worship and chants d’adoration en lingala</h2><p>Find {count} Lingala praise and worship lyric videos for Congolese and international churches worldwide — covering contemporary Kinshasa gospel, choir worship and bilingual Lingala-English or Lingala-French subtitle uploads so everyone in the room can join in.</p></section>',
+  },
   Swahili: { region: 'East Africa', terms: ['praise', 'gospel'], listIntent: true, nativeTerms: 'nyimbo za kusifu na kuabudu' },
   Twi: {
     region: 'Ghana',
@@ -603,16 +627,24 @@ const LANGUAGE_SEO: Record<string, LanguageSeoEntry> = {
     terms: ['christian'],
     listIntent: true,
     nativeTerms: 'mezmur (መዝሙር)',
-    title: 'Amharic Mezmur Lyrics | Ethiopian Worship Songs List',
-    description: 'Free list of {count} Amharic mezmur and Ethiopian Christian worship songs with lyrics and English subtitles. Preview each video before your service.',
-    heading: 'Amharic mezmur and Christian worship songs with lyrics',
+    title: 'Amharic Mezmur Lyrics | Ethiopian Worship Songs List (Free)',
+    description: 'Complete list of {count} Amharic mezmur (መዝሙር) & Ethiopian Christian worship songs with lyrics and English subtitles. Watch & print free for church, no sign-up.',
+    heading: 'Amharic mezmur and Ethiopian worship songs with lyrics',
+    schemaName: 'Amharic mezmur and Ethiopian worship songs with lyrics',
+    lead: 'Browse {count} playable Amharic mezmur (መዝሙር) and Ethiopian Christian worship videos with Amharic lyrics or English subtitles on screen for local and diaspora churches.',
+    intentSection: '<section class="seo-section"><h2>Amharic mezmur and Ethiopian worship for church services</h2><p>Explore {count} Ethiopian Amharic gospel and worship lyric videos (<em>መዝሙር</em>) — including classic Protestant worship songs, choir mezmur and English-subtitled uploads for multilingual congregations. Always preview the full recording with a fluent Amharic speaker before Sunday use.</p></section>',
   },
   Oromo: {
     region: 'Ethiopia (Oromia)',
     terms: ['christian'],
     listIntent: true,
     nativeTerms: 'faarfannaa Afaan Oromoo',
-    title: 'Oromo Christian Worship Songs with Lyrics | Faarfannaa',
+    title: 'Oromo Gospel & Worship Songs with Lyrics | Faarfannaa List',
+    description: 'Complete list of {count} Afaan Oromo gospel & Christian worship songs (faarfannaa) with lyrics and English subtitles. Watch free for church, no sign-up.',
+    heading: 'Oromo Christian worship and faarfannaa songs with lyrics',
+    schemaName: 'Oromo Christian worship and faarfannaa songs with lyrics',
+    lead: 'Explore {count} playable Afaan Oromo Christian worship and gospel videos (<em>faarfannaa</em>) with on-screen lyrics or English subtitles for Oromo and multilingual churches.',
+    intentSection: '<section class="seo-section"><h2>Faarfannaa Afaan Oromoo worship lyrics for church</h2><p>Find {count} Afaan Oromo praise and worship lyric videos for churches in Oromia, Ethiopia and the global Oromo diaspora. Compare native Oromo lyric videos with English-subtitled versions before adding songs to your free service plan.</p></section>',
   },
   'Burmese / Myanmar': {
     region: 'Myanmar',
@@ -876,6 +908,32 @@ function languagePage(language: string, songs: WorshipSong[], related: string[],
     .sort((left, right) => left.title.localeCompare(right.title, 'en', { sensitivity: 'base' }));
   const listIsComplete = listedSongs.length === count;
   const listTerms = LANGUAGE_SEO[language]?.terms?.includes('praise') ? 'praise and worship songs' : 'worship songs';
+  const topTenCandidates: WorshipSong[] = [];
+  const seenTopTitles = new Set<string>();
+  const rankedForTopTen = [...songs].sort((left, right) => {
+    const leftWatch = Number(watchPagePaths.has(left.youtubeId));
+    const rightWatch = Number(watchPagePaths.has(right.youtubeId));
+    return rightWatch - leftWatch
+      || listPriority(right) - listPriority(left)
+      || left.title.localeCompare(right.title, 'en', { sensitivity: 'base' });
+  });
+  for (const song of rankedForTopTen) {
+    if (topTenCandidates.length >= 10) break;
+    const normTitle = song.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    if (!normTitle || seenTopTitles.has(normTitle)) continue;
+    seenTopTitles.add(normTitle);
+    topTenCandidates.push(song);
+  }
+  const topTenSection = count >= 10 && topTenCandidates.length >= 10
+    ? `<section class="seo-section" id="top-10"><h2>Top 10 popular ${escapeHtml(language)} ${listTerms} with lyrics</h2>
+    <p>Ten standout ${escapeHtml(language)} worship and praise videos from this collection with words or subtitles indicated — ready to preview or add to a Sunday service plan in one click.</p>
+    <ol class="seo-top-list">${topTenCandidates.map((song) => {
+      const href = watchPagePaths.get(song.youtubeId) ?? escapeHtml(videoFinderUrl(song.youtubeId, language));
+      const presentation = inferLanguagePresentation(song);
+      return `<li><a href="${href}"><strong>${escapeHtml(song.title)}</strong><span>${escapeHtml(song.artist)} · ${escapeHtml(presentation)}</span></a></li>`;
+    }).join('')}</ol>
+  </section>`
+    : '';
   const fullListSection = `<section class="seo-section" id="song-list"><h2>${listIsComplete
     ? `Complete list of ${count.toLocaleString('en-GB')} ${escapeHtml(language)} ${listTerms} with lyrics`
     : `Featured list of ${listedSongs.length.toLocaleString('en-GB')} ${escapeHtml(language)} ${listTerms} with lyrics (of ${count.toLocaleString('en-GB')})`}</h2>
@@ -914,6 +972,7 @@ function languagePage(language: string, songs: WorshipSong[], related: string[],
     <p><a class="seo-text-link" href="/formats/">Understand what each words and subtitle label means →</a></p>
   </section>
   ${languageIntentSection}
+  ${topTenSection}
   <section class="seo-section"><h2>Choose the words and vocal format</h2>
     <p>Open a filtered selection below. Counts describe catalogue labels, not a human review of every translation. Preview the exact upload before choosing it for worship.</p>
     <div class="seo-card-grid">${presentations.map(([presentation, total]) => {
@@ -1872,12 +1931,12 @@ const GUIDE_PAGE_DEFINITIONS: SeoPage[] = [
   },
   {
     path: '/guides/second-screen-church-projection/',
-    title: 'Simple Second-Screen YouTube Projection for Churches',
-    description: 'How to run a church worship playlist on a projector or second monitor while keeping the control dashboard private.',
+    title: 'Project YouTube Worship Lyrics on a Second Screen in Church',
+    description: 'Free step-by-step guide to projecting YouTube worship lyric videos on a church projector or TV in Extend mode — keeping controls private with no ProPresenter.',
     openGraphType: 'article',
-    body: `<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/guides/">Guides</a><span>›</span><span>Second-screen projection</span></nav><article class="seo-hero"><p class="seo-eyebrow">Church technology guide</p><h1>Simple second-screen YouTube projection for churches</h1><p class="seo-lead">Launch full-screen worship lyric videos straight onto your church projector or TV while keeping a private companion controller on your laptop.</p><a class="seo-button" href="/#main-content">Build a service playlist</a></article>${WALKTHROUGH_VIDEO_SECTION}<section class="seo-section"><h2>Basic setup</h2><ol><li>Connect the projector, television or second monitor and choose “Extend”, not “Mirror”, in Windows or macOS display settings.</li><li>Build the service playlist and set any start or stop points — or open any single song and click <strong>Send to screen</strong>.</li><li>Select <strong>Present on second screen</strong> (or <strong>Send to screen</strong>), confirm the external display, and let Worship Word Video launch full-screen directly on the church display alongside a private companion controller window on your laptop.</li><li>If your browser does not support automatic multi-screen placement, Worship Word Video opens a clean separate church-screen window you can drag onto the projector and make full screen.</li></ol></section><section class="seo-section"><h2>During the service</h2><p>Previous, Restart, Next, Blank Screen and Stop stay private on the operator's companion controller — and your local preview resets automatically so two videos cannot play over each other. Optional <strong>Auto-next</strong> can start each following video when the current one finishes; it is deliberately off by default.</p></section><section class="seo-section"><h2>Before the service</h2><p>Test sound routing, screen resolution, Wi-Fi, autoplay behaviour and every video. Keep the laptop connected to power and turn off notifications. A wired network connection is preferable where available.</p><p>The projection screen synchronises the selected playlist item and its start/stop timing with the companion controller in real time, and closing either the full-screen stage or the companion window cleanly ends the presentation.</p></section>`,
+    body: `<nav class="seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/guides/">Guides</a><span>›</span><span>Second-screen projection</span></nav><article class="seo-hero"><p class="seo-eyebrow">Free church projection guide</p><h1>How to project YouTube worship lyrics on a second screen in church</h1><p class="seo-lead">Launch full-screen worship lyric videos straight onto your church projector or TV — with zero YouTube sidebars, no browser tabs, and no paid software — while keeping a private companion controller on your laptop.</p><div class="seo-actions"><a class="seo-button" href="/#main-content">Build a free service playlist</a><a class="seo-button seo-button--quiet" href="/guides/free-propresenter-alternative-for-small-churches/">Free ProPresenter alternative</a></div></article>${WALKTHROUGH_VIDEO_SECTION}<section class="seo-section"><h2>4-step setup (Windows &amp; Mac)</h2><ol><li><strong>Extend your display:</strong> Connect your HDMI cable to the church projector or TV and choose <strong>Extend</strong> (not Mirror/Duplicate) in Windows Display Settings (<code>Win + P</code>) or macOS Displays.</li><li><strong>Queue &amp; trim your songs:</strong> Tap <strong>+</strong> on any song in Worship Word Video to build your Sunday running order in one click, and trim off any chatty intros or loud endings.</li><li><strong>Launch the clean church screen:</strong> Click <strong>Present from start</strong> (or <strong>Send to screen</strong> on any single video). Worship Word Video launches full-screen directly on your external display while keeping a private companion controller on your laptop.</li><li><strong>Fallback window:</strong> If your browser does not support automatic multi-screen placement, drag the clean church-screen window onto the projector and press full screen.</li></ol></section><section class="seo-section"><h2>Why churches use this instead of mirroring YouTube</h2><div class="seo-card-grid"><div class="seo-card"><strong>Zero YouTube clutter</strong><span>No recommended videos, comment panels, browser tabs or laptop pop-ups on the church screen.</span></div><div class="seo-card"><strong>Private laptop controls</strong><span>Previous, Restart, Next, Blank Screen and Stop stay strictly on the operator’s screen.</span></div><div class="seo-card"><strong>£0 and zero install</strong><span>Runs in Chrome, Edge or Safari on any church laptop — no ProPresenter or EasyWorship subscription.</span></div></div></section><section class="seo-section"><h2>Before Sunday morning</h2><p>Test sound routing, HDMI resolution, Wi-Fi, autoplay behaviour and every video in your running order. Keep the laptop plugged into mains power, turn on Do Not Disturb, and use a wired Ethernet cable where available. Keep <strong>Auto-next</strong> off (the default) so the operator always controls pauses for prayers and readings.</p></section>`,
     schema: [
-      { '@type': 'HowTo', '@id': `${SITE}/guides/second-screen-church-projection/#howto`, name: 'Simple second-screen YouTube projection for churches', description: 'Launch full-screen worship lyric videos on an external church projector while keeping a private companion controller on your laptop.', image: `${SITE}/og-cover.png`, step: ['Connect and extend the second display', 'Build the service playlist or pick a song', 'Launch full-screen on the external church display with a companion controller', 'Control Previous, Next, Restart and Stop privately from the laptop'].map((text, index) => ({ '@type': 'HowToStep', position: index + 1, text })) },
+      { '@type': 'HowTo', '@id': `${SITE}/guides/second-screen-church-projection/#howto`, name: 'How to project YouTube worship lyrics on a second screen in church', description: 'Launch full-screen worship lyric videos on an external church projector while keeping a private companion controller on your laptop — free with no software to install.', image: `${SITE}/og-cover.png`, step: ['Connect HDMI and set Windows/Mac display to Extend mode', 'Add worship lyric videos to your service plan in one click and trim intros/outros', 'Click Present from start or Send to screen to launch the clean external display', 'Control Previous, Next, Restart, Blank Screen and Stop privately from the laptop'].map((text, index) => ({ '@type': 'HowToStep', position: index + 1, text })) },
       walkthroughVideoSchema('/guides/second-screen-church-projection/'),
       breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides/' }, { name: 'Second-screen projection', path: '/guides/second-screen-church-projection/' }]),
     ],
@@ -2155,7 +2214,7 @@ function occasionPage(occasion: OccasionDefinition, songs: WorshipSong[]): SeoPa
     <div><strong>${arrangements.length}</strong><span>musical styles</span></div>
     <div><strong>${languages.length}</strong><span>languages represented</span></div>
   </section>
-  <section class="seo-section"><h2>${escapeHtml(occasion.guidanceHeading)}</h2>${occasion.guidanceHtml}</section>
+  <section class="seo-section"><h2>${escapeHtml(occasion.guidanceHeading)}</h2>${occasion.guidanceHtml}<p><a class="seo-text-link" href="/guides/second-screen-church-projection/">Learn how to project YouTube worship lyrics cleanly on a church screen →</a></p></section>
   <section class="seo-section"><h2>Example ${escapeHtml(occasion.label.toLowerCase())} with lyrics</h2><ul class="seo-song-list">${songRows(examples, undefined, WATCH_PAGE_PATHS)}</ul><p><a class="seo-text-link" href="${finderUrl(query)}">Search more in the free finder →</a></p></section>
   <section class="seo-section" id="song-list"><h2>Selected ${escapeHtml(occasion.label.toLowerCase())} list (${listed.length} of ${count.toLocaleString('en-GB')})</h2><ol class="seo-title-list">${listed.map((song) => {
     const watchPath = WATCH_PAGE_PATHS.get(song.youtubeId);
@@ -2333,6 +2392,7 @@ function hymnalPage(
   <section class="seo-section">
     <h2>How to look up ${indefiniteArticle(hymnal.shortName)} ${escapeHtml(hymnal.shortName)} hymn number</h2>
     <p>Type the short code and hymn number straight into the Worship Word Video finder — for example <strong>${escapeHtml(hymnal.shortName)} ${escapeHtml(sorted[0]?.number ?? '1')}</strong>${sorted[1] ? ` or <strong>${escapeHtml(hymnal.shortName)} ${escapeHtml(sorted[1].number)}</strong>` : ''} — or filter by <strong>${escapeHtml(hymnal.name)}</strong> under Filters → Hymn book. Always preview the exact YouTube upload before a service to confirm tune, verse order and church licensing.</p>
+    <p><a class="seo-text-link" href="/guides/second-screen-church-projection/">Project hymn videos cleanly onto your church screen in Extend mode →</a></p>
   </section>
   <section class="seo-section" id="hymn-list">
     <h2>${listIsComplete

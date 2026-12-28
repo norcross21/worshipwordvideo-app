@@ -7,7 +7,11 @@
     { "source": "/languages/farsi/", "destination": "/languages/persian-farsi/", "permanent": true },
     { "source": "/languages/persian/", "destination": "/languages/persian-farsi/", "permanent": true },
     { "source": "/languages/filipino/", "destination": "/languages/tagalog-filipino/", "permanent": true },
-    { "source": "/languages/tagalog/", "destination": "/languages/tagalog-filipino/", "permanent": true }
+    { "source": "/languages/tagalog/", "destination": "/languages/tagalog-filipino/", "permanent": true },
+    { "source": "/videos/charlotte-church-gabriel-s-message-basque-lyrics-basque-ymquhvjm/", "destination": "/videos/", "permanent": true },
+    { "source": "/videos/christian-worship-song-christian-full-lyrical-song-2022-bengali-wams0lho/", "destination": "/languages/bengali/", "permanent": true },
+    { "source": "/videos/the-blessing-khmer-cdcfrad4/", "destination": "/languages/khmer/", "permanent": true },
+    { "source": "/videos/sefela-hymn-joko-ya-gago-e-bobebe-with-english-lyrics-botswana-youtuber-setswana-ifjoh014/", "destination": "/languages/setswana/", "permanent": true }
   ],
   "headers": [
     {

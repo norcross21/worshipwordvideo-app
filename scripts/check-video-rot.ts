@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
@@ -28,7 +29,49 @@ const WATCH_PAGES_PATH = resolve(ROOT, 'src', 'data', 'videoWatchPages.json');
 const REMOVED_IDS_PATH = resolve(ROOT, 'src', 'data', 'removedVideoIds.json');
 const STARTER_PATH = resolve(ROOT, 'public', 'catalogue', 'worship-songs-starter.json');
 const POPULAR_INDEX_PATH = resolve(ROOT, 'src', 'data', 'popularWatchIndex.json');
+const VERCEL_CONFIG_PATH = resolve(ROOT, 'vercel.json');
+const MIN_WATCH_PAGE_TARGET = 220;
 const TODAY = new Date().toISOString().slice(0, 10);
+
+function slugifyLanguage(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+async function appendRetiredWatchRedirects(retired: VideoWatchPageRecord[]): Promise<number> {
+  if (!retired.length) return 0;
+  const raw = await readFile(VERCEL_CONFIG_PATH, 'utf8');
+  const config = JSON.parse(raw) as {
+    redirects?: Array<{ source: string; destination: string; permanent: boolean }>;
+    [key: string]: unknown;
+  };
+  const redirects = Array.isArray(config.redirects) ? [...config.redirects] : [];
+  const existingSources = new Set(redirects.map((entry) => entry.source));
+  let added = 0;
+  for (const video of retired) {
+    if (!video.path || existingSources.has(video.path)) continue;
+    const langSlug = slugifyLanguage(video.language);
+    const hasLanguageHub = Boolean(langSlug)
+      && existsSync(resolve(ROOT, 'public', 'languages', langSlug, 'index.html'));
+    redirects.push({
+      source: video.path,
+      destination: hasLanguageHub ? `/languages/${langSlug}/` : '/videos/',
+      permanent: true,
+    });
+    existingSources.add(video.path);
+    added += 1;
+  }
+  if (added > 0) {
+    config.redirects = redirects;
+    await writeFile(VERCEL_CONFIG_PATH, `${JSON.stringify(config, null, 2)}\n`, 'utf8');
+  }
+  return added;
+}
 const SITE = 'https://www.worshipwordvideo.org';
 const TIMEOUT_MS = 15_000;
 const CONCURRENCY = Number(process.env.ROT_CHECK_CONCURRENCY ?? 5);
@@ -212,9 +255,14 @@ async function main(): Promise<void> {
 
   await writeFile(REMOVED_IDS_PATH, `${JSON.stringify([...removedSet].sort(), null, 2)}\n`, 'utf8');
 
+  let retiredRedirectsAdded = 0;
   if (deadWatchIds.size > 0) {
+    retiredRedirectsAdded = await appendRetiredWatchRedirects(deadWatch.map((entry) => entry.video));
     await writeFile(WATCH_PAGES_PATH, `${JSON.stringify(healthyWatchPages, null, 2)}\n`, 'utf8');
-    // Immediately replace dead watch pages in the affected languages.
+  }
+
+  if (deadWatchIds.size > 0 || healthyWatchPages.length < MIN_WATCH_PAGE_TARGET) {
+    // Immediately replace dead watch pages and maintain the full 220 watch-page target.
     execFileSync(
       'npx',
       ['tsx', 'scripts/refresh-video-watch-pages.ts'],
@@ -222,7 +270,7 @@ async function main(): Promise<void> {
         stdio: 'inherit',
         env: {
           ...process.env,
-          WATCH_PAGE_TARGET: String(watchPages.length),
+          WATCH_PAGE_TARGET: String(Math.max(MIN_WATCH_PAGE_TARGET, watchPages.length)),
           WATCH_PAGE_PRIORITY_LANGUAGES: affectedLanguages.join(','),
         },
       },
@@ -241,6 +289,7 @@ async function main(): Promise<void> {
     date: TODAY,
     watchPagesChecked: watchPages.length,
     watchPagesRemoved: deadWatchIds.size,
+    retiredRedirectsAdded,
     watchPagesTransientSkipped: transientWatch.length,
     watchPagesFinal: finalWatchPages.length,
     starterChecked,

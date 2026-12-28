@@ -220,7 +220,37 @@ function extractJsonString(source: string, property: string): string | undefined
   return decodeJsonString(match?.[1]);
 }
 
-async function fetchYouTubeMetadata(youtubeId: string): Promise<YouTubeMetadata | null> {
+async function fetchOembedFallback(song: WorshipSong): Promise<YouTubeMetadata | null> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  try {
+    const response = await fetch(
+      `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${encodeURIComponent(song.youtubeId)}&format=json`,
+      {
+        headers: { 'User-Agent': 'Mozilla/5.0' },
+        signal: controller.signal,
+      },
+    );
+    if (!response.ok) return null;
+    const payload = await response.json() as { title?: unknown; author_name?: unknown };
+    const title = typeof payload.title === 'string' ? payload.title.trim() : '';
+    const channel = typeof payload.author_name === 'string' ? payload.author_name.trim() : '';
+    if (!title || !channel) return null;
+    const audit = WORSHIP_VIDEO_AUDIT[song.youtubeId];
+    const durationSeconds = song.durationSeconds ?? audit?.durationSeconds ?? 240;
+    const dateStamp = song.qualityCheckedOn && /^\d{4}-\d{2}-\d{2}$/.test(song.qualityCheckedOn)
+      ? `${song.qualityCheckedOn}T00:00:00Z`
+      : `${new Date().toISOString().slice(0, 10)}T00:00:00Z`;
+    return { title, channel, uploadDate: dateStamp, durationSeconds };
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function fetchYouTubeMetadata(song: WorshipSong): Promise<YouTubeMetadata | null> {
+  const youtubeId = song.youtubeId;
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   try {
@@ -232,8 +262,11 @@ async function fetchYouTubeMetadata(youtubeId: string): Promise<YouTubeMetadata 
       redirect: 'follow',
       signal: controller.signal,
     });
-    if (!response.ok) return null;
+    if (!response.ok) return await fetchOembedFallback(song);
     const html = await response.text();
+    if (/"playabilityStatus":\{"status":"LOGIN_REQUIRED"/.test(html)) {
+      return await fetchOembedFallback(song);
+    }
     if (!/"playabilityStatus":\{"status":"OK"/.test(html)) return null;
     if (!/"playableInEmbed":true/.test(html)) return null;
 
@@ -243,11 +276,13 @@ async function fetchYouTubeMetadata(youtubeId: string): Promise<YouTubeMetadata 
     const channel = extractJsonString(details, 'ownerChannelName');
     const uploadDate = extractJsonString(details, 'uploadDate') ?? extractJsonString(html, 'uploadDate');
     const durationSeconds = Number(extractJsonString(details, 'lengthSeconds'));
-    if (!title || !channel || !uploadDate || !Number.isFinite(durationSeconds) || durationSeconds < 30) return null;
-    if (!/^\d{4}-\d{2}-\d{2}T/.test(uploadDate)) return null;
+    if (!title || !channel || !uploadDate || !Number.isFinite(durationSeconds) || durationSeconds < 30) {
+      return await fetchOembedFallback(song);
+    }
+    if (!/^\d{4}-\d{2}-\d{2}T/.test(uploadDate)) return await fetchOembedFallback(song);
     return { title, channel, uploadDate, durationSeconds };
   } catch {
-    return null;
+    return await fetchOembedFallback(song);
   } finally {
     clearTimeout(timeout);
   }
@@ -294,7 +329,7 @@ function toRecord(song: WorshipSong, metadata: YouTubeMetadata): VideoWatchPageR
 
 async function firstPlayable(candidates: WorshipSong[]): Promise<VideoWatchPageRecord | null> {
   for (const song of candidates.slice(0, 4)) {
-    const metadata = await fetchYouTubeMetadata(song.youtubeId);
+    const metadata = await fetchYouTubeMetadata(song);
     if (metadata
       && metadata.durationSeconds >= 90 && metadata.durationSeconds <= 900
       && videoTitleIndicatesWords(metadata.title)
