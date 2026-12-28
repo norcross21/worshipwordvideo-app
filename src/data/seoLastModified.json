@@ -4,12 +4,12 @@
     "lastModified": "2026-12-22"
   },
   "/about/": {
-    "hash": "6616972ef32633ce10f33c6de6fb4be0ab6e0244",
-    "lastModified": "2026-12-24"
+    "hash": "e9a1795d820d3d2fd079661dbe6b9a19497f9e28",
+    "lastModified": "2026-12-28"
   },
   "/arrangements/": {
-    "hash": "2321cfef960e903a59e0e44a95363169d14683ad",
-    "lastModified": "2026-12-24"
+    "hash": "5a84269c1461f41b3113fe9f2044bbd3619848bf",
+    "lastModified": "2026-12-28"
   },
   "/arrangements/a-cappella/": {
     "hash": "85465d0d10ab6b0bf637b79296bf08f37598aa96",
@@ -32,8 +32,8 @@
     "lastModified": "2026-12-14"
   },
   "/arrangements/contemporary-worship/": {
-    "hash": "b7b36a57a6c17a0f826e3c2048ce805b70078a55",
-    "lastModified": "2026-12-24"
+    "hash": "41d24c80793406210fef4860fd3a33ea219caf67",
+    "lastModified": "2026-12-28"
   },
   "/arrangements/country-bluegrass/": {
     "hash": "47e965ec1f7c27bbfd2b43e75f41d2287e8f246f",
@@ -60,16 +60,16 @@
     "lastModified": "2026-12-14"
   },
   "/formats/": {
-    "hash": "ebffc5b9dd390098891c553a8a784771b621528f",
-    "lastModified": "2026-12-24"
+    "hash": "f51ecaf13db53eeb19adf5eb5b7aded6fc605141",
+    "lastModified": "2026-12-28"
   },
   "/formats/bilingual-worship-videos/": {
     "hash": "c745d623882cdd737cb9a57fbc1641bae42a7601",
     "lastModified": "2026-12-22"
   },
   "/formats/english-worship-translated-subtitles/": {
-    "hash": "0f501cd268ff82dc3e7252a2787a14c1e7a6001b",
-    "lastModified": "2026-12-14"
+    "hash": "f01549d234a7842552b6bc56be9b23928ffecd0b",
+    "lastModified": "2026-12-28"
   },
   "/formats/english-worship-videos-with-lyrics/": {
     "hash": "d4e7b44f0ef2166ef0c4da1629acbcf8a833c4fa",
@@ -1068,8 +1068,8 @@
     "lastModified": "2026-12-14"
   },
   "/top-songs/": {
-    "hash": "353411dacb4a938d84a2e41a8d348f0bf4f0cc1f",
-    "lastModified": "2026-12-22"
+    "hash": "41b67aecd57570f1cb1dac101b7b39903f51a5df",
+    "lastModified": "2026-12-28"
   },
   "/translations/": {
     "hash": "301155b6b83183c4ce6d15775803c05e9f473f46",
@@ -1132,875 +1132,871 @@
     "lastModified": "2026-12-17"
   },
   "/videos/": {
-    "hash": "609da8c21c70d0795ea97939e940ef4fef054314",
-    "lastModified": "2026-12-22"
+    "hash": "d9ae39a09f74999a1f34763e19113ba4f757696f",
+    "lastModified": "2026-12-28"
   },
   "/videos/003-maso-ndi-maso-chewa-christ-in-song-tune-and-hymn-lyrics-chichewa-04fbdacm/": {
-    "hash": "8d92561dc713e0459601d6b3ac647f4c0c3faa87",
-    "lastModified": "2026-12-22"
+    "hash": "8395ea62182f661b52d331b20d945e05fe97fa9f",
+    "lastModified": "2026-12-28"
   },
   "/videos/10-000-reasons-bless-the-lord-english-dgelri0e/": {
-    "hash": "26747a5239539eb686299a4fdc913cbdd22a1b20",
-    "lastModified": "2026-12-22"
+    "hash": "9a307a65208973b568017b0a8edff0450a9f3203",
+    "lastModified": "2026-12-28"
   },
   "/videos/10-000-reasons-bless-the-lord-kinyarwanda-7mvdghf4/": {
-    "hash": "63b007e0a9dfb114bfce37a2d2e90b4dd0b97d58",
-    "lastModified": "2026-12-22"
+    "hash": "20293568c863e8f4b3df912a0d7b3ab9bedf51c4",
+    "lastModified": "2026-12-28"
   },
   "/videos/10-000-reasons-bless-the-lord-persian-farsi-xmynnbyi/": {
-    "hash": "660eaf0f5cc099b2bda11a81ab88101622e72abd",
-    "lastModified": "2026-12-24"
+    "hash": "e82065aebc804af22dd532f8cfb803fcd3affdea",
+    "lastModified": "2026-12-28"
   },
   "/videos/10-000-reasons-bless-the-lord-swahili-9nbgggpw/": {
-    "hash": "4d2bec43d9154d1f9fb327beda1e84f5e9c8d074",
-    "lastModified": "2026-12-22"
+    "hash": "5958194f7bca78b3f6bdae1dc90a36496628b89d",
+    "lastModified": "2026-12-28"
   },
   "/videos/10-minutes-of-hausa-praise-songs-with-lyrics-translation-wilson-yoko-hausa-xtv6xgoc/": {
-    "hash": "9f9091cf78cb4e5dd51037125149868c07374105",
-    "lastModified": "2026-12-22"
+    "hash": "804e7135a03c2fceb418e7deecd11546e9bc827f",
+    "lastModified": "2026-12-28"
   },
   "/videos/3-kannada-jesus-song-kerubiyaru-song-pastor-simon-moses-english-lyrics-kannada-songs-kannada-hwqwmmpk/": {
-    "hash": "8a9e079a11a1415c6c77edd221c38c4e31f576a1",
-    "lastModified": "2026-12-22"
+    "hash": "c69e433ba85c8bd7848961b52d5b4f8987407479",
+    "lastModified": "2026-12-28"
   },
   "/videos/33miles-what-grace-looks-like-official-music-video-lithuanian-lyrics-lithuanian-7flbcrc8/": {
-    "hash": "ca2392783bdbb112daf21b3dd852b3a2a2858d3c",
-    "lastModified": "2026-12-22"
+    "hash": "d87bd471ca7f382bb9290e3204b0aef6d8b6e614",
+    "lastModified": "2026-12-28"
   },
   "/videos/abamisili-mu-biseera-bya-falaawo-luganda-hymnal-worship-english-lyrics-luganda-meraifxy/": {
-    "hash": "f1061cc930a008c7b1d20f96c13aaafbaa09f49c",
-    "lastModified": "2026-12-22"
+    "hash": "2b1293b934b7007d78aaf43f71f99a16f68e9df2",
+    "lastModified": "2026-12-28"
   },
   "/videos/above-all-korean-r9yzufw4/": {
-    "hash": "8a3450e9e802b6f786ca4c76281e1f2d13ead8b0",
-    "lastModified": "2026-12-22"
+    "hash": "e6624812197793e90e76571fcd2ca6f44a53e975",
+    "lastModified": "2026-12-28"
   },
   "/videos/afrikaans-worship-moments-agnus-dei-koning-van-my-hart-english-subtitles-afrikaans-joegzzii/": {
-    "hash": "b998c558c178ab5b24e1702a967335daffbe5c86",
-    "lastModified": "2026-12-22"
+    "hash": "9268c7be4726d36f9d03243b7e9c1d48ff77f72d",
+    "lastModified": "2026-12-28"
   },
   "/videos/aiz-sorvesporachea-mondiraat-konkani-church-entrance-hymn-instrumental-cover-lyrics-konkani-qeazubpy/": {
-    "hash": "af51e9e1d7250647e43d457129e79a536604ae54",
-    "lastModified": "2026-12-22"
+    "hash": "652f0176d729c8899cffc6dc7c0ef36a1d627514",
+    "lastModified": "2026-12-28"
   },
   "/videos/aka-jehovah-the-arm-of-the-lord-lyrics-video-with-english-translation-gabriel-eziashi-by-jo-igbo-ubxkh8vs/": {
-    "hash": "d01f64deab0db85e753fde24a6a538fca53b00d4",
-    "lastModified": "2026-12-22"
+    "hash": "4e8e19983d62060479b2441882e3c9d1c9ce35ef",
+    "lastModified": "2026-12-28"
   },
   "/videos/al-tar-ajk-eeto-hymn-of-the-syrian-orthodox-church-in-aramaic-with-english-translation-assyrian-aramaic-heqonhqq/": {
-    "hash": "87610344a20aa34faa88c74d499e2ffa29c8e6bd",
-    "lastModified": "2026-12-22"
+    "hash": "d13c9139cf19c44fbec0d714d23a292e2c76a766",
+    "lastModified": "2026-12-28"
   },
   "/videos/alleluia-amen-congolese-worship-in-lingala-with-lyrics-lingala-nwf6d6wc/": {
-    "hash": "147726f6b43801e7cf917ecf8807d10cf8ada0a4",
-    "lastModified": "2026-12-22"
+    "hash": "1e7eca0d7f4569b08142c863c71755d4daba2398",
+    "lastModified": "2026-12-28"
   },
   "/videos/almighty-god-a-worship-song-fusion-of-english-and-igbo-lyrics-igbo-tzjgcbrc/": {
-    "hash": "e2dbd022363af395d253edbc8840f8bb2aa8c435",
-    "lastModified": "2026-12-22"
+    "hash": "6efc20b378fd52c91419b367530a271b5d12ef1c",
+    "lastModified": "2026-12-28"
   },
   "/videos/amazing-grace-my-chains-are-gone-english-gxxuw08q/": {
-    "hash": "f418014d6f7d5ad746b8da2953cb4e6b66e225c3",
-    "lastModified": "2026-12-22"
+    "hash": "66d88015fdbb95db73b36d6492e080f34cdeecf9",
+    "lastModified": "2026-12-28"
   },
   "/videos/amazing-grace-yoruba-vma3xbok/": {
-    "hash": "fd518d69b27215287b285de8f378ea9e1029e72b",
-    "lastModified": "2026-12-22"
+    "hash": "218fdd0d2dbe978af88891b881934bb8f307585b",
+    "lastModified": "2026-12-28"
   },
   "/videos/ana-jede-due-lyrics-by-pst-stephen-lolo-new-oromo-gospel-song-2021-stephen-lolo-official-oromo-hahoiyk4/": {
-    "hash": "e97701e01e697e53ab531aa0b3eb98ec6862d76c",
-    "lastModified": "2026-12-22"
+    "hash": "a7a101fe99ad20858d92a6ea79844eb7c1ea5fd4",
+    "lastModified": "2026-12-28"
   },
   "/videos/baba-wethu-peaceful-zulu-worship-song-with-english-lyrics-zulu-2k5ipgvw/": {
-    "hash": "7774bfc563a2bce1a2f69041fec8f66531ab52e8",
-    "lastModified": "2026-12-22"
+    "hash": "ed0e9a0b8c7bbe6c423cbf4dad95fda7a0e0e219",
+    "lastModified": "2026-12-28"
   },
   "/videos/beneath-the-waters-i-will-rise-hillsong-live-afrikaans-lyrics-afrikaans-awrq612u/": {
-    "hash": "2b7ae666a14ff84074a9e7fdf0cc3a6b4303ed6a",
-    "lastModified": "2026-12-22"
+    "hash": "22f72be65eded52d48a44f7422e77b74a0714a73",
+    "lastModified": "2026-12-28"
   },
   "/videos/blagoslaven-jesi-gospodi-blessed-are-thou-o-lord-english-subtitles-serbian-orthodox-serbian-5pgatqeg/": {
-    "hash": "2b9ca5eb3b2e691a723414549453c7aa92ca60e2",
-    "lastModified": "2026-12-22"
+    "hash": "9e49411c57b7fc46635208a9ba551dcb051abf01",
+    "lastModified": "2026-12-28"
   },
   "/videos/breathe-what-a-freind-i-have-found-hillsong-worship-kurdish-and-english-subtitled-kurdish-pbuatj90/": {
-    "hash": "2751b256208c8375e586b2806ed496ee8b4a39bf",
-    "lastModified": "2026-12-22"
+    "hash": "d1602595a65c33acb1b6c28e6ac6d1b2a05506b1",
+    "lastModified": "2026-12-28"
   },
   "/videos/build-my-life-english-zw48zcbe/": {
-    "hash": "a738f26b39e4fb40240dadc8a25d92d6fa92f81f",
-    "lastModified": "2026-12-22"
+    "hash": "b752dd625e5b4f99f588a8ca3a84123d96bf9f55",
+    "lastModified": "2026-12-28"
   },
   "/videos/calvary-youth-revelation-xhosa-lyric-video-xhosa-bwahdrum/": {
-    "hash": "ff82d430556f4a58f60778e82ca8795fe0bd53c8",
-    "lastModified": "2026-12-22"
-  },
-  "/videos/charlotte-church-gabriel-s-message-basque-lyrics-basque-ymquhvjm/": {
-    "hash": "7bec3a09a3eea790e31477ac5c4bfc35c55251f1",
-    "lastModified": "2026-12-22"
+    "hash": "862063757ebd26fb5a5794f6eded586433c2f749",
+    "lastModified": "2026-12-28"
   },
   "/videos/charlotte-church-quis-est-deus-who-is-god-2001-latin-lyrics-full-english-translation-subs-latin-ga4m5sz8/": {
-    "hash": "81514d28c11ca1f9dc3a192b04879b20620130a7",
-    "lastModified": "2026-12-22"
+    "hash": "e795aec715a071b59cb7a6f3638e641df1279d2b",
+    "lastModified": "2026-12-28"
   },
   "/videos/charlotte-church-suo-gan-1998-full-welsh-cymraeg-lyrics-and-english-translation-in-subtitles-welsh-tajxtizm/": {
-    "hash": "ad51075a560ba649ff647b35d2a6735afbcb7e6d",
-    "lastModified": "2026-12-22"
+    "hash": "e38979dadda5b03b90d930317c817d2b0ea5d898",
+    "lastModified": "2026-12-28"
   },
   "/videos/chattan-instrumental-by-living-sacrifice-church-with-bengali-lyrics-bengali-s84jueiw/": {
-    "hash": "42f92655d0351bf15f6e8f13559176803a01c3e7",
-    "lastModified": "2026-12-22"
+    "hash": "8bc05f37b5e0d3c2c545c193acc9a6ed3eebe6a8",
+    "lastModified": "2026-12-28"
   },
   "/videos/christos-anesti-traditional-greek-orthodox-easter-hymn-english-lyrics-greek-zbp5mapq/": {
-    "hash": "2a4cad753e4099084e5c65c3dd6e3df7418538b8",
-    "lastModified": "2026-12-22"
+    "hash": "9636a29e2a19780027c6789f27f5786a27028683",
+    "lastModified": "2026-12-28"
   },
   "/videos/come-jesus-come-persian-farsi-ftrwtxhc/": {
-    "hash": "f489767890cd7ef11e98f1a1ad10514f47626aee",
-    "lastModified": "2026-12-24"
+    "hash": "9d9f7a0a1ad7dc1dc0228af1e715dcfd498a1307",
+    "lastModified": "2026-12-28"
   },
   "/videos/cornerstone-english-xzeu02ui/": {
-    "hash": "c5c344a4151d98d152fc1a4f1aa006c182e47ea7",
-    "lastModified": "2026-12-22"
+    "hash": "17f6a8bc04ec488b63c19bf8d41c85ce2788291c",
+    "lastModified": "2026-12-28"
   },
   "/videos/czech-version-of-hallelujah-with-english-subtitles-czech-srxrc4gg/": {
-    "hash": "e126667515b69f1f913ca3b07eca79bb3d6410fa",
-    "lastModified": "2026-12-22"
+    "hash": "027fc08164b55b95a82029b83743ae2f8558773a",
+    "lastModified": "2026-12-28"
   },
   "/videos/darling-jesus-mukwano-yesu-luganda-cover-lyrics-with-translation-sounds-of-the-secret-place-luganda-lixpqidg/": {
-    "hash": "292327d643193b52e8e7dd075962f9cf305d143d",
-    "lastModified": "2026-12-22"
+    "hash": "b261eaaef586e96e3cbf0be04eaffe41040b28d6",
+    "lastModified": "2026-12-28"
   },
   "/videos/dcm-yoruba-worship-medley-with-english-subtitles-alagbara-you-are-the-mighty-god-iwo-ni-oba-ogo-yoruba-7ygrbpms/": {
-    "hash": "a2f17fe5e568c01816a2a463cb4ec9cf553807b4",
-    "lastModified": "2026-12-22"
+    "hash": "ad12d26ac1753ae98489f2a9245ac5d8a19c01e0",
+    "lastModified": "2026-12-28"
   },
   "/videos/den-samme-kraft-the-same-power-by-sentrums-norwegian-worship-english-lyrics-norwegian-9rfd3hpk/": {
-    "hash": "f17a5922f22c4b21cf1757fc6caec7e2b536eb8c",
-    "lastModified": "2026-12-22"
+    "hash": "58b54a36a1a1c0fa09c3adff342ccb67276706e4",
+    "lastModified": "2026-12-28"
   },
   "/videos/desert-song-brooke-fraser-hillsong-united-with-subtitle-mongolian-mongolian-0lkxcjgy/": {
-    "hash": "4e060df5f0f46d54d9b385a1a2c2f24aa4b904a8",
-    "lastModified": "2026-12-22"
+    "hash": "b5e24f3c296b75bf43f650f6c87bbb7c47dfe2ad",
+    "lastModified": "2026-12-28"
   },
   "/videos/deva-mala-kshma-kari-lyrics-worship-song-marathi-rgaupalo/": {
-    "hash": "4a7974f789aebec93af48564ad6bf19f354b3ade",
-    "lastModified": "2026-12-22"
+    "hash": "790a9fe198b1984571448a0dac408be8dce58074",
+    "lastModified": "2026-12-28"
   },
   "/videos/do-it-again-russian-pj6zoswa/": {
-    "hash": "dcec70f20cb76ead7b40491d0651eb26628f1d55",
-    "lastModified": "2026-12-22"
+    "hash": "4478a09ad361d4627b3daaec0093a272276097fb",
+    "lastModified": "2026-12-28"
   },
   "/videos/ekitibwa-kyo-mukama-lyrics-with-english-translation-luganda-worship-song-by-judith-babirye-luganda-jricplso/": {
-    "hash": "0f47a0ed613ed9d524d68ec3bea894df34eb890a",
-    "lastModified": "2026-12-22"
+    "hash": "2c9549c0926f0d17520f3a52f144a98bac57aa95",
+    "lastModified": "2026-12-28"
   },
   "/videos/fijian-gospel-dokidoki-gospel-lomamuni-me-yaco-lyrics-fijian-6f0fuyt4/": {
-    "hash": "7dd51b6acaa3b63c8f69b3c1ca4eed47600e73c4",
-    "lastModified": "2026-12-22"
+    "hash": "c0ea2a9f0753db8136a0b11a0fbcc0cc47265527",
+    "lastModified": "2026-12-28"
   },
   "/videos/fijian-gospel-jisu-au-sa-lako-mai-lyrics-fijian-zqkjzy0a/": {
-    "hash": "99d2b97b5a43403065c5be119d28d5e0b9d5a5d5",
-    "lastModified": "2026-12-22"
+    "hash": "284e99d68ee74bc46967f0b5223e00747054f5f7",
+    "lastModified": "2026-12-28"
   },
   "/videos/fijian-gospel-noqu-kalou-lyrics-fijian-drwtn8jk/": {
-    "hash": "438e25855a551b670c8b7c3af5dfe75b66e846d3",
-    "lastModified": "2026-12-22"
+    "hash": "87f1f654bd1455590dda0f439df9f341ab039a6e",
+    "lastModified": "2026-12-28"
   },
   "/videos/fijian-gospel-sau-levu-dina-na-loloma-lyrics-fijian-x1ynvn9q/": {
-    "hash": "8a5ab0addd950c4fc88fff1d0c7f4c7c087cf35e",
-    "lastModified": "2026-12-22"
+    "hash": "90839f05eabcae162097c385cfb46dc7a17c35f6",
+    "lastModified": "2026-12-28"
   },
   "/videos/for-god-so-loved-with-lyrics-in-english-and-kyrgyz-joel-sowards-s-song-kyrgyz-d52kx09u/": {
-    "hash": "e30c2987f86bb3d21ed1778d57052a28761bb6ce",
-    "lastModified": "2026-12-22"
+    "hash": "925d1203036baa9f81ea1f2b895938805143065d",
+    "lastModified": "2026-12-28"
   },
   "/videos/generational-worship-gujarati-with-english-subtitles-gujarati-eownzyiy/": {
-    "hash": "ac5f56e34f49f5f3447bd59bf07811b1c0174317",
-    "lastModified": "2026-12-22"
+    "hash": "a3a35242593317e4c4865e2bea7497958cef08a0",
+    "lastModified": "2026-12-28"
   },
   "/videos/georgian-orthodox-chant-christ-is-risen-with-english-subtitles-georgian-ii1ru3zs/": {
-    "hash": "f6bc8491f03d76c6b28710e1e20d891883c54bd8",
-    "lastModified": "2026-12-22"
+    "hash": "2dc662f5f996bc6658ea146d62c84fbfd4f607e2",
+    "lastModified": "2026-12-28"
   },
   "/videos/god-i-look-to-you-bethel-music-bondye-mwen-gade-ou-haitian-creole-translation-haitian-creole-cknaluju/": {
-    "hash": "422da4679ffacabbd939932b2f46d501ba2aeba0",
-    "lastModified": "2026-12-22"
+    "hash": "f739c4b30af589bacfc6c25ff24f6aaa870be148",
+    "lastModified": "2026-12-28"
   },
   "/videos/god-of-heaven-and-earth-tongan-translation-tongan-zlc4hz9g/": {
-    "hash": "6ecf01e698dafc80f3b0cc408067ec14b45b4b21",
-    "lastModified": "2026-12-22"
+    "hash": "994c45a5ff724e8b1f985d5fcd23144f60123c22",
+    "lastModified": "2026-12-28"
   },
   "/videos/golokoka-yaka-lyrics-with-english-translation-luganda-gospel-song-by-kirwana-mcafrica-luganda-3e4fkeqo/": {
-    "hash": "0f252095a1b8a48bbde1109902c4aaa08653f6c8",
-    "lastModified": "2026-12-22"
+    "hash": "49ee909dd7856f6f26701c6636df53dacc2a4f92",
+    "lastModified": "2026-12-28"
   },
   "/videos/good-good-father-maori-worship-translated-maori-rrmf7qzo/": {
-    "hash": "19f5db08b15887112f9b7526b1b9f48546c7c12f",
-    "lastModified": "2026-12-22"
+    "hash": "8968cd953c4e14e7b0b7280b4be303d5f24432f8",
+    "lastModified": "2026-12-28"
   },
   "/videos/goodness-of-god-english-muumwmv4/": {
-    "hash": "e8dfe7d47ea5dd8f0980dde79d170fc2c7ec05b6",
-    "lastModified": "2026-12-22"
+    "hash": "0ce1d5475d5345c1d23d5c902d104cc16ebb33ef",
+    "lastModified": "2026-12-28"
   },
   "/videos/goodness-of-god-khasi-tqxz8m1k/": {
-    "hash": "ccad691f26daa2b0b78a8b51d09745f12c8eb7ab",
-    "lastModified": "2026-12-22"
+    "hash": "5880cb68136f7babc6ddd8cb3d5982388d71ba0e",
+    "lastModified": "2026-12-28"
   },
   "/videos/goodness-of-god-khmer-qm2vag08/": {
-    "hash": "41310ef228b5bb093b3e7d5d0b1b9eb8f6d1f707",
-    "lastModified": "2026-12-22"
+    "hash": "392920733d97bba0955201a6f0591b9e787cc70a",
+    "lastModified": "2026-12-28"
   },
   "/videos/goodness-of-god-kinyarwanda-9kelfbgs/": {
-    "hash": "5e7f9da8d1f9b9a7fcfb90316e230a3a919673b1",
-    "lastModified": "2026-12-22"
+    "hash": "c1c8e8fdb3021c4d6bf7a5b60a63672b77919055",
+    "lastModified": "2026-12-28"
   },
   "/videos/goodness-of-god-mizo-fd2cvtac/": {
-    "hash": "b2d18d9b26b88b1056155a8eab5325cb3af8745d",
-    "lastModified": "2026-12-22"
+    "hash": "5678591e9ad42fd44006056cafa9d27eb3bb7d77",
+    "lastModified": "2026-12-28"
   },
   "/videos/goodness-of-god-tagalog-filipino-huyskwya/": {
-    "hash": "659966bf7f04158eeca3a93ed549c81353a71ba3",
-    "lastModified": "2026-12-22"
+    "hash": "070731947cdb1ed33acf09ac5885ba4cc18dd578",
+    "lastModified": "2026-12-28"
   },
   "/videos/goodness-of-god-version-wolof-groupe-leer-dans-weyou-dibber-bi-paroles-magal-yessu-4-wolof-fwzntyqc/": {
-    "hash": "65697295661b9a774d654d9865a15d21d1ecf413",
-    "lastModified": "2026-12-22"
+    "hash": "bf3a031d17661ade18d846380d286a563b15e0e7",
+    "lastModified": "2026-12-28"
   },
   "/videos/gospel-band-akan-lyric-abibi-dwom-ministration-akan-o8upqp1w/": {
-    "hash": "8dd435de60e82f4536d8311d394e2daacc4109dc",
-    "lastModified": "2026-12-22"
+    "hash": "13e42622e1218f59846aafc5ab2d277c8e335f19",
+    "lastModified": "2026-12-28"
   },
   "/videos/gospel-rhumba-english-translation-mokonzi-na-motema-savior-of-my-heart-lingala-worship-lingala-rms9vk34/": {
-    "hash": "2eb1eae8e5f6cc021dd08306a281a38683f594da",
-    "lastModified": "2026-12-22"
+    "hash": "201d96eeeb0127949ad0b30aabf14a873ca713da",
+    "lastModified": "2026-12-28"
   },
   "/videos/graves-into-gardens-spanish-0fkej3oy/": {
-    "hash": "796cdd7095cfc13399d455295da9c2d607b71465",
-    "lastModified": "2026-12-22"
+    "hash": "58b1863a4dc24459dbf2ea8605e443688bcf4adf",
+    "lastModified": "2026-12-28"
   },
   "/videos/graves-into-gardens-ukrainian-r5f3rfrs/": {
-    "hash": "661d06c875b1f78124785a77af9ff0fbb73402b5",
-    "lastModified": "2026-12-22"
+    "hash": "8e4d4d8fd5fcec139d7db7fa9b07b32f6ba4376e",
+    "lastModified": "2026-12-28"
   },
   "/videos/great-are-you-lord-english-02shcais/": {
-    "hash": "602242fa5412780057548581302657a2cc3f5633",
-    "lastModified": "2026-12-22"
+    "hash": "038c1a6eb5af9c9586b8ba4c90f3b55c3e79a774",
+    "lastModified": "2026-12-28"
   },
   "/videos/great-are-you-lord-malayalam-n8af4k5c/": {
-    "hash": "b1e3d9fdaaf38c2234616df4551b605fdde19ace",
-    "lastModified": "2026-12-22"
+    "hash": "6bb9bc2ea46f7006b28d2c48156a7942e294097f",
+    "lastModified": "2026-12-28"
   },
   "/videos/great-is-thy-faithfulness-english-qkhhnpci/": {
-    "hash": "e96da3325b56ad08462681aa5dddbc4dc969e1ee",
-    "lastModified": "2026-12-22"
+    "hash": "855b2174bb453ac517da50722dc56e7e27df78d2",
+    "lastModified": "2026-12-28"
   },
   "/videos/great-is-thy-faithfulness-yoruba-fqg6upwa/": {
-    "hash": "e3388a1247d15bb15fe1badf52a25eb23263a573",
-    "lastModified": "2026-12-22"
+    "hash": "f21f7cd81339f0ea57c7a1e50da78b82b0d03800",
+    "lastModified": "2026-12-28"
   },
   "/videos/gujarati-christian-worship-lyrics-song-gujarati-y60edzca/": {
-    "hash": "f61f3be62fdfeba9870f83bf4cb36fd2e28b5130",
-    "lastModified": "2026-12-22"
+    "hash": "aa4bf2944395a0a30cbf5ea6ef6775f265903880",
+    "lastModified": "2026-12-28"
   },
   "/videos/haskamak-karanna-ps-r-j-moses-sinhala-worship-song-translated-sinhala-j8ivcrow/": {
-    "hash": "b545cffb12d48357c4b9374f71334a5829e6533a",
-    "lastModified": "2026-12-22"
+    "hash": "9a5824f0c88b73f3bc8f4225749af13f0eda2887",
+    "lastModified": "2026-12-28"
   },
   "/videos/have-faith-final-with-lao-lyrics-lao-nluiuqjc/": {
-    "hash": "848d1d9358cdb40580295c111cd9c16a00f21ae6",
-    "lastModified": "2026-12-22"
+    "hash": "cdd517d86f07c792be3bc75fc13436f7b4d52ba9",
+    "lastModified": "2026-12-28"
   },
   "/videos/here-i-am-to-worship-english-knvkk2gy/": {
-    "hash": "90bc833ec2bed997b7104f6d16952bd74ccfa3ca",
-    "lastModified": "2026-12-22"
+    "hash": "ebae958d789d30d92ddc201bbb1e23df006452d9",
+    "lastModified": "2026-12-28"
   },
   "/videos/here-i-am-to-worship-german-nxhdeose/": {
-    "hash": "49579ace503e2b660531e462284e9d20ae03d098",
-    "lastModified": "2026-12-22"
+    "hash": "fa55f2418d1db632385705b7f716e8dd9dfb4c26",
+    "lastModified": "2026-12-28"
   },
   "/videos/here-i-am-to-worship-somali-lyric-somali-vpkbtla0/": {
-    "hash": "f9586eea04cc4540fd8afbc07192654155ac8939",
-    "lastModified": "2026-12-22"
+    "hash": "57ec61536008c5d019747602908f0078414f1e9d",
+    "lastModified": "2026-12-28"
   },
   "/videos/heyr-himna-smi-ur-with-subtitles-icelandic-hymn-in-train-station-icelandic-fu2mgicm/": {
-    "hash": "030ffec9e8e06130fc8ebc98fa5640db96bd99bc",
-    "lastModified": "2026-12-22"
+    "hash": "de726e4cc560cadc70ebd3257de64ed67988d20a",
+    "lastModified": "2026-12-28"
   },
   "/videos/hillsong-born-is-the-king-it-s-christmas-slovak-english-subtitles-slovak-t5aeqauc/": {
-    "hash": "c982d2a58e06b0ee01cf9317a2865029c489a4f4",
-    "lastModified": "2026-12-22"
+    "hash": "cb49a6adffa44075f51545ceca8fa311f3c18e9a",
+    "lastModified": "2026-12-28"
   },
   "/videos/holy-forever-english-gxkemcrk/": {
-    "hash": "ddda5371b66996beebc54f8b616fdbb5392d1170",
-    "lastModified": "2026-12-22"
+    "hash": "98341fde6e1ff8dd95f445033187d7ce4a6b1db6",
+    "lastModified": "2026-12-28"
   },
   "/videos/holy-forever-mandarin-chinese-fsswiquy/": {
-    "hash": "603913dbbff69a21bdc82204717ce2c40586c5c9",
-    "lastModified": "2026-12-22"
+    "hash": "7cb679a64a19f44f089a4768220d464dafa2bee9",
+    "lastModified": "2026-12-28"
   },
   "/videos/holy-forever-polish-e23waidm/": {
-    "hash": "c959b5ffce43361fc0b2f57da8ae7c150f631ee6",
-    "lastModified": "2026-12-22"
+    "hash": "4755e0c8a744b69b64cd4aad4acaadc1d2a7667f",
+    "lastModified": "2026-12-28"
   },
   "/videos/hosanna-indonesian-g87dzgcg/": {
-    "hash": "5ed5e68bd5084462d98e5594b2282be59e348b81",
-    "lastModified": "2026-12-22"
+    "hash": "bc44be83f5621ed6a3a1906050314406c60c50cd",
+    "lastModified": "2026-12-28"
   },
   "/videos/hosanna-vietnamese-p15gy4rk/": {
-    "hash": "7639cd9f262f331aa7affb9f1a150f7c279de7d1",
-    "lastModified": "2026-12-22"
+    "hash": "9057637ff05a63d9d509b2991cfc45af0b93a297",
+    "lastModified": "2026-12-28"
   },
   "/videos/how-deep-the-father-s-love-for-us-nepali-ciwd68mq/": {
-    "hash": "bc28f5a423c05dbea76024c067135ca666490e35",
-    "lastModified": "2026-12-22"
+    "hash": "e087141976d1131c2724f107917d2d99906cf5d5",
+    "lastModified": "2026-12-28"
   },
   "/videos/how-great-is-our-god-english-18rsvjhk/": {
-    "hash": "15b8089f2c552fd1c75c8036092d78bc4ffd1b06",
-    "lastModified": "2026-12-22"
+    "hash": "7a6baaa9a1119287a15b48850b3abfe3099eb994",
+    "lastModified": "2026-12-28"
   },
   "/videos/how-great-is-our-god-hebrew-dfolkmjm/": {
-    "hash": "29e91a464aab6a4613447c43cf5e32731537ced2",
-    "lastModified": "2026-12-22"
+    "hash": "8fef55f8aaf9f3c1ae023e2863a84a4d84acde97",
+    "lastModified": "2026-12-28"
   },
   "/videos/how-great-is-our-god-telugu-i7dwxyhu/": {
-    "hash": "c7dfd0eb613b9363a3e48969fede629d922c076a",
-    "lastModified": "2026-12-22"
+    "hash": "8cace5f952fee3cff76d6ca2e3641f381a72ab93",
+    "lastModified": "2026-12-28"
   },
   "/videos/how-great-thou-art-english-fgo8kmns/": {
-    "hash": "166370378609be8d18f2d5120f3f16e765a54359",
-    "lastModified": "2026-12-22"
+    "hash": "b0410a443a56ddb59983d4a060595be583d89752",
+    "lastModified": "2026-12-28"
   },
   "/videos/hymn-242-mujje-eri-yesu-temurwawo-luganda-church-of-uganda-gospel-music-lyrics-luganda-jmrjxejy/": {
-    "hash": "e2c3f018bfcf1784bd63efe47bbfa2eda2aebae8",
-    "lastModified": "2026-12-22"
+    "hash": "2742687f1d35ba647573df42333bf39b4a1edb1f",
+    "lastModified": "2026-12-28"
   },
   "/videos/hymn-of-heaven-dutch-2msshig4/": {
-    "hash": "1bb392260ec258ad1ea2e6d8a2bbe38225f70396",
-    "lastModified": "2026-12-22"
+    "hash": "1ec5ae623424b19eb654ad45c0d87df54b6650aa",
+    "lastModified": "2026-12-28"
   },
   "/videos/hymn-of-heaven-khasi-pmzrnqhq/": {
-    "hash": "e3609ca91beae01c0e9aeacb1a8c93f1a234bb0c",
-    "lastModified": "2026-12-22"
+    "hash": "faef68dfd57e55cc4179fa34ce1ae55ee9d54704",
+    "lastModified": "2026-12-28"
   },
   "/videos/i-speak-jesus-cover-swahili-and-shona-translation-official-music-video-by-gershwin-and-joyce-shona-atjspezi/": {
-    "hash": "854fef3a58246e800d2e1bbd0e187e90a0027c45",
-    "lastModified": "2026-12-22"
+    "hash": "872cdeb8167ffd2e31ea47ca03db16e133752696",
+    "lastModified": "2026-12-28"
   },
   "/videos/i-speak-jesus-english-z8vdmg20/": {
-    "hash": "3e33142532dc135b028492bb11926fe5fcfb48c9",
-    "lastModified": "2026-12-22"
+    "hash": "f1a09bc5ad6b1d57113d6ab9a8d153c68365611b",
+    "lastModified": "2026-12-28"
   },
   "/videos/i-surrender-by-hillsong-tajik-translation-taslimi-tu-tajik-zyw3xdci/": {
-    "hash": "2d9974332b6387fc1f79112e5193926e85d51316",
-    "lastModified": "2026-12-22"
+    "hash": "8b5a5715499821d9b94886f450f4e50524a14eb2",
+    "lastModified": "2026-12-28"
   },
   "/videos/i-will-exalt-you-fijian-lyrics-hillsong-chapel-fijian-awaac4ek/": {
-    "hash": "85facf0e704994442821d95f3141816ce64c6653",
-    "lastModified": "2026-12-22"
+    "hash": "e5b2ad340a444323fcdeb4bea09acefb3de211f4",
+    "lastModified": "2026-12-28"
   },
   "/videos/ikm-worship-team-loto-fa-afetai-gratitude-samoan-translation-samoan-jfgovepq/": {
-    "hash": "06f6484c75732edd3441d1acb6040a38f6e33633",
-    "lastModified": "2026-12-22"
+    "hash": "8f83e1a31e701b0edd7af5ec69cefcaef9965b86",
+    "lastModified": "2026-12-28"
   },
   "/videos/in-christ-alone-english-63oi38rq/": {
-    "hash": "03197aa84983fe07ef1c8695bb5e4b9fcba68db4",
-    "lastModified": "2026-12-22"
+    "hash": "303d19fbe10512d232d2ebc8f1da30f0e71d2842",
+    "lastModified": "2026-12-28"
   },
   "/videos/ina-agwo-oria-powerful-igbo-worship-lyrics-video-praise-marshal-feat-seed-of-grace-igbo-nplwn3gw/": {
-    "hash": "3e083d5c29df8aec861e684987596bca33a9691f",
-    "lastModified": "2026-12-22"
+    "hash": "3d3e1ccb0c7855cf82e932f5e7924b799b4fbfc7",
+    "lastModified": "2026-12-28"
   },
   "/videos/inger-ama-devla-ande-cie-wast-kwiek-gypsy-christian-worship-english-hungarian-subtitle-hungarian-kki4tihw/": {
-    "hash": "c224c58dcda89c587e39539bfbf2273c9a13fc92",
-    "lastModified": "2026-12-22"
+    "hash": "f4d8749e173ff4d852ae9727572925cdafe64fbd",
+    "lastModified": "2026-12-28"
   },
   "/videos/irish-worship-song-mighty-hand-mighty-god-songs-of-seven-languages-lyrics-by-rev-jj-irish-mpggzv7e/": {
-    "hash": "e709146589374e14199fd7e9d9e243da289bc570",
-    "lastModified": "2026-12-22"
+    "hash": "76060dd2012a7f93a752b7aff8bca866556cb8a4",
+    "lastModified": "2026-12-28"
   },
   "/videos/jehovah-yi-ga-lyrics-with-english-translation-praise-praiseandworship-worship-ga-js0dyziw/": {
-    "hash": "d6fb6eed60f1f1d8e930c15410927fe511638018",
-    "lastModified": "2026-12-22"
+    "hash": "cd0aa4234068f0f5928660fb93815de815af37b8",
+    "lastModified": "2026-12-28"
   },
   "/videos/jesus-lover-of-my-soul-malayalam-ck2hgc54/": {
-    "hash": "676106ab44e73a06f2279bfd8f34a275e9a7db52",
-    "lastModified": "2026-12-22"
+    "hash": "91bf4153511522824228586e612cad510e6a8626",
+    "lastModified": "2026-12-28"
   },
   "/videos/jireh-french-wvgklu3y/": {
-    "hash": "74f8916710ee26d26acd4aa3cea454fe9dc6af8c",
-    "lastModified": "2026-12-22"
+    "hash": "2641d16229f79b4a457d128dcc53b49cfa5a6a22",
+    "lastModified": "2026-12-28"
   },
   "/videos/jireh-italian-zkjl3z8g/": {
-    "hash": "73130947b434bfefca44ca052e86511fe1eab3eb",
-    "lastModified": "2026-12-22"
+    "hash": "e0a38cfee97bea592167f1ad211e5f35fb7cfe12",
+    "lastModified": "2026-12-28"
   },
   "/videos/jos-maatamme-ei-rakenna-virsi-582-finnish-hymn-sanat-english-lyrics-finnish-srvzxkhy/": {
-    "hash": "51679270e2acfb8f4176a2e1388302e0e97ef193",
-    "lastModified": "2026-12-22"
+    "hash": "09e7feb186bbe2cb953be5ef541712f6a1070f9e",
+    "lastModified": "2026-12-28"
   },
   "/videos/kai-ne-natsuwar-zuciyata-deep-hausa-worship-english-subtitles-hausa-orfmzrem/": {
-    "hash": "8b627792bc9c533861db81b151117118fbbe96c9",
-    "lastModified": "2026-12-22"
+    "hash": "a9b40d8ae0665d3d5ca2dc11fc263116c4f72944",
+    "lastModified": "2026-12-28"
   },
   "/videos/karaoke-nada-rendah-sakjeke-aku-nderek-gusti-lagu-rohani-jawa-lirik-e-09-javanese-4sh8xpxy/": {
-    "hash": "22a91ef9553b7016a29557bf1b7b5372f3c3ca8c",
-    "lastModified": "2026-12-22"
+    "hash": "760afa11e04f7d6b0aa2626b8c344fe0f567b800",
+    "lastModified": "2026-12-28"
   },
   "/videos/karaoke-natal-iki-berarti-lagu-rohani-natal-jawa-instrumental-lirik-javanese-taovqtwu/": {
-    "hash": "b3ba4f883e18d6e675b0d90b767916208dd9a83c",
-    "lastModified": "2026-12-22"
+    "hash": "99dd0e252e41c23ec8d22c46df66d4c97385fa04",
+    "lastModified": "2026-12-28"
   },
   "/videos/karaoke-with-turkish-lyrics-bu-dag-bana-ver-rab-give-me-this-mountain-by-new-creation-worship-turkish-rlfoyboo/": {
-    "hash": "1090f07b6914a7ab4b561060bad296d49a55924f",
-    "lastModified": "2026-12-22"
+    "hash": "bb92c165861747a2e50cc975aac0340d1eb91839",
+    "lastModified": "2026-12-28"
   },
   "/videos/ke-a-boka-i-will-praise-praise-and-worship-sesotho-x-english-lyric-video-sesotho-rnnxwmxs/": {
-    "hash": "1934b09586dd65cc6082a08b90ea94cadf07adf4",
-    "lastModified": "2026-12-22"
+    "hash": "a9819b2e1b0db47c3e332465fce55eb7182c1182",
+    "lastModified": "2026-12-28"
   },
   "/videos/ki-dore-pahoru-christian-assamese-lyrics-song-assamese-t6mgugd4/": {
-    "hash": "29ac0ccfae9ca922823d67e95788bde090bbe0eb",
-    "lastModified": "2026-12-22"
+    "hash": "41b27c9694f233d70536745bb7ddfd97b066ce3b",
+    "lastModified": "2026-12-28"
   },
   "/videos/king-of-kings-english-icfwiepg/": {
-    "hash": "2f852d10f8b17e36325b4377c38c1aa41db42402",
-    "lastModified": "2026-12-22"
+    "hash": "2578dc09403c5d658834cf0e98bc25b7211a2625",
+    "lastModified": "2026-12-28"
   },
   "/videos/king-of-kings-majesty-english-kpps83x4/": {
-    "hash": "06da2296f5d72f33a2fbaa568e93b28f82676fbb",
-    "lastModified": "2026-12-22"
+    "hash": "61c364ff2e1c21c45222e8cebda372aa3827a1da",
+    "lastModified": "2026-12-28"
   },
   "/videos/kumama-papa-praise-the-father-lyrics-video-english-and-lingala-best-worship-and-praise-song-2022-lingala-42wjssek/": {
-    "hash": "f56790e93841cea63d5cdf07f8bfb2d524093656",
-    "lastModified": "2026-12-22"
+    "hash": "7628bded3d8fc647cff5ea9163d0e08d8022003d",
+    "lastModified": "2026-12-28"
   },
   "/videos/lagu-pujian-rohani-batak-i-hosana-singers-i-ise-do-ale-alenta-official-lyric-video-batak-x386cvmg/": {
-    "hash": "4c0e0bffd89c2d50fa78717258d86c106145520e",
-    "lastModified": "2026-12-22"
+    "hash": "531d0f1d7e0344ff5534927c38ac7749934fc754",
+    "lastModified": "2026-12-28"
   },
   "/videos/le-bala-kotuwa-thula-sinhala-geethika-worship-songs-lyrics-video-sinhala-50zfg230/": {
-    "hash": "ccad2c27b2bce3555acab5cb8766c3ea3073d5b7",
-    "lastModified": "2026-12-22"
+    "hash": "5bb21d7650f8979b9a7173c10d01214a055d2ae6",
+    "lastModified": "2026-12-28"
   },
   "/videos/lets-learn-the-correct-lyrics-of-these-our-favorite-akan-twi-worship-songs-by-bobby-twi-k6kmb6l4/": {
-    "hash": "7da318126809b88a2a1b9a87051baa74433df86e",
-    "lastModified": "2026-12-22"
+    "hash": "3c0271023c17f23c1c8ebb02fc32f149980e510b",
+    "lastModified": "2026-12-28"
   },
   "/videos/life-worship-closer-danish-translation-lyric-video-danish-k4rrsnow/": {
-    "hash": "86bd754f375e232d01852c2b1b2c0d95eb8feda4",
-    "lastModified": "2026-12-22"
+    "hash": "33718615c22cb97edce045d38e77072b4366826b",
+    "lastModified": "2026-12-28"
   },
   "/videos/liturgy-of-armenian-church-soorp-soorp-english-and-latin-subtitled-armenian-f0lhgzk4/": {
-    "hash": "b258bbea315667fdc14187e7b23fea765c146b03",
-    "lastModified": "2026-12-22"
+    "hash": "16ae50c6a2d9248b8520ca23d7b52232f86b754f",
+    "lastModified": "2026-12-28"
   },
   "/videos/living-hope-english-fxxdvo6w/": {
-    "hash": "56117ab3c7033629cc988853e4f5ed094ac3fbd6",
-    "lastModified": "2026-12-22"
+    "hash": "b4fa7ecd29808c5dac3fd07820b386553f481c0d",
+    "lastModified": "2026-12-28"
   },
   "/videos/living-hope-mizo-dqv1cs3m/": {
-    "hash": "fde0c104e8d9961303d2d2f1dfac43764234d6af",
-    "lastModified": "2026-12-22"
+    "hash": "9887ea9767e09336b5d63306f7b1354b8f2b02bb",
+    "lastModified": "2026-12-28"
   },
   "/videos/long-ples-hide-bilong-mi-tok-pisin-worship-english-subtitles-tok-pisin-fmskivzw/": {
-    "hash": "ab00343b140171d7de3229c92bc72228a2c58fd5",
-    "lastModified": "2026-12-22"
+    "hash": "589bbe8ddd516522dbef5ec17e86cdba0b934d7e",
+    "lastModified": "2026-12-28"
   },
   "/videos/lord-i-need-you-german-ezpkuvss/": {
-    "hash": "aaa3bc32b6cd14ce28d209dbe26ad506c52aa225",
-    "lastModified": "2026-12-22"
+    "hash": "65a91d209b3b4c2525a6be390ef38af73626287d",
+    "lastModified": "2026-12-28"
   },
   "/videos/maa-samagama-inna-yesuni-ps-r-j-moses-sinhala-worship-song-translated-sinhala-de5m8eym/": {
-    "hash": "733374357ddf70fb5037f8ebd381d8a005aebedc",
-    "lastModified": "2026-12-22"
+    "hash": "76a169c6b2019f1ec931ccf0ec9d09f97958f90c",
+    "lastModified": "2026-12-28"
   },
   "/videos/main-nhi-kalla-punjabi-masih-lyrics-song-2021-ankur-narula-ministry-punjabi-nixf1ukw/": {
-    "hash": "063f5fe63e8f3f3611aba0877d441635e843cf3b",
-    "lastModified": "2026-12-22"
+    "hash": "270b99d3ba70b1dde30485c8a1f527b4c01afaea",
+    "lastModified": "2026-12-28"
   },
   "/videos/man-of-sorrows-by-hillsong-worship-translated-into-hmong-hmong-9mfq8hd8/": {
-    "hash": "7ac2500c1bfa9480b914a0b6b3de20a84ae30444",
-    "lastModified": "2026-12-22"
+    "hash": "e45460329ce9c0b4d934530b9c3f60907405d740",
+    "lastModified": "2026-12-28"
   },
   "/videos/marathi-church-song-dhanyavad-yeshula-lyrics-song-marathi-0tgkoijg/": {
-    "hash": "3791e82d1e5ae29468efcfc1af28c78504b0b8a5",
-    "lastModified": "2026-12-22"
+    "hash": "9dd0993675c2d1ac4c8dbbf744bff5fb0e3c84a2",
+    "lastModified": "2026-12-28"
   },
   "/videos/margi-salib-paduka-the-way-of-the-cross-dalane-salib-mu-javanese-official-lyric-video-javanese-ltcbqkja/": {
-    "hash": "a58957f5789049b1e2bc8c3af0dc277a4bee5b24",
-    "lastModified": "2026-12-22"
+    "hash": "0f50483ed04751c2b3d26ca77a03d4d6fff1d67c",
+    "lastModified": "2026-12-28"
   },
   "/videos/michael-octavius-agnus-dei-kannada-translation-new-worship-song-kannada-mggpsggk/": {
-    "hash": "e9eaa9b2a79d126ec03cd9e7b4c2d5f76a22353a",
-    "lastModified": "2026-12-22"
+    "hash": "87922ac54c29570d52f5575c4b6f4abf58669720",
+    "lastModified": "2026-12-28"
   },
   "/videos/mighty-to-save-english-3kcl4ueq/": {
-    "hash": "413858b4ef467f2f4b7c135d4c097dee4e303188",
-    "lastModified": "2026-12-22"
+    "hash": "74aa8f0627cc2e500b2d307d4dabe32346031b2c",
+    "lastModified": "2026-12-28"
   },
   "/videos/mighty-to-save-italian-dksq6g1s/": {
-    "hash": "b4a3fa748d4991342aebdfef5be0187119720607",
-    "lastModified": "2026-12-22"
+    "hash": "59fc23cfda14b6df34ccc29f4d109235250a8384",
+    "lastModified": "2026-12-28"
   },
   "/videos/min-raddning-my-portion-swedish-translation-isla-vista-worship-swedish-ohsihqkm/": {
-    "hash": "9b24320fa8a38713ddcbb7e1bf3b83b1a4f4be62",
-    "lastModified": "2026-12-22"
+    "hash": "93bc9119bdd76b69f1fc7d0318ecc727cb8e4dc5",
+    "lastModified": "2026-12-28"
   },
   "/videos/miqedem-ashrei-ha-ish-psalm-1-slovenian-lyrics-slovenian-sfibgdg0/": {
-    "hash": "837870849c0e88640b27cf2b6ff11f3bece2fd90",
-    "lastModified": "2026-12-22"
+    "hash": "ae07eac87696642fdbe69823f6883a873cf620f4",
+    "lastModified": "2026-12-28"
   },
   "/videos/mirga-bita-hinlalu-lyrics-in-english-subtitles-by-pst-losh-new-oromo-worship-song-oromo-sdtgmkru/": {
-    "hash": "d5938b683530abfe54eb7a5d15919e8bc4d39e90",
-    "lastModified": "2026-12-22"
+    "hash": "e9ea67f1115e0279c377b2e14e93a60cb9140f78",
+    "lastModified": "2026-12-28"
   },
   "/videos/mubarak-matthew-5-3-12-punjabi-with-english-subtitles-punjabi-tq6ctbqs/": {
-    "hash": "c9afda1ee1f7b752642a9224d55f6fde463eccf0",
-    "lastModified": "2026-12-22"
+    "hash": "0298b0e028e81d211cd27915cd75b58e38d1ea8c",
+    "lastModified": "2026-12-28"
   },
   "/videos/ndagushaka-iteka-by-serge-tuyiramye-kinyarwanda-gospel-video-lyrics-kinyarwanda-k0rjgv7g/": {
-    "hash": "38135e756d8773914c3a79a0dc9f66da5af038ca",
-    "lastModified": "2026-12-22"
+    "hash": "3226e502c6082e50888e76e71706d278a86a5107",
+    "lastModified": "2026-12-28"
   },
   "/videos/new-amharic-mezmur-tamirat-haile-new-protestant-amharic-worship-song-lyrics-amharic-pa0w95bk/": {
-    "hash": "6df269f86dd293f48a8626069b71a9c58e253c9a",
-    "lastModified": "2026-12-22"
+    "hash": "3de45aae0ded88432fa45f6ae83ba9e5cfcc06e9",
+    "lastModified": "2026-12-28"
   },
   "/videos/new-mezmur-tigrinya-lyric-clip-iii-iii-christlovemedia-tigrinya-m13fojhc/": {
-    "hash": "34779a19a8d9432477501369dd2287a4c594f109",
-    "lastModified": "2026-12-22"
+    "hash": "3fb0b316e3ce22004e687fdf9dbacc7f9034809b",
+    "lastModified": "2026-12-28"
   },
   "/videos/new-odia-lyrics-christian-full-song-by-gitanjali-bhatra-s-b-music-2024-odia-r3mvhdvs/": {
-    "hash": "81ec427da8b13069b08194e2e143b8ace6f74d48",
-    "lastModified": "2026-12-22"
+    "hash": "9e54e6d2ccf52ecb942233aef5566024b9ef7d1e",
+    "lastModified": "2026-12-28"
   },
   "/videos/new-punjabi-masih-lyrics-song-2021-ankur-narula-ministry-punjabi-ptjlky8w/": {
-    "hash": "9f15eb5d096a6fcb449a89068d03cfe0baae430b",
-    "lastModified": "2026-12-22"
+    "hash": "57a331de92fddd37c47f7613032f3fd9f9a36a76",
+    "lastModified": "2026-12-28"
   },
   "/videos/ngiyabonga-nkosi-thank-you-lord-ndebele-zulu-and-english-gospel-official-lyric-video-ndebele-m0f3o6we/": {
-    "hash": "a09be53d0a2d69c12a53dc4459a051ad1120127e",
-    "lastModified": "2026-12-22"
+    "hash": "f84bc89ae97613da4a7864213fa964d954ed62a1",
+    "lastModified": "2026-12-28"
   },
   "/videos/ni-naka-ne-song-by-jobie-i-am-yours-jesus-hausa-lyrics-meaning-hausa-bcnbk2cm/": {
-    "hash": "471ebf8a6571e23a1d90cac90993554d2f82f860",
-    "lastModified": "2026-12-22"
+    "hash": "8573f0633887185944c44d8c5839e2c3d1494231",
+    "lastModified": "2026-12-28"
   },
   "/videos/no-longer-slaves-hebrew-wxvv4mfg/": {
-    "hash": "fe2d087a8f62f7bd86f3b82ee4c73b9be21104aa",
-    "lastModified": "2026-12-22"
+    "hash": "c9a27d969302d283f203f958cf8c89e00149d80e",
+    "lastModified": "2026-12-28"
   },
   "/videos/no-longer-slaves-japanese-9x7kfnks/": {
-    "hash": "a8685de45d09192b5b8212a6021bc8dde58b2d36",
-    "lastModified": "2026-12-22"
+    "hash": "f1d2fc3a84c1070ae2ca24facd1868cff9875368",
+    "lastModified": "2026-12-28"
   },
   "/videos/o-come-to-the-altar-portuguese-mregc4ew/": {
-    "hash": "f126f2f23f1efeb7048e9ce174cf10eadb2a8c6c",
-    "lastModified": "2026-12-24"
+    "hash": "5770b29e8e2014019897a641778d6369048f5506",
+    "lastModified": "2026-12-28"
   },
   "/videos/o-praise-the-name-anastasis-english-pifdpnkc/": {
-    "hash": "4ce40144c7547605b1454929d5f992195fcac217",
-    "lastModified": "2026-12-22"
+    "hash": "75ea7e1d09f53c35ad505588f79303462dc17205",
+    "lastModified": "2026-12-28"
   },
   "/videos/oceans-where-feet-may-fail-burmese-myanmar-ww3fbhow/": {
-    "hash": "a8de32edf09db8b46bfb83200380cae17781f7c2",
-    "lastModified": "2026-12-22"
+    "hash": "6f973c58c5c4826f181d440586ffe9ec5282482b",
+    "lastModified": "2026-12-28"
   },
   "/videos/oceans-where-feet-may-fail-vietnamese-wqbpnc3g/": {
-    "hash": "4cd9188f191e9e82b622f2ff670f44e244a60966",
-    "lastModified": "2026-12-22"
+    "hash": "24dd4974c9df917494e8224a1a24cb9c5081bbb5",
+    "lastModified": "2026-12-28"
   },
   "/videos/odia-christian-song-ishwara-prema-chadi-parena-eng-subtitles-odia-g04rtf8m/": {
-    "hash": "0ec75f160f27b5f83b5cad7b5bddb62b1e1339cf",
-    "lastModified": "2026-12-22"
+    "hash": "8d64a32eccc5a5131ec61cbdbc9f8545b54e2d3e",
+    "lastModified": "2026-12-28"
   },
   "/videos/olina-ennyiike-kyembogo-sda-church-choir-kinyarwanda-translation-lyrics-video-kinyarwanda-mizrrgvm/": {
-    "hash": "b1bc83b6f018fd056fb1a6fe1958767af8f66726",
-    "lastModified": "2026-12-22"
+    "hash": "7e1c8cdc554ba6ef97568ad1664a4854eded798f",
+    "lastModified": "2026-12-28"
   },
   "/videos/omwoyo-omutukuvu-nga-azze-old-luganda-church-psalm-lyrics-luganda-ujket8oe/": {
-    "hash": "34fe43fea4feba44bbca8f215ab8f903ddde42fd",
-    "lastModified": "2026-12-22"
+    "hash": "7aaf400092999529a6b8c8277d94183c1bcc3a0f",
+    "lastModified": "2026-12-28"
   },
   "/videos/only-a-holy-god-telugu-4ja5oo9o/": {
-    "hash": "e12abe19797a32f5bb4954a3d75c4433c77b84b8",
-    "lastModified": "2026-12-22"
+    "hash": "b4ab30ab82065da624ad67977c9f1b9a44feb80a",
+    "lastModified": "2026-12-28"
   },
   "/videos/paduka-welasana-kawula-tembang-rohani-jawa-tentang-tobat-and-pangapura-lirik-cc-javanese-jpleuwwe/": {
-    "hash": "8ce9e6a6bfcd89477ad1ad91a6228f9f013f2a59",
-    "lastModified": "2026-12-22"
+    "hash": "a0152ea0b96286954feeb983f4b4d688167615d9",
+    "lastModified": "2026-12-28"
   },
   "/videos/petra-adonai-s-hrvatskim-prijevodom-croatian-subtitles-from-back-to-the-rock-live-croatian-8p4x34ya/": {
-    "hash": "d3ba0714b1f86cc1bd3978f9510d1d3f8e9b63ec",
-    "lastModified": "2026-12-22"
+    "hash": "7d65964c358d1bfcec8dc0a255a1c551a57e729c",
+    "lastModified": "2026-12-28"
   },
   "/videos/poritran-poritran-assamese-lyrics-song-assamese-qihrsxvo/": {
-    "hash": "b8a07d4a64483079994d01f95f98ac11fdb309ff",
-    "lastModified": "2026-12-22"
+    "hash": "1481d90e635820b06898b997f7b7635fa186698a",
+    "lastModified": "2026-12-28"
   },
   "/videos/pour-out-afresh-powerful-ghanaian-twi-gospel-worship-english-translation-lyrics-video-twi-yr5jjf5q/": {
-    "hash": "7e94e40d1ebfced0543b8013b9e2c1398abd5a33",
-    "lastModified": "2026-12-22"
+    "hash": "1019c9b3ced1b1a0a4448012abb1c1981082fb35",
+    "lastModified": "2026-12-28"
   },
   "/videos/praise-english-njgvkhe8/": {
-    "hash": "4c2de3155c77ab9eaf14cb721e4ea528da62af80",
-    "lastModified": "2026-12-22"
+    "hash": "1cad0ea3523ad96e952bddb8b8db3703692a115d",
+    "lastModified": "2026-12-28"
   },
   "/videos/praise-mandarin-chinese-vku8go8e/": {
-    "hash": "1e39365f4008fe9599db504c32bab5899da8e31d",
-    "lastModified": "2026-12-22"
+    "hash": "16a5e0de31cebfc76a518e4f1251132a2b170832",
+    "lastModified": "2026-12-28"
   },
   "/videos/psalm-23-i-am-not-alone-english-ptxbsir8/": {
-    "hash": "44e039384b404be7ceee0637c1aa136d632bdefe",
-    "lastModified": "2026-12-22"
+    "hash": "5f3a7e427a6ada414e9197cab4d2b32d70fc4ec1",
+    "lastModified": "2026-12-28"
   },
   "/videos/reckless-love-korean-zg9rtreq/": {
-    "hash": "9610a0d61a6f655111fbcd029ca8b0f2fc41ddd0",
-    "lastModified": "2026-12-22"
+    "hash": "9d86e9df55258614084a1d91afdede6792ff2ce1",
+    "lastModified": "2026-12-28"
   },
   "/videos/rohani-batak-i-hosana-singers-i-na-loja-ho-o-donganki-be-503-i-official-lyric-music-batak-tnkmz1hu/": {
-    "hash": "086a352a054e274ee4db480ffdb2a8bf812743c0",
-    "lastModified": "2026-12-22"
+    "hash": "796ca1da67c22e97498e7bc04889d5ffbabc815b",
+    "lastModified": "2026-12-28"
   },
   "/videos/sa-ka-talei-karaoke-fijian-gospel-song-fijian-xs7rdyru/": {
-    "hash": "54a85172a503146cdad9d4c402e6ebd7b301126d",
-    "lastModified": "2026-12-22"
+    "hash": "18c77077d4ad40f2c829898eea516dc5b34f5587",
+    "lastModified": "2026-12-28"
   },
   "/videos/safe-by-victory-worship-translated-in-lao-lao-7tg3eece/": {
-    "hash": "cb60a29440105265cd5c8d4e86e3b16dff3723dc",
-    "lastModified": "2026-12-22"
+    "hash": "99a9c793ddf83caf0dc7ecbb888391b9c5535c0b",
+    "lastModified": "2026-12-28"
   },
   "/videos/sairicastaneda-dios-incomparable-version-kichwa-video-letra-quechua-3hxh6jza/": {
-    "hash": "17d779b65c3fc57d5b05695c08a8296c54ce37b2",
-    "lastModified": "2026-12-22"
+    "hash": "5a4ebdc082c5434c45688f5cea9f21ecb681c109",
+    "lastModified": "2026-12-28"
   },
   "/videos/same-god-cantonese-iipk4vhc/": {
-    "hash": "d02f9369b4cff680114a7fab14871130a3581b74",
-    "lastModified": "2026-12-22"
+    "hash": "6abf9472f75d2aef252429995ac3c11adbb88a5b",
+    "lastModified": "2026-12-28"
   },
   "/videos/servant-ministry-amaku-velegaua-song-lyrics-and-translation-in-tok-pisin-tok-pisin-c2h92t60/": {
-    "hash": "f1645a336d194a05dc6bb9d695dc495f410aa915",
-    "lastModified": "2026-12-22"
+    "hash": "6ed6bb610c84853d02356ccc030cac60fe9e353e",
+    "lastModified": "2026-12-28"
   },
   "/videos/set-me-free-cover-casting-crowns-amharic-subtitle-chirography-by-ecwci-church-youth-amharic-p0ef3akm/": {
-    "hash": "967efcc76f49dba69c15ad6d8e2158640b02ceef",
-    "lastModified": "2026-12-22"
+    "hash": "e74d6c879c84c5a8aecda47960b30caed366c9bb",
+    "lastModified": "2026-12-28"
   },
   "/videos/shine-jesus-shine-persian-farsi-sgxmqedq/": {
-    "hash": "9915a28f239f2d65df008aa549f5aff794c22634",
-    "lastModified": "2026-12-24"
+    "hash": "25d3c82c1d36e820645154ad946b478ed0fa349f",
+    "lastModified": "2026-12-28"
   },
   "/videos/shout-to-the-lord-arabic-oaxwvqfe/": {
-    "hash": "92ee4601b92f39f7c340b273e21d42e9bd043dfb",
-    "lastModified": "2026-12-24"
+    "hash": "d46e4735d334211ac358cbad2c39b3a0214c687d",
+    "lastModified": "2026-12-28"
   },
   "/videos/shout-to-the-lord-english-5cmssaxc/": {
-    "hash": "e248cf57fabfaed2985c4433e7a1e16cc8c6fe83",
-    "lastModified": "2026-12-22"
+    "hash": "170a6b4a342d3998b8cd9f3ea88513cd46ef8d03",
+    "lastModified": "2026-12-28"
   },
   "/videos/shout-to-the-lord-hindi-utlfo4gc/": {
-    "hash": "74269ea38220ac12a34dd505ec4534d27e93e980",
-    "lastModified": "2026-12-24"
+    "hash": "a079754b6ae588e6f28d2e5489747ae936da3298",
+    "lastModified": "2026-12-28"
   },
   "/videos/siji-loro-telu-lagu-rohani-jawa-hosana-maharani-lirik-and-lyrics-javanese-qk3695ua/": {
-    "hash": "7c7780d76ceef2d2a38fc16e900ec5ceed6d6b2a",
-    "lastModified": "2026-12-22"
+    "hash": "1be33b9000319440f36c3019109b4a885fe61704",
+    "lastModified": "2026-12-28"
   },
   "/videos/so-will-i-hillsong-united-leigh-fijian-lyric-video-fijian-ewdt2zyq/": {
-    "hash": "6b8d54ca1ba9e713a5759e723b2666660dbcef52",
-    "lastModified": "2026-12-22"
+    "hash": "0a0ef10120e580e5b53f438f465bb59ee4b6f12b",
+    "lastModified": "2026-12-28"
   },
   "/videos/susanna-min-god-is-good-myanmar-song-with-english-subtitle-burmese-myanmar-7ek8sioi/": {
-    "hash": "8f88c95b35900e3d5f902636068c4d8bb77e1a62",
-    "lastModified": "2026-12-22"
+    "hash": "02477f3623346c0b58497b25606bdf36b0057fdd",
+    "lastModified": "2026-12-28"
   },
   "/videos/susanna-min-more-lyric-100-love-burmese-myanmar-gtzgrdsc/": {
-    "hash": "78be396ae1d057cadd50ab9c70bed42474807607",
-    "lastModified": "2026-12-22"
+    "hash": "7adacf5f5dc79f56cb2a9fb1b224d14395e19cb8",
+    "lastModified": "2026-12-28"
   },
   "/videos/susanna-min-myanmar-gospel-song-with-english-subtitles-burmese-myanmar-qqkrn1o0/": {
-    "hash": "b9fa9727ab5fdf06b8f23e65231ef09b0b180369",
-    "lastModified": "2026-12-22"
+    "hash": "9a13afd10b35f92e85824400a434b2ec9bed4c9a",
+    "lastModified": "2026-12-28"
   },
   "/videos/tag-kids-yancy-hosanna-english-worship-song-with-thai-subtitle-thai-ksotwmcy/": {
-    "hash": "854a66c834656c8735d765c657ef42f70dec8044",
-    "lastModified": "2026-12-22"
+    "hash": "cf5c5896990c5e7ada93babf752eb332c2f7f61f",
+    "lastModified": "2026-12-28"
   },
   "/videos/taonani-by-free-worship-malawi-lyric-video-chichewa-with-english-translation-chichewa-vqlsqe70/": {
-    "hash": "bb94915c4ceb7aa0f73b63acd2c58d8bf713b89f",
-    "lastModified": "2026-12-22"
+    "hash": "7c40c7a86e6facc51ac631994995a78ad0dd2ca8",
+    "lastModified": "2026-12-28"
   },
   "/videos/te-laat-english-subtitles-too-late-albert-and-louis-afrikaans-it-will-be-too-late-to-go-to-heaven-afrikaans-rqcporfc/": {
-    "hash": "b39f83ab1106562be9aba77ffb1f27e571a6a2ce",
-    "lastModified": "2026-12-22"
+    "hash": "60a6e27b17802255bf6c4181d30028a7c0374272",
+    "lastModified": "2026-12-28"
   },
   "/videos/the-amen-by-ambassadors-of-christ-choir-in-kinyarwanda-lyrics-kinyarwanda-9fmo18oy/": {
-    "hash": "5dbb01244d1be0b94433040e1bf3cd1a77b22ea3",
-    "lastModified": "2026-12-22"
+    "hash": "2abfde2e3833d124cd027e7bc61a8c692a9d9b53",
+    "lastModified": "2026-12-28"
   },
   "/videos/the-blessing-hindi-5mhdxrla/": {
-    "hash": "75769543d5eb764c3074481dfa925c87353a20e1",
-    "lastModified": "2026-12-24"
+    "hash": "82fd3a9ceba2e72eef35f4d5c4f1b89cf5a1aeae",
+    "lastModified": "2026-12-28"
   },
   "/videos/the-blessing-nepali-tpk1dqlq/": {
-    "hash": "40a9e8caeddca0e67bc9e1b9d3f6704d16031d9e",
-    "lastModified": "2026-12-22"
+    "hash": "1217a7ce49a0c410e62d90557cc132097a218d18",
+    "lastModified": "2026-12-28"
   },
   "/videos/the-blessing-romanian-ugzr7pfg/": {
-    "hash": "7f3600d1a1dc1943fdfe8f3aa5ab2f6295c7166c",
-    "lastModified": "2026-12-22"
+    "hash": "4223e52efdc9bc6889893e2144c8dd3a13088f49",
+    "lastModified": "2026-12-28"
   },
   "/videos/the-blessing-spanish-uke1mnpc/": {
-    "hash": "3f61682f56e5d251ab75363ff2043e15346cc365",
-    "lastModified": "2026-12-22"
+    "hash": "5f40ec8078a4055245c844c325532c2d76c56e42",
+    "lastModified": "2026-12-28"
   },
   "/videos/the-blessing-swahili-nzxf0fb0/": {
-    "hash": "ae737727e305a5ae932eb0ddcdfbeca75ab02ffe",
-    "lastModified": "2026-12-22"
+    "hash": "2722260356bde7a9129f1b9d8f65912350922a95",
+    "lastModified": "2026-12-28"
   },
   "/videos/the-blessing-urdu-bxkxfte0/": {
-    "hash": "2d5e040b0d87b9ab92c42739a15fc7ac5f3bd7c4",
-    "lastModified": "2026-12-22"
+    "hash": "ebbc15d2735455de6ba986dbf58816964583355b",
+    "lastModified": "2026-12-28"
   },
   "/videos/the-blessing-yoruba-5qjufshc/": {
-    "hash": "8a0400f5141342cd47854c09feec5bd3e665b47c",
-    "lastModified": "2026-12-22"
+    "hash": "8568c10f51da70d8c748d28683193ec2b45d756f",
+    "lastModified": "2026-12-28"
   },
   "/videos/the-heart-of-worship-english-tb1o6ylw/": {
-    "hash": "70d5bfef21dbe695cedccfaa002f69441fe9aee7",
-    "lastModified": "2026-12-22"
+    "hash": "5b1c7ce693b79406787076e26a4e03a92e0dd631",
+    "lastModified": "2026-12-28"
   },
   "/videos/this-i-believe-the-creed-arabic-ljoe3rzm/": {
-    "hash": "deeac2ed0061bbd0b55391f39506589e44dac72e",
-    "lastModified": "2026-12-24"
+    "hash": "04aa1d37717b0b15fda57061df2fc48758b4b32b",
+    "lastModified": "2026-12-28"
   },
   "/videos/this-is-amazing-grace-english-jkbodrro/": {
-    "hash": "cb80f8f75f50e569ac6f5a46ac98d14d898d22c0",
-    "lastModified": "2026-12-22"
+    "hash": "6e54251f0bb02601f62f92ce5f658c8f10e22a93",
+    "lastModified": "2026-12-28"
   },
   "/videos/this-is-amazing-grace-japanese-ygudkkzm/": {
-    "hash": "b7506a52971986f2869ce9ed7ff264ab93e8af2f",
-    "lastModified": "2026-12-22"
+    "hash": "6f228a6f2511c9ab75284bd4733af45f0baf7727",
+    "lastModified": "2026-12-28"
   },
   "/videos/trisagion-bulgarian-chant-holy-god-in-slavonic-with-english-subtitles-bulgarian-gfgsh2pw/": {
-    "hash": "87627fa079acc7f885598b6b668a6d5d09d29a6e",
-    "lastModified": "2026-12-22"
+    "hash": "fa3ab2d69de9728903aab7590c1696581ff76549",
+    "lastModified": "2026-12-28"
   },
   "/videos/tunakusinza-nga-yesu-old-luganda-church-psalm-lyrics-luganda-gr6x3li0/": {
-    "hash": "89c54418ee335c6943fa140ce6c01a8ede06bec9",
-    "lastModified": "2026-12-22"
+    "hash": "1fe75f05bd32c7250cbe77ff36df4d1ed319a064",
+    "lastModified": "2026-12-28"
   },
   "/videos/ukrainian-and-russian-mixed-7mnahxqe/": {
-    "hash": "3fe6fa1033a78e8b533ec192d987e15cfcb321de",
-    "lastModified": "2026-12-22"
+    "hash": "8dcbcce4ef4027357eb4d75d51ac827bf2dfcb40",
+    "lastModified": "2026-12-28"
   },
   "/videos/uri-mwiza-yesu-by-worship-team-epe-audio-subtitles-in-kirundi-and-english-kirundi-qmamirqu/": {
-    "hash": "2953ff3bd1d00488d180f11dacd10f8399558d95",
-    "lastModified": "2026-12-22"
+    "hash": "af29c495a6ca2a2a349eaf213b91241a3db81767",
+    "lastModified": "2026-12-28"
   },
   "/videos/vaarum-ayya-with-english-subtitle-cover-tamil-christian-song-sda-church-pulierranghy-tamil-rbfdfg1w/": {
-    "hash": "77166115aa09f55eb95f3a8fc281673e68916664",
-    "lastModified": "2026-12-22"
+    "hash": "c30e5ca50def4f4700e9b9c50ae8a2df7a97ec3c",
+    "lastModified": "2026-12-28"
   },
   "/videos/wanonda-lyrics-with-english-translation-luganda-worship-song-by-judith-babirye-luganda-chx6cp3e/": {
-    "hash": "fe09009e837a8573dc508eeb8e3eda83aec89f04",
-    "lastModified": "2026-12-22"
+    "hash": "c0bfa23fe3fec4de1e6be55584e2eb952ff8e8f1",
+    "lastModified": "2026-12-28"
   },
   "/videos/way-maker-english-du3xzmms/": {
-    "hash": "322f057b3a99093995cfab0f8dbc30c53ee07319",
-    "lastModified": "2026-12-22"
+    "hash": "0c40fe44063b19b98fb1425450b540bde113429e",
+    "lastModified": "2026-12-28"
   },
   "/videos/way-maker-french-vjfedplw/": {
-    "hash": "ca9d4207fae3fffb0664c355a2d22936e9202e6d",
-    "lastModified": "2026-12-22"
+    "hash": "c93f28fc976ee39c8dfd1c430f32d22a678edb30",
+    "lastModified": "2026-12-28"
   },
   "/videos/way-maker-russian-ials0up4/": {
-    "hash": "1ae3fef9b6348536bbd4d296e6cff63981b680df",
-    "lastModified": "2026-12-22"
+    "hash": "b9a9d6c34dec5274b2d039c9f91609dd19f9055c",
+    "lastModified": "2026-12-28"
   },
   "/videos/way-maker-tagalog-filipino-mygccqp0/": {
-    "hash": "59b4189f4cb8a117e55d80f8afc1ffe3f5c40a66",
-    "lastModified": "2026-12-22"
+    "hash": "ece2ce78aa4ce81d20394532fd7fdbd8d0223bc2",
+    "lastModified": "2026-12-28"
   },
   "/videos/way-maker-tamil-ovtuedp0/": {
-    "hash": "36396fb3d1d9d7ebefec0759db09fb78b94353dd",
-    "lastModified": "2026-12-22"
+    "hash": "bd4b1c90aa014ed283f70600d4157807543acfb6",
+    "lastModified": "2026-12-28"
   },
   "/videos/way-maker-ukrainian-hhi831gm/": {
-    "hash": "e01a748b0fd1b4a27ce42c6890449639c04d7633",
-    "lastModified": "2026-12-22"
+    "hash": "7c406af18cd78fab46221bc900ee2cd3dcb85a7a",
+    "lastModified": "2026-12-28"
   },
   "/videos/way-maker-urdu-oh1ahrw0/": {
-    "hash": "6fab153186d5cc95c727a484117509608d5aea28",
-    "lastModified": "2026-12-22"
+    "hash": "b4dd814f062311dc735bd06e0cf4581df32119aa",
+    "lastModified": "2026-12-28"
   },
   "/videos/what-a-beautiful-name-english-6qlah3l4/": {
-    "hash": "d0026dbe2980924f886b71fc45d32f5a85c830ce",
-    "lastModified": "2026-12-22"
+    "hash": "1f2499245e0d9baa422c98f9e1aa9c3c57085703",
+    "lastModified": "2026-12-28"
   },
   "/videos/what-a-beautiful-name-indonesian-m6slelvm/": {
-    "hash": "b5a705feb6777cf93ae5987fc894ea2a10db49ae",
-    "lastModified": "2026-12-22"
+    "hash": "98e3b0c8ca1b12ebfda15d18b96692587ef59df5",
+    "lastModified": "2026-12-28"
   },
   "/videos/what-a-beautiful-name-persian-farsi-iqp6tdqo/": {
-    "hash": "821d25051e2ec562ad14e488c43d1984a01b4137",
-    "lastModified": "2026-12-24"
+    "hash": "258d0b1af56ae22fa58a386dbcf4c0c28b20b89c",
+    "lastModified": "2026-12-28"
   },
   "/videos/what-a-beautiful-name-portuguese-emamfl3k/": {
-    "hash": "0d2afd994b2442107abd3e573c1d3f06150cddc7",
-    "lastModified": "2026-12-24"
+    "hash": "477fc78b61d19efab2cc6c7f9b5638880269801d",
+    "lastModified": "2026-12-28"
   },
   "/videos/what-shall-i-return-to-yehovah-english-translation-chichewa-worship-song-inspired-by-psalm-116-chichewa-an0xpsf8/": {
-    "hash": "0eafce96297bfcc291edc8a5fa02d3689ee4db09",
-    "lastModified": "2026-12-22"
+    "hash": "259a87cc24211dd749945ce74d876584458c14f4",
+    "lastModified": "2026-12-28"
   },
   "/videos/who-am-i-subtitles-albanian-sespznu4/": {
-    "hash": "7b3887189b2ae19c5edbf5e4a8addcde0e1a9157",
-    "lastModified": "2026-12-22"
+    "hash": "7b1b4dd91f9544b29d7ebffcc5ce29bbe7658065",
+    "lastModified": "2026-12-28"
   },
   "/videos/who-you-say-i-am-english-c1bp13n4/": {
-    "hash": "eb1d1d460bea15b894a4ca70cacf90c0f3f48689",
-    "lastModified": "2026-12-22"
+    "hash": "d4abc354d339ee6b2c1859096a9b08cb57bc76ff",
+    "lastModified": "2026-12-28"
   },
   "/videos/who-you-say-i-am-hillsong-worship-amharic-lyrics-amharic-dxutlr6q/": {
-    "hash": "bd4ef86723c066a655bc43cdad3dda664390e41c",
-    "lastModified": "2026-12-22"
+    "hash": "73bf892aab8f67969af1fb5ffb206bcb8ffa8d3f",
+    "lastModified": "2026-12-28"
   },
   "/videos/workneh-alaro-bewha-wst-lyric-video-4-amharic-n9z1skcy/": {
-    "hash": "5cc6cea660895f52fcd15ee2ded14590a8605520",
-    "lastModified": "2026-12-22"
+    "hash": "64bdf3412f252eb8e39f92d9c665f24ac9bcce85",
+    "lastModified": "2026-12-28"
   },
   "/videos/worship-hindi-christian-song-yeshu-masih-translated-into-fijian-and-english-fijian-yk6ofcwy/": {
-    "hash": "2a382c7a9c4f899926da0391ddefd035238637f6",
-    "lastModified": "2026-12-22"
+    "hash": "257df4a066c947feb6135da2be4a4aa66b8cb086",
+    "lastModified": "2026-12-28"
   },
   "/videos/worship-songs-2020-with-christ-in-front-greek-christian-songs-with-english-subtitles-greek-nt2wnhjq/": {
-    "hash": "f4b3eadeea29be9d29a896b7c86ed00e8f718d22",
-    "lastModified": "2026-12-22"
+    "hash": "c2e48069d2a2e3ca95e77f8323e3041c63e0b047",
+    "lastModified": "2026-12-28"
   },
   "/videos/worthy-of-it-all-english-prjcwb8o/": {
-    "hash": "f2e75aed5b9f709fff9848f20a3bcffd45c318a5",
-    "lastModified": "2026-12-22"
+    "hash": "81a285050279662e3ad96a9d551b104b68d9c4ec",
+    "lastModified": "2026-12-28"
   },
   "/videos/y-b-s-jesus-da-a-y-b-hu-n-anim-no-full-twi-lyrics-with-english-translation-twi-0durbi6c/": {
-    "hash": "3bb743bfdf9b21b2f3da34345329a35fc7ffaed9",
-    "lastModified": "2026-12-22"
+    "hash": "c00404fb36a2f3c759d497bd6410b10011b21cbd",
+    "lastModified": "2026-12-28"
   },
   "/videos/yehowa-shamma-sinhala-geethika-with-lyrics-sinhala-xljlvx18/": {
-    "hash": "43f81311c55ebdec017f34a3b7c63c6e4833a85f",
-    "lastModified": "2026-12-22"
+    "hash": "6aa1c4221574a42652555dc945d40de7dc3b4459",
+    "lastModified": "2026-12-28"
   },
   "/videos/yesu-an-allah-yau-ka-zo-powerful-hausa-christmas-worship-song-english-lyrics-hausa-uqxwpnm0/": {
-    "hash": "125cb4524fda4280ab53745d74b9e84aafb2598f",
-    "lastModified": "2026-12-22"
+    "hash": "fb6a07454cd545753b55dc695e0b23fb5522e738",
+    "lastModified": "2026-12-28"
   },
   "/videos/yet-not-i-but-through-christ-in-me-english-djufazfg/": {
-    "hash": "aa9aefdb064df82b2e7d040c0eb9f6156314ca42",
-    "lastModified": "2026-12-22"
+    "hash": "132e71b77c4251032e5724ba82f6d1ca5a33f058",
+    "lastModified": "2026-12-28"
   },
   "/videos/young-grace-official-lyric-video-thai-c6vqhrdi/": {
-    "hash": "11ac62857a3ebcce8355b4a77557b5504fba41ed",
-    "lastModified": "2026-12-22"
+    "hash": "9ec3e64cca470b1e9aecb82946f4bd9ff76f876c",
+    "lastModified": "2026-12-28"
   }
 }
