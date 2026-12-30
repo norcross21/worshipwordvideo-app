@@ -107,6 +107,7 @@ function PrivacySection() {
     <ul>
       <li><strong>Saved service plans on your device:</strong> playlist names, optional service date and notes, selected video metadata, playback start/stop points, current queue, display choices and update dates may be stored in browser storage.</li>
       <li><strong>Anonymous usage totals &amp; Top 10 counts:</strong> page visits, broad actions (searches, video previews, playlist additions, projection launches), and anonymous aggregate click totals per public YouTube video ID to display the public Top 10 popular videos chart. These events use a random page-lifetime identifier and do not include account identifiers, IP addresses, search words or playlist names. They expire after 13 months.</li>
+      <li><strong>Cookie-free Web Analytics (Vercel):</strong> anonymous aggregate page views, referring websites, countries, and device types across the site to understand how churches find and use Worship Word Video. No cookies or cross-site tracking identifiers are used.</li>
       <li><strong>Security and delivery:</strong> Supabase and Vercel may process technical logs such as IP address, device/browser details, request times and errors.</li>
       <li><strong>YouTube:</strong> opening a song page loads its embedded player and sends technical information to Google/YouTube. Privacy-enhanced mode reduces personalisation but does not prevent every third-party request or cookie.</li>
     </ul>
